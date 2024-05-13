@@ -1,10 +1,10 @@
 "use client";
 
-import React, { ReactNode, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import React, { Suspense } from "react";
 
 interface propsType {
-  children: ReactNode;
+  children: React.ReactNode;
 }
 
 export default function PaymentLayout({ children }: propsType) {
@@ -20,15 +20,9 @@ export default function PaymentLayout({ children }: propsType) {
     },
   });
 
-  useEffect(() => {
-    window.bridge = {
-      openPwPCallbackError: null,
-    };
-  }, []);
-
   return (
-    <QueryClientProvider client={queryClient}>
-      <Suspense>{children}</Suspense>
-    </QueryClientProvider>
+    <Suspense>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </Suspense>
   );
 }

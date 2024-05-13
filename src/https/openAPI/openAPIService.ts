@@ -33,7 +33,7 @@ class OpenAPIService {
       // `pwp/v1/open-api/payment/inquiry/37782a3c-d049-43ad-83a3-b6ba12f40850`, //success
       // `pwp/v1/open-api/payment/inquiry/55258363-c0fb-4cbc-98ff-feec3dd19d5e`, //fail
       // `pwp/v1/open-api/payment/inquiry/${localStorage.getItem("txnRefId")}`,
-      `${window.location.origin}/payment/inquiryTxn/${payload.partnerTransactionParam}`,
+      `/inquiryTxn/${payload.partnerTransactionParam}`,
       // localStorage.getItem("txnRefId"),
       {},
       {

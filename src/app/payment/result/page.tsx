@@ -16,6 +16,12 @@ export default function PaymentResult() {
     setIsMounted(true);
   }, []);
 
+  useEffect(() => {
+    window.bridge = {
+      openPwPCallbackError: null,
+    };
+  }, []);
+
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -54,7 +60,7 @@ export default function PaymentResult() {
       client_secret: process.env.CLIENT_SECRET,
     };
     genToken(tokenRequestBody);
-  }, []);
+  }, [genToken]);
 
   useEffect(() => {
     if (genTokenResponse) {
@@ -69,7 +75,7 @@ export default function PaymentResult() {
         inquiryTransaction(inquiryRequest);
       }
     }
-  }, [genTokenResponse]);
+  }, [genTokenResponse, inquiryTransaction, searchParams]);
 
   if (!isMounted) {
     return null;
@@ -114,7 +120,7 @@ export default function PaymentResult() {
             className="w-full"
             label="Return to home"
             onClick={() => {
-              router.push(`/home`);
+              router.push(`/payment`);
             }}
           />
         </div>

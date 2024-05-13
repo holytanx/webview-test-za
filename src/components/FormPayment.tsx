@@ -93,8 +93,8 @@ export default function FormPayment() {
           subMerchantName: "mock merchant name",
         },
         partnerInfo: {
-          // deeplink: `${process.env.NEXT_PUBLIC_WEBVIEW_BASE_URL}/result?partnerTxnRef=${randomRefId}`,
-          deeplink: `${window.location.href}/result?partnerTxnRef=${randomRefId}`,
+          deeplink: `${process.env.NEXT_PUBLIC_WEBVIEW_BASE_URL}/result?partnerTxnRef=${randomRefId}`,
+          // deeplink: `${window.location.href}/result?partnerTxnRef=${randomRefId}`,
         },
       },
     });
@@ -135,7 +135,7 @@ export default function FormPayment() {
         });
       }
     }
-  }, [genTokenResponse]);
+  }, [genOpenAPIDeeplink, genTokenResponse, getValues]);
 
   useEffect(() => {
     if (deeplinkOutput) {
