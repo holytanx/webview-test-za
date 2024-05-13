@@ -1,5 +1,5 @@
 import { ErrorBoundary } from "next/dist/client/components/error-boundary";
-import React from "react";
+import React, { Suspense } from "react";
 import Error from "./error";
 
 interface propsType {
@@ -7,10 +7,5 @@ interface propsType {
 }
 
 export default function PermissionLayout({ children }: propsType) {
-  return (
-    <section>
-      {children}
-      {/* <ErrorBoundary errorComponent={<Error />}>{children}</ErrorBoundary> */}
-    </section>
-  );
+  return <Suspense>{children}</Suspense>;
 }

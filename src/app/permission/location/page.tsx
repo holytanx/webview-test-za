@@ -1,13 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
 import Button from "@/app/components/Button";
 import {
   stopNativeLocationUpdates,
   triggerNativeGetLocation,
 } from "@/app/services/jsBridge/core/location";
-import { useHandleErrorJSBridge } from "@/app/services/jsBridge/callback/error";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "next/router";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 interface locationType {
   latitude: number;
@@ -54,7 +52,11 @@ export default function Location() {
           setLocation(location);
           setUpdatedAt(new Date());
         },
-        useHandleErrorJSBridge
+        (errorCode: string, errorDescription: string) => {
+          router.push(
+            `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+          );
+        }
       );
     }
   }, [modeParam, isContinuousParams, router]);
@@ -80,9 +82,16 @@ export default function Location() {
         <Button
           label="Stop Location"
           onClick={() => {
-            stopNativeLocationUpdates((successMessage: string) => {
-              alert(successMessage);
-            }, useHandleErrorJSBridge);
+            stopNativeLocationUpdates(
+              (successMessage: string) => {
+                alert(successMessage);
+              },
+              (errorCode: string, errorDescription: string) => {
+                router.push(
+                  `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+                );
+              }
+            );
           }}
         />
       ) : null}
