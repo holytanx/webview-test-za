@@ -3,14 +3,14 @@ import { useRef } from "react";
 import {
   triggerNativeGetCameraImage,
   triggerNativeGetQrCode,
-} from "../services/jsBridge/core/camera";
+} from "../../services/jsBridge/core/camera";
 import {
   triggerNativeGetGalleryImage,
   triggerNativeSaveImageToGallery,
-} from "../services/jsBridge/core/gallery";
-import { initAuth } from "../services/jsBridge/core/intiAuth";
-import useLocationStore from "../stores/location";
-import usePaotangPassStore from "../stores/paotangPass";
+} from "../../services/jsBridge/core/gallery";
+import { initAuth } from "../../services/jsBridge/core/intiAuth";
+import useLocationStore from "../../stores/location";
+import usePaotangPassStore from "../../stores/paotangPass";
 import Button from "../components/Button";
 import { useRouter } from "next/navigation";
 

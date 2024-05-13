@@ -3,7 +3,7 @@ import Button from "@/app/components/Button";
 import {
   stopNativeLocationUpdates,
   triggerNativeGetLocation,
-} from "@/app/services/jsBridge/core/location";
+} from "@/services/jsBridge/core/location";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 

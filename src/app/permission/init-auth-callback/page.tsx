@@ -1,6 +1,6 @@
 "use client"
 import Button from "@/app/components/Button";
-import usePaotangPassStore from "@/app/stores/paotangPass";
+import usePaotangPassStore from "@/stores/paotangPass";
 import { useRouter } from "next/navigation";
 
 export default function InitAuthCallback() {
