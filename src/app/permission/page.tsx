@@ -170,6 +170,14 @@ export default function PermissionPage() {
           onClick={onClickInitAuthJSBridge}
         />
       </div>
+
+      <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
+      <Button
+        label="Back"
+        onClick={() => {
+          router.push("/");
+        }}
+      />
     </div>
   );
 }
