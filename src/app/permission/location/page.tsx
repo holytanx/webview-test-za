@@ -24,7 +24,7 @@ export default function Location() {
   const isContinuousParams = searchParams.get("continuous");
 
   useEffect(() => {
-    if (modeParam) {
+    if (modeParam == "js") {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const location = {
@@ -35,7 +35,7 @@ export default function Location() {
           setUpdatedAt(new Date());
         },
         (error) => {
-          router.push(`/error?errorCode=${error.code}`);
+          router.push(`/permission/error?errorCode=${error.code}`);
         }
       );
     } else {
