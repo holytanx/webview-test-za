@@ -13,6 +13,7 @@ import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
 import Button from "../components/Button";
 import { useRouter } from "next/navigation";
+import useImageStore from "@/stores/image";
 
 export default function PermissionPage() {
   const router = useRouter();
@@ -21,10 +22,12 @@ export default function PermissionPage() {
   const setAuthorizationCode = usePaotangPassStore(
     (state) => state.setAuthorizationCode
   );
+  const setBase64Image = useImageStore((state) => state.setBase64);
 
   const onClickOpenCameraJSBridge = () => {
     triggerNativeGetCameraImage((base64Image: string) => {
-      router.push(`/permission/image-preview?base64Image=${base64Image}`);
+      setBase64Image(base64Image);
+      router.push(`/permission/image-preview`);
     }, handleErrorJSBridge);
   };
 
@@ -34,7 +37,8 @@ export default function PermissionPage() {
 
   const onClickOpenGalleryJSBridge = () => {
     triggerNativeGetGalleryImage((base64Image: string) => {
-      router.push(`/permission/image-preview?base64Image=${base64Image}`);
+      setBase64Image(base64Image);
+      router.push(`/permission/image-preview`);
     }, handleErrorJSBridge);
   };
 
@@ -47,7 +51,8 @@ export default function PermissionPage() {
     if (files && files.length) {
       toBase64(files[0])
         .then((base64) => {
-          router.push(`/permission/image-preview?base64Image=${base64}`);
+          setBase64Image(base64 as string);
+          router.push(`/permission/image-preview`);
         })
         .catch(() => {
           handleErrorJSBridge("error", "error");

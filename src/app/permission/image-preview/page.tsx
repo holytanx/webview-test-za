@@ -1,32 +1,24 @@
 "use client";
 import Button from "@/app/components/Button";
+import useImageStore from "@/stores/image";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function ImagePreview() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const base64Image = useImageStore((state) => state.base64Image);
+  const imageIsReady = useImageStore((state) => state.isReady);
 
-  const base64Image = searchParams.get("base64Image");
-
-  const getBase64Image = (base64Encode: string) => {
-    // console.log(base64Encode);
-
-    const base64 = decodeURIComponent(base64Encode);
-    // console.log(base64);
-    
-    if (base64.includes("data:image")) {
-      return base64;
-    }
-    return `data:image/png;base64,${base64}`;
-  };
+  if (!imageIsReady) {
+    return;
+  }
 
   return (
-    <div className=" flex flex-col gap-[32px]">
+    <div className=" flex flex-col gap-[32px] justify-center items-center">
       <div className="text-center text-xl font-bold">Image Preview</div>
       <Image
         className="h-auto object-contain"
-        src={getBase64Image(base64Image ?? "")}
+        src={base64Image ?? ""}
         width={500}
         height={500}
         alt="preview-image"
@@ -36,6 +28,7 @@ export default function ImagePreview() {
         className="w-full"
         label="Back"
         onClick={() => {
+          // resetImage();
           router.push("/permission");
         }}
       />
