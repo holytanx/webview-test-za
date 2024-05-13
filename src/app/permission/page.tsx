@@ -11,7 +11,7 @@ import {
 import { initAuth } from "../../services/jsBridge/core/intiAuth";
 import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
-import Button from "../components/Button";
+import Button from "../../components/Button";
 import { useRouter } from "next/navigation";
 import useImageStore from "@/stores/image";
 

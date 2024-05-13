@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Button from "./components/Button";
+import Button from "../components/Button";
 import { useEffect } from "react";
 
 export default function Home() {

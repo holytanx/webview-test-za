@@ -1,5 +1,5 @@
 "use client";
-import Button from "@/app/components/Button";
+import Button from "@/components/Button";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import { Camera } from "react-camera-pro";
