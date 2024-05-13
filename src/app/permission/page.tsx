@@ -24,7 +24,7 @@ export default function PermissionPage() {
 
   const onClickOpenCameraJSBridge = () => {
     triggerNativeGetCameraImage((base64Image: string) => {
-      router.push(`/permission/image?base64Image=${base64Image}`);
+      router.push(`/permission/image-preview?base64Image=${base64Image}`);
     }, handleErrorJSBridge);
   };
 
@@ -34,7 +34,7 @@ export default function PermissionPage() {
 
   const onClickOpenGalleryJSBridge = () => {
     triggerNativeGetGalleryImage((base64Image: string) => {
-      router.push(`/permission/image?base64Image=${base64Image}`);
+      router.push(`/permission/image-preview?base64Image=${base64Image}`);
     }, handleErrorJSBridge);
   };
 
@@ -47,7 +47,7 @@ export default function PermissionPage() {
     if (files && files.length) {
       toBase64(files[0])
         .then((base64) => {
-          router.push(`/permission/image?base64Image=${base64}`);
+          router.push(`/permission/image-preview?base64Image=${base64}`);
         })
         .catch(() => {
           handleErrorJSBridge("error", "error");
