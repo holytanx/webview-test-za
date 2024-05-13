@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   triggerNativeGetCameraImage,
   triggerNativeGetQrCode,
@@ -99,6 +99,26 @@ export default function PermissionPage() {
       `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
     );
   };
+
+  // useEffect(() => {
+  //   window.bridge = {
+  //     getLocationCallbackError: null,
+  //     getLocationCallback: null,
+  //     stopLocationUpdatesCallback: null,
+  //     stopLocationUpdatesCallbackError: null,
+  //     getGalleryImageCallbackError: null,
+  //     getGalleryImageCallback: null,
+  //     saveImageToGalleryCallbackError: null,
+  //     saveImageToGalleryCallback: null,
+  //     getCameraImageCallback: null,
+  //     getCameraImageCallbackError: null,
+  //     getQrCodeCallbackError: null,
+  //     getQrCodeCallback: null,
+  //     openPwPCallbackError: null,
+  //     initAuthCallback: null,
+  //     initAuthCallbackError: null,
+  //   };
+  // }, []);
 
   return (
     <div className="flex flex-col gap-[24px] py-[16px]">
