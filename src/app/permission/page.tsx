@@ -94,7 +94,6 @@ export default function PermissionPage() {
   };
 
   const handleErrorJSBridge = (errorCode: string, errorDescription: string) => {
-    if (errorCode.includes("onCancel")) return;
     router.push(
       `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
     );
