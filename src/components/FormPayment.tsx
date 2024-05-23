@@ -7,7 +7,7 @@ import { AxiosError } from "axios";
 import dayjs from "dayjs";
 import buddhistEra from "dayjs/plugin/buddhistEra";
 import { redirect, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import CurrencyInput from "react-currency-input-field";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
@@ -23,6 +23,8 @@ dayjs.extend(buddhistEra);
 export default function FormPayment() {
   const router = useRouter();
   const randomRefId = uuidv4();
+
+  const [errorDesc, setErrorDesc] = useState<string>("");
 
   const openPwP = (
     ppoaTnxRefId: string,
@@ -63,7 +65,7 @@ export default function FormPayment() {
     },
   });
 
-  const { mutate: genOpenAPIDeeplink, data: deeplinkOutput } = useMutation({
+  const { mutate: genOpenAPIDeeplink, data: deeplinkResponse } = useMutation({
     mutationFn: openAPIService.generateOpenAPIDeeplink,
     onError: (error: AxiosError) => {
       console.error("Mutation error111:", error);
@@ -125,6 +127,7 @@ export default function FormPayment() {
   };
 
   useEffect(() => {
+    setErrorDesc("");
     if (genTokenResponse) {
       if (genTokenResponse.data.code == "0000") {
         console.log("use effect to deeplink");
@@ -133,22 +136,28 @@ export default function FormPayment() {
           token: genTokenResponse.data.data.access_token,
           deeplinkForm: getValues(),
         });
+        return;
       }
+      setErrorDesc(genTokenResponse.data.message);
     }
   }, [genOpenAPIDeeplink, genTokenResponse, getValues]);
 
   useEffect(() => {
-    if (deeplinkOutput) {
-      if (deeplinkOutput.data.txnRefId != "") {
+    setErrorDesc("");
+    if (deeplinkResponse) {
+      if (deeplinkResponse.data.status) {
+        setErrorDesc(deeplinkResponse.data.status.description ?? "");
+      }
+      if (deeplinkResponse.data.txnRefId) {
         console.log("trigger jsbridge");
-        const ppoaTnxRefId = deeplinkOutput.data.txnRefId;
+        const ppoaTnxRefId = deeplinkResponse.data.txnRefId;
 
         openPwP(ppoaTnxRefId, (errorCode: string, errorDescription: string) => {
           redirect(`/error?code=${errorCode}&description=${errorDescription}`);
         });
       }
     }
-  }, [deeplinkOutput]);
+  }, [deeplinkResponse]);
 
   return (
     /* "handleSubmit" will validate your inputs before invoking "onSubmit" */
@@ -170,13 +179,14 @@ export default function FormPayment() {
             <Controller
               name="txnSessionValidUntil"
               control={control}
-              render={({ field: { onChange } }) => (
+              render={({ field: { onChange, value } }) => (
                 <DatePicker
                   showTime
                   locale={buddhistLocale}
                   onChange={onChange}
                   minDate={dayjs()}
                   format={dateTimeFormat}
+                  value={value}
                 />
               )}
             />
@@ -187,8 +197,9 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.billerId"
               control={control}
-              render={({ field: { onChange } }) => (
+              render={({ field: { onChange, value } }) => (
                 <input
+                  value={value}
                   onChange={onChange}
                   className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
                   maxLength={15}
@@ -202,8 +213,9 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.compCode"
               control={control}
-              render={({ field: { onChange } }) => (
+              render={({ field: { onChange, value } }) => (
                 <input
+                  value={value}
                   onChange={onChange}
                   className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
                   maxLength={15}
@@ -232,8 +244,9 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.amount"
               control={control}
-              render={({ field: { onChange } }) => (
+              render={({ field: { onChange, value } }) => (
                 <CurrencyInput
+                  value={value}
                   allowNegativeValue={false}
                   placeholder="00.00 บาท"
                   decimalsLimit={2}
@@ -250,6 +263,7 @@ export default function FormPayment() {
         </div>
       </div>
       <div className="w-full flex flex-col gap-[16px]">
+        {errorDesc ? <p className="text-red-700">{errorDesc}</p> : null}
         <input
           type="submit"
           className="h-[48px] text-[18px] font-semibold bg-blue-600 text-white border-0 rounded-[4px]"

@@ -14,38 +14,64 @@ export async function POST(request: Request) {
   }
   const req = await request.json();
 
-  const token = await request.headers.get("Authorization");
+  const token = request.headers.get("Authorization");
   globalThis.__PARTNER_TXN_REF__ = await req.paymentInfo.partnerTxnRef;
 
-  const res = await fetch(
-    `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`,
-    {
-      method: "POST",
-      headers: {
-        "content-type": "application/json;charset=UTF-8",
-        Authorization: `${token}`,
-      },
-      body: JSON.stringify(req),
+  try {
+    let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/deeplink`;
+
+    if (process.env.OAPI_ENV === "sandbox") {
+      url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
-  );
 
-  console.log("-body req-");
-  console.log(JSON.stringify(req));
-  const product = await res.json();
+    const generateDeeplinkResponse = await fetch(
+      url,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json;charset=UTF-8",
+          Authorization: `${token}`,
+        },
+        body: JSON.stringify(req),
+      }
+    );
 
-  globalThis.__TXN_REF_ID__ = product.txnRefId;
+    if (!generateDeeplinkResponse.ok) {
+      try {
+        const errResponseJson = await generateDeeplinkResponse.json();
+        return Response.json(errResponseJson);
+      } catch (err) {
+        return Response.json({
+          code: "9999",
+          description: `fail to call OAPI generate deeplink with http status:${generateDeeplinkResponse.status} (${generateDeeplinkResponse.statusText})`,
+        });
+      }
+    }
 
-  const newTxnPair = [
-    globalThis.__PARTNER_TXN_REF__,
-    globalThis.__TXN_REF_ID__,
-  ];
-  globalThis.__ARRAY_TXN_PAIR__.push(newTxnPair);
+    console.log("-body req-");
+    console.log(JSON.stringify(req));
 
-  console.log("--array pair--");
-  console.log(globalThis.__ARRAY_TXN_PAIR__);
+    const generateDeeplinkJson = await generateDeeplinkResponse.json();
 
-  console.log("-product result-");
-  console.log(product);
+    globalThis.__TXN_REF_ID__ = generateDeeplinkJson.txnRefId;
 
-  return Response.json(product);
+    const newTxnPair = [
+      globalThis.__PARTNER_TXN_REF__,
+      globalThis.__TXN_REF_ID__,
+    ];
+    globalThis.__ARRAY_TXN_PAIR__.push(newTxnPair);
+
+    console.log("--array pair--");
+    console.log(globalThis.__ARRAY_TXN_PAIR__);
+
+    console.log("-product result-");
+    console.log(generateDeeplinkJson);
+
+    return Response.json(generateDeeplinkJson);
+  } catch (err) {
+    return Response.json({
+      code: "9999",
+      description: `fail to generate token with error:${err}`,
+    });
+  }
 }

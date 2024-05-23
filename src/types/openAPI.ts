@@ -85,7 +85,13 @@ export interface PartnerInfo {
 }
 
 export interface GenerateDeeplinkOpenAPIResponse {
-  appToAppDeeplinkUrl: string;
-  deeplinkUrl: string;
-  txnRefId: string;
+  status?: Status;
+  appToAppDeeplinkUrl?: string;
+  deeplinkUrl?: string;
+  txnRefId?: string;
+}
+
+export interface Status {
+  code: string;
+  description: string;
 }
