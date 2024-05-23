@@ -163,7 +163,7 @@ export default function FormPayment() {
     /* "handleSubmit" will validate your inputs before invoking "onSubmit" */
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col w-full h-screen min-h-[550px] py-[16px]"
+      className="flex flex-col w-full h-screen min-h-[550px] py-[16px] gap-[32px]"
     >
       <div className="flex flex-col justify-between h-full">
         <div className="flex flex-col gap-[36px]">
