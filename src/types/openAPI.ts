@@ -60,6 +60,7 @@ export interface PaymentInfo {
   billerId: string;
   paymentMethod: string;
   partnerTxnRef: string;
+  compCode: string;
   amount: number;
   ref1value: string;
   ref2value?: string;

@@ -88,6 +88,7 @@ export default function FormPayment() {
           paymentMethod: "KTB-PT",
           partnerTxnRef: randomRefId,
           ref1value: randomRefId,
+          compCode: "",
         },
         additionalInfo: {
           subMerchantName: "mock merchant name",
@@ -185,6 +186,36 @@ export default function FormPayment() {
             <h3 className="m-0">Biller ID</h3>
             <Controller
               name="paymentInfo.billerId"
+              control={control}
+              render={({ field: { onChange } }) => (
+                <input
+                  onChange={onChange}
+                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
+                  maxLength={15}
+                ></input>
+              )}
+            />
+          </div>
+
+          <div className="flex-1">
+            <h3 className="m-0">Comp Code</h3>
+            <Controller
+              name="paymentInfo.compCode"
+              control={control}
+              render={({ field: { onChange } }) => (
+                <input
+                  onChange={onChange}
+                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
+                  maxLength={15}
+                ></input>
+              )}
+            />
+          </div>
+
+          <div className="flex-1">
+            <h3 className="m-0">Ref 1 value</h3>
+            <Controller
+              name="paymentInfo.ref1value"
               control={control}
               render={({ field: { onChange } }) => (
                 <input
