@@ -40,7 +40,7 @@ export async function POST(request: Request) {
       } catch (err) {
         return Response.json({
           code: "9999",
-          description: `fail to call OAPI generate deeplink with http status:${generateDeeplinkResponse.status} (${generateDeeplinkResponse.statusText})`,
+          description: `fail to call OAPI generate deeplink URL:${generateDeeplinkResponse.url} with http status:${generateDeeplinkResponse.status} (${generateDeeplinkResponse.statusText})`,
         });
       }
     }

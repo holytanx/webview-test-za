@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build:local": "env-cmd -f .env.local next build",
     "build:sandbox": "env-cmd -f .env.sandbox next build",
     "build:sit": "env-cmd -f .env.sit next build",
     "build:uat": "env-cmd -f .env.uat next build",
