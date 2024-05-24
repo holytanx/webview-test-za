@@ -39,8 +39,10 @@ export async function POST(request: Request) {
         return Response.json(errResponseJson);
       } catch (err) {
         return Response.json({
-          code: "9999",
-          description: `fail to call OAPI generate deeplink URL:${generateDeeplinkResponse.url} with http status:${generateDeeplinkResponse.status} (${generateDeeplinkResponse.statusText})`,
+          status: {
+            code: "9999",
+            description: `fail to call OAPI generate deeplink URL:${generateDeeplinkResponse.url} with http status:${generateDeeplinkResponse.status} (${generateDeeplinkResponse.statusText})`,
+          },
         });
       }
     }
@@ -67,8 +69,10 @@ export async function POST(request: Request) {
     return Response.json(generateDeeplinkJson);
   } catch (err) {
     return Response.json({
-      code: "9999",
-      description: `fail to generate token with error:${err}`,
+      status: {
+        code: "9999",
+        description: `fail to generate token with error:${err}`,
+      },
     });
   }
 }
