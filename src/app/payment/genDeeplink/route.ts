@@ -24,17 +24,14 @@ export async function POST(request: Request) {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
 
-    const generateDeeplinkResponse = await fetch(
-      url,
-      {
-        method: "POST",
-        headers: {
-          "content-type": "application/json;charset=UTF-8",
-          Authorization: `${token}`,
-        },
-        body: JSON.stringify(req),
-      }
-    );
+    const generateDeeplinkResponse = await fetch(url, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json;charset=UTF-8",
+        Authorization: `${token}`,
+      },
+      body: JSON.stringify(req),
+    });
 
     if (!generateDeeplinkResponse.ok) {
       try {
