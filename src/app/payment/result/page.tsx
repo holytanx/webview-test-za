@@ -56,8 +56,8 @@ export default function PaymentResult() {
 
   useEffect(() => {
     const tokenRequestBody: GenerateTokenRequest = {
-      client_id: process.env.CLIENT_ID,
-      client_secret: process.env.CLIENT_SECRET,
+      client_id: process.env.NEXT_PUBLIC_CLIENT_ID,
+      client_secret: process.env.NEXT_PUBLIC_CLIENT_SECRET,
     };
     genToken(tokenRequestBody);
   }, [genToken]);

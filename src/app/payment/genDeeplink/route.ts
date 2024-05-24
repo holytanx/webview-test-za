@@ -18,10 +18,10 @@ export async function POST(request: Request) {
   globalThis.__PARTNER_TXN_REF__ = await req.paymentInfo.partnerTxnRef;
 
   try {
-    let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/deeplink`;
+    let url = `${process.env.NEXT_PUBLIC_OPEN_API_BASE_URL}/oapi/payment/deeplink`;
 
     if (process.env.NEXT_PUBLIC_OAPI_ENV === "sandbox") {
-      url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
+      url = `${process.env.NEXT_PUBLIC_OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
 
     const generateDeeplinkResponse = await fetch(url, {

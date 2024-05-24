@@ -15,10 +15,10 @@ export async function POST(
   }
 
   try {
-    let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/inquiry/${txnRefIdValue}`;
+    let url = `${process.env.NEXT_PUBLIC_OPEN_API_BASE_URL}/oapi/payment/inquiry/${txnRefIdValue}`;
 
     if (process.env.NEXT_PUBLIC_OAPI_ENV === "sandbox") {
-      url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/inquiry/${txnRefIdValue}`;
+      url = `${process.env.NEXT_PUBLIC_OPEN_API_BASE_URL}/pwp/v1/open-api/payment/inquiry/${txnRefIdValue}`;
     }
 
     const inquiryTxnResponse = await fetch(url, {
