@@ -22,7 +22,7 @@ export default function Home() {
       />
 
       <div className="w-full">
-        <p className=" text-right">{process.env.NEXT_PUBLIC_OAPI_ENV}</p>
+        <p className=" text-right">env: {process.env.NEXT_PUBLIC_OAPI_ENV}</p>
       </div>
     </div>
   );
