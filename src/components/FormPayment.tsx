@@ -151,7 +151,6 @@ export default function FormPayment() {
           form.partnerInfo.deeplink =
             "https://euro.promptpostdemo.com/paotang-init";
           if (form.additionalInfo) {
-            form.additionalInfo.additionalInfo8 = "BACK_TO_MINIAPP";
             form.additionalInfo.subMerchantName = undefined;
           }
         }
