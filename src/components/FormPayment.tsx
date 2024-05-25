@@ -93,6 +93,14 @@ export default function FormPayment() {
           compCode: "",
         },
         additionalInfo: {
+          additionalInfo1: "",
+          additionalInfo2: "",
+          additionalInfo3: "",
+          additionalInfo4: "",
+          additionalInfo5: "",
+          additionalInfo6: "",
+          additionalInfo7: "",
+          additionalInfo8: "BACK_TO_MINIAPP",
           subMerchantName: "mock merchant name",
         },
         partnerInfo: {
