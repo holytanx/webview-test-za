@@ -141,6 +141,9 @@ export default function FormPayment() {
 
         if(process.env.NEXT_PUBLIC_OAPI_ENV == 'uat') {
           form.partnerInfo.deeplink = "https://euro.promptpostdemo.com/paotang-init"
+          if(form.additionalInfo?.subMerchantName) {
+            form.additionalInfo.subMerchantName = ""
+          }
         }
 
         genOpenAPIDeeplink({
