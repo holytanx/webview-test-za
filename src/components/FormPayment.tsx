@@ -85,7 +85,7 @@ export default function FormPayment() {
   const { handleSubmit, control, getValues } =
     useForm<GenerateDeeplinkOpenAPIForm>({
       defaultValues: {
-        partnerTxnCreatedDt: dayjs().toISOString(),
+        partnerTxnCreatedDt: dayjs().format(),
         paymentInfo: {
           paymentMethod: "KTB-PT",
           partnerTxnRef: randomRefId,
@@ -132,9 +132,16 @@ export default function FormPayment() {
       if (genTokenResponse.data.code == "0000") {
         console.log("use effect to deeplink");
         console.log(getValues());
+
+        let form = getValues()
+
+        if(form.txnSessionValidUntil) {
+          form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format()
+        }
+
         genOpenAPIDeeplink({
           token: genTokenResponse.data.data.access_token,
-          deeplinkForm: getValues(),
+          deeplinkForm: form,
         });
         return;
       }
@@ -183,7 +190,11 @@ export default function FormPayment() {
                 <DatePicker
                   showTime
                   locale={buddhistLocale}
-                  onChange={onChange}
+                  onChange={(e) => {
+                    // console.log(dayjs(e).format());
+                    // onChange(dayjs(e).format());
+                    onChange(e);
+                  }}
                   minDate={dayjs()}
                   format={dateTimeFormat}
                   value={value}
