@@ -139,6 +139,10 @@ export default function FormPayment() {
           form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format()
         }
 
+        if(process.env.NEXT_PUBLIC_OAPI_ENV == 'uat') {
+          form.partnerInfo.deeplink = "https://euro.promptpostdemo.com/paotang-init"
+        }
+
         genOpenAPIDeeplink({
           token: genTokenResponse.data.data.access_token,
           deeplinkForm: form,
