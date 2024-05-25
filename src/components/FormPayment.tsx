@@ -133,16 +133,18 @@ export default function FormPayment() {
         console.log("use effect to deeplink");
         console.log(getValues());
 
-        let form = getValues()
+        let form = getValues();
 
-        if(form.txnSessionValidUntil) {
-          form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format()
+        if (form.txnSessionValidUntil) {
+          form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format();
         }
 
-        if(process.env.NEXT_PUBLIC_OAPI_ENV == 'uat') {
-          form.partnerInfo.deeplink = "https://euro.promptpostdemo.com/paotang-init"
-          if(form.additionalInfo?.subMerchantName) {
-            form.additionalInfo.subMerchantName = ""
+        if (process.env.NEXT_PUBLIC_OAPI_ENV == "uat") {
+          form.partnerInfo.deeplink =
+            "https://euro.promptpostdemo.com/paotang-init";
+          if (form.additionalInfo) {
+            form.additionalInfo.additionalInfo8 = "BACK_TO_MINIAPP";
+            form.additionalInfo.subMerchantName = undefined;
           }
         }
 
