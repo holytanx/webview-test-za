@@ -148,8 +148,11 @@ export default function FormPayment() {
         }
 
         if (process.env.NEXT_PUBLIC_OAPI_ENV == "uat") {
-          form.partnerInfo.deeplink =
-            "https://euro.promptpostdemo.com/paotang-init";
+          // form.partnerInfo.deeplink =
+          //   "https://euro.promptpostdemo.com/paotang-init";
+
+          form.partnerInfo.deeplink = "https://euro.promptpostdemo.com/paotang-init?redirectTo=%2Fpaotang%2Ftransaction_result%3FpaymentId%3DT245KIUYGYMB7&destination=miniapp&miniAppUUID=b8fb4cf8-3313-4888-af74-90abe371b25d%22"
+          
           if (form.additionalInfo) {
             form.additionalInfo.subMerchantName = undefined;
           }
