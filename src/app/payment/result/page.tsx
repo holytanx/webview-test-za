@@ -2,10 +2,7 @@
 "use client";
 import Button from "@/components/Button";
 import openAPIService from "@/https/openAPI/openAPIService";
-import {
-  GenerateTokenRequest,
-  InquiryTransactionOpenAPIRequest,
-} from "@/types/openAPI";
+import { InquiryTransactionOpenAPIRequest } from "@/types/openAPI";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -54,7 +51,9 @@ export default function PaymentResult() {
     },
   });
 
-  useEffect(() => {}, [genToken]);
+  useEffect(() => {
+    genToken();
+  }, [genToken]);
 
   useEffect(() => {
     if (genTokenResponse) {
