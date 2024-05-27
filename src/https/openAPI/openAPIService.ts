@@ -9,10 +9,10 @@ import {
 import { axiosOpenAPITokenService, axiosOpenAPIService } from "../httpsOpenAPI";
 
 class OpenAPIService {
-  generateToken(payload: GenerateTokenRequest) {
+  generateToken() {
     return axiosOpenAPITokenService.post<GenerateTokenResponse>(
       `/genToken`,
-      payload,
+      null,
       {}
     );
   }

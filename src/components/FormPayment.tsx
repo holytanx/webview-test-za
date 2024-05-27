@@ -13,8 +13,7 @@ import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import openAPIService from "../https/openAPI/openAPIService";
 import {
-  GenerateDeeplinkOpenAPIForm,
-  GenerateTokenRequest,
+  GenerateDeeplinkOpenAPIForm
 } from "../types/openAPI";
 import Button from "./Button";
 
@@ -110,14 +109,9 @@ export default function FormPayment() {
     });
 
   const onSubmit: SubmitHandler<GenerateDeeplinkOpenAPIForm> = async () => {
-    const tokenRequestBody: GenerateTokenRequest = {
-      client_id: process.env.NEXT_PUBLIC_CLIENT_ID,
-      client_secret: process.env.NEXT_PUBLIC_CLIENT_SECRET,
-    };
-
     // get openAPI token
     // then call openAPI generate deeplink
-    genToken(tokenRequestBody);
+    genToken();
   };
 
   const dateTimeFormat = "YYYY-MM-DD HH:mm";
@@ -147,16 +141,10 @@ export default function FormPayment() {
           form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format();
         }
 
-        if (process.env.NEXT_PUBLIC_OAPI_ENV == "uat") {
-          // form.partnerInfo.deeplink = `https://euro.promptpostdemo.com/paotang-init`;
-
+        if (process.env.NEXT_PUBLIC_OAPI_ENV !== "sandbox") {
           if (form.additionalInfo) {
             form.additionalInfo.subMerchantName = undefined;
           }
-        }
-
-        if (process.env.NEXT_PUBLIC_OVERRIDE_DEEPLINK) {
-          form.partnerInfo.deeplink = process.env.NEXT_PUBLIC_OVERRIDE_DEEPLINK;
         }
 
         genOpenAPIDeeplink({

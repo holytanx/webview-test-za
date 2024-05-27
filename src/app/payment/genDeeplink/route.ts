@@ -21,7 +21,6 @@ export async function POST(request: Request) {
 
   try {
     let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/deeplink`;
-
     if (process.env.NEXT_PUBLIC_OAPI_ENV === "sandbox") {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
