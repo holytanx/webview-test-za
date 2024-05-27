@@ -1,8 +1,8 @@
 export async function POST() {
-  var formBody = `client_id=${process.env.CLIENT_ID_TEST}&client_secret=${process.env.NEXT_PUBLIC_CLIENT_SECRET}`;
+  var formBody = `client_id=${process.env.CLIENT_ID}&client_secret=${process.env.CLIENT_SECRET}`;
   try {
     const tokenResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_OPEN_API_EXTERNAL_BASE_URL}/oauth/authentication/api/v2/token`,
+      `${process.env.OPEN_API_EXTERNAL_BASE_URL}/oauth/authentication/api/v2/token`,
       {
         method: "POST",
         headers: {
