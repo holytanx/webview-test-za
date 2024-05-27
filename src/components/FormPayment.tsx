@@ -89,7 +89,7 @@ export default function FormPayment() {
         paymentInfo: {
           paymentMethod: "KTB-PT",
           partnerTxnRef: randomRefId,
-          ref1value: randomRefId,
+          ref1value: Date.now().toString(),
           compCode: "",
         },
         additionalInfo: {
@@ -148,17 +148,22 @@ export default function FormPayment() {
         }
 
         if (process.env.NEXT_PUBLIC_OAPI_ENV == "uat") {
-          form.partnerInfo.deeplink = `https://euro.promptpostdemo.com/paotang-init`;
+          // form.partnerInfo.deeplink = `https://euro.promptpostdemo.com/paotang-init`;
 
           if (form.additionalInfo) {
             form.additionalInfo.subMerchantName = undefined;
           }
         }
 
+        if (process.env.NEXT_PUBLIC_OVERRIDE_DEEPLINK) {
+          form.partnerInfo.deeplink = process.env.NEXT_PUBLIC_OVERRIDE_DEEPLINK;
+        }
+
         genOpenAPIDeeplink({
           token: genTokenResponse.data.data.access_token,
           deeplinkForm: form,
         });
+
         return;
       }
       setErrorDesc(genTokenResponse.data.message);
@@ -256,8 +261,9 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.ref1value"
               control={control}
-              render={({ field: { onChange } }) => (
+              render={({ field: { value, onChange } }) => (
                 <input
+                  value={value}
                   onChange={onChange}
                   className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
                   maxLength={15}
