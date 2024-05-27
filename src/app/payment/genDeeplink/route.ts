@@ -1,3 +1,5 @@
+import { GenerateDeeplinkOpenAPIForm } from "@/types/openAPI";
+
 declare global {
   var __PARTNER_TXN_REF__: string;
   var __TXN_REF_ID__: string;
@@ -12,16 +14,20 @@ export async function POST(request: Request) {
   if (!globalThis.__ARRAY_TXN_PAIR__) {
     globalThis.__ARRAY_TXN_PAIR__ = [];
   }
-  const req = await request.json();
+  const req = (await request.json()) as GenerateDeeplinkOpenAPIForm;
 
   const token = request.headers.get("Authorization");
-  globalThis.__PARTNER_TXN_REF__ = await req.paymentInfo.partnerTxnRef;
+  globalThis.__PARTNER_TXN_REF__ = req.paymentInfo.partnerTxnRef;
 
   try {
     let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/deeplink`;
 
     if (process.env.NEXT_PUBLIC_OAPI_ENV === "sandbox") {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
+    }
+
+    if (process.env.OVERRIDE_DEEPLINK) {
+      req.partnerInfo.deeplink = process.env.OVERRIDE_DEEPLINK;
     }
 
     const generateDeeplinkResponse = await fetch(url, {
@@ -32,6 +38,8 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify(req),
     });
+
+    console.log(req);
 
     if (!generateDeeplinkResponse.ok) {
       try {
