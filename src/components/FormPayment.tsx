@@ -88,7 +88,7 @@ export default function FormPayment() {
         paymentInfo: {
           paymentMethod: "KTB-PT",
           partnerTxnRef: randomRefId,
-          ref1value: Date.now().toString(),
+          ref1value: Date.now().toString() + "000",
           compCode: "",
         },
         additionalInfo: {
@@ -254,7 +254,7 @@ export default function FormPayment() {
                   value={value}
                   onChange={onChange}
                   className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  maxLength={15}
+                  maxLength={16}
                 ></input>
               )}
             />
