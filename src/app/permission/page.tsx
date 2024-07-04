@@ -1,5 +1,14 @@
 "use client";
+import {
+  initAuth,
+  openPinAndFaceScan,
+} from "@/services/jsBridge/core/authentication";
+import { closeWebview } from "@/services/jsBridge/core/webview";
+import usePinAndFaceScanStore from "@/stores/faceScan";
+import useImageStore from "@/stores/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import Button from "../../components/Button";
 import {
   triggerNativeGetCameraImage,
   triggerNativeGetQrCode,
@@ -8,18 +17,17 @@ import {
   triggerNativeGetGalleryImage,
   triggerNativeSaveImageToGallery,
 } from "../../services/jsBridge/core/gallery";
-import { initAuth } from "../../services/jsBridge/core/intiAuth";
 import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
-import Button from "../../components/Button";
-import { useRouter } from "next/navigation";
-import useImageStore from "@/stores/image";
 
 export default function PermissionPage() {
   const router = useRouter();
   const testMsg = useLocationStore((state) => state.test);
   const inputFile = useRef<HTMLInputElement>(null);
   const setAuthorizationCode = usePaotangPassStore(
+    (state) => state.setAuthorizationCode
+  );
+  const setAuthorizationCodePinAndFaceScan = usePinAndFaceScanStore(
     (state) => state.setAuthorizationCode
   );
   const setBase64Image = useImageStore((state) => state.setBase64);
@@ -93,6 +101,44 @@ export default function PermissionPage() {
     }, handleErrorJSBridge);
   };
 
+  const onClickOpenWebviewJSBridge = () => {
+    router.push("/permission/open-webview");
+  };
+
+  const onClickCloseWebviewJSBridge = () => {
+    closeWebview();
+  };
+
+  const onClickOpenMicrositeJSBridge = () => {
+    router.push("/permission/open-microsite");
+  };
+
+  const onClickOpenWebUrlJSBridge = () => {
+    router.push("/permission/open-web-url");
+  };
+
+  const onClickShareTextJSBridge = () => {
+    router.push("/permission/share-text");
+  };
+
+  const onClickCdiConsentJSBridge = () => {
+    router.push("/permission/cdi-consent");
+  };
+
+  const onClickPinAndFaceScanJSBridge = () => {
+    openPinAndFaceScan(
+      (authorizationCode: string) => {
+        setAuthorizationCodePinAndFaceScan(authorizationCode);
+        router.push(`/permission/pin-and-face-scan`);
+      },
+      (errorCode: string, errorDescription: string) => {
+        router.push(
+          `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+        );
+      }
+    );
+  };
+
   const handleErrorJSBridge = (errorCode: string, errorDescription: string) => {
     router.push(
       `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
@@ -116,6 +162,14 @@ export default function PermissionPage() {
       openPwPCallbackError: null,
       initAuthCallback: null,
       initAuthCallbackError: null,
+      openCdiConsentCallback: null,
+      openCdiConsentCallbackError: null,
+      openPinAndFaceScanCallback: null,
+      openPinAndFaceScanCallbackError: null,
+      openWebviewCallbackError: null,
+      openMicrositeCallbackError: null,
+      openWebUrlCallbackError: null,
+      openWebUrlCallback: null,
     };
   }, []);
 
@@ -192,6 +246,17 @@ export default function PermissionPage() {
         <Button
           label="initAuth for access PT Pass"
           onClick={onClickInitAuthJSBridge}
+        />
+
+        <Button label="openWebUrl" onClick={onClickOpenWebUrlJSBridge} />
+        <Button label="openMicrosite" onClick={onClickOpenMicrositeJSBridge} />
+        <Button label="openWebview" onClick={onClickOpenWebviewJSBridge} />
+        <Button label="closeWebview" onClick={onClickCloseWebviewJSBridge} />
+        <Button label="shareText" onClick={onClickShareTextJSBridge} />
+        <Button label="openCdiConsent" onClick={onClickCdiConsentJSBridge} />
+        <Button
+          label="openPinAndFaceScan"
+          onClick={onClickPinAndFaceScanJSBridge}
         />
       </div>
 
