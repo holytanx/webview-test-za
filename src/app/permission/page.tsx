@@ -109,6 +109,10 @@ export default function PermissionPage() {
     closeWebview();
   };
 
+  const onClickOpenDeeplinkJSBridge = () => {
+    router.push("/permission/open-deeplink");
+  };
+
   const onClickOpenMicrositeJSBridge = () => {
     router.push("/permission/open-microsite");
   };
@@ -167,6 +171,7 @@ export default function PermissionPage() {
       openPinAndFaceScanCallback: null,
       openPinAndFaceScanCallbackError: null,
       openWebviewCallbackError: null,
+      openDeepLinkCallbackError: null,
       openMicrositeCallbackError: null,
       openWebUrlCallbackError: null,
       openWebUrlCallback: null,
@@ -249,6 +254,7 @@ export default function PermissionPage() {
         />
 
         <Button label="openWebUrl" onClick={onClickOpenWebUrlJSBridge} />
+        <Button label="openDeeplink" onClick={onClickOpenDeeplinkJSBridge} />
         <Button label="openMicrosite" onClick={onClickOpenMicrositeJSBridge} />
         <Button label="openWebview" onClick={onClickOpenWebviewJSBridge} />
         <Button label="closeWebview" onClick={onClickCloseWebviewJSBridge} />

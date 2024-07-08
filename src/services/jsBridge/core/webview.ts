@@ -17,6 +17,25 @@ const openWebUrl = (
   }
 };
 
+const openDeepLink = (
+  deepLink: string,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.openDeepLinkCallbackError = callbackError;
+    window.JSBridge.openDeepLink?.(deepLink);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.openDeepLinkCallbackError = callbackError;
+    const message = {
+      name: "openDeepLink",
+      deepLink: deepLink,
+    };
+    window.webkit.messageHandlers.observer.postMessage(message);
+  }
+};
+
 const openMicrosite = (
   webUrl: string,
   title: string,
@@ -82,4 +101,11 @@ const closeWebview = () => {
   }
 };
 
-export { openWebUrl, openMicrosite, openWebview, closeWebview, shareText };
+export {
+  openWebUrl,
+  openDeepLink,
+  openMicrosite,
+  openWebview,
+  closeWebview,
+  shareText,
+};
