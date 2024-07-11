@@ -64,7 +64,7 @@ const openWebview = (
   if (window.JSBridge) {
     // android
     window.JSBridge.openWebviewCallbackError = callbackError;
-    window.JSBridge.openMicrosite?.(webUrl);
+    window.JSBridge.openWebview?.(webUrl);
   } else if (window.webkit) {
     // ios
     window.bridge.openWebviewCallbackError = callbackError;
