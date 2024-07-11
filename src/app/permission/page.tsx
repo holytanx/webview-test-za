@@ -118,7 +118,7 @@ export default function PermissionPage() {
   };
 
   const onClickOpenWebUrlJSBridge = () => {
-    router.push("/permission/open-web-url");
+    router.push("/permission/open-external-browser");
   };
 
   const onClickShareTextJSBridge = () => {
@@ -173,8 +173,7 @@ export default function PermissionPage() {
       openWebviewCallbackError: null,
       openDeepLinkCallbackError: null,
       openMicrositeCallbackError: null,
-      openWebUrlCallbackError: null,
-      openWebUrlCallback: null,
+      openExternalBrowserCallbackError: null,
     };
   }, []);
 
@@ -253,7 +252,7 @@ export default function PermissionPage() {
           onClick={onClickInitAuthJSBridge}
         />
 
-        <Button label="openWebUrl" onClick={onClickOpenWebUrlJSBridge} />
+        <Button label="openExternalBrowser" onClick={onClickOpenWebUrlJSBridge} />
         <Button label="openDeeplink" onClick={onClickOpenDeeplinkJSBridge} />
         <Button label="openMicrosite" onClick={onClickOpenMicrositeJSBridge} />
         <Button label="openWebview" onClick={onClickOpenWebviewJSBridge} />

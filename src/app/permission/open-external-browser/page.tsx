@@ -1,7 +1,7 @@
 "use client";
 
 import Button from "@/components/Button";
-import { openWebUrl } from "@/services/jsBridge/core/webview";
+import { openExternalBrowser } from "@/services/jsBridge/core/webview";
 import { Input } from "antd";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -22,7 +22,7 @@ export default function OpenWebview() {
   });
 
   const onSubmit = (data: OpenWebviewForm) => {
-    openWebUrl(data.webUrl, (errorCode: string, errorDescription: string) => {
+    openExternalBrowser(data.webUrl, (errorCode: string, errorDescription: string) => {
       router.push(
         `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
       );
@@ -51,7 +51,7 @@ export default function OpenWebview() {
         )}
       />
       <p className="text-red-500">{form.formState.errors.webUrl?.message}</p>
-      <Button label="Open Web URL" type="submit" />
+      <Button label="Open External Browser" type="submit" />
     </form>
   );
 }

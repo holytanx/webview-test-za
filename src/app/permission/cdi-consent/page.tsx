@@ -2,7 +2,7 @@
 
 import Button from "@/components/Button";
 import { openCdiConsent } from "@/services/jsBridge/core/authentication";
-import { openWebUrl } from "@/services/jsBridge/core/webview";
+import { openExternalBrowser } from "@/services/jsBridge/core/webview";
 import { Input } from "antd";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";

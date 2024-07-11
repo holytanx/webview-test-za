@@ -1,16 +1,16 @@
-const openWebUrl = (
+const openExternalBrowser = (
   webUrl: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
   if (window.JSBridge) {
     // android
-    window.bridge.openWebUrlCallbackError = callbackError;
-    window.JSBridge.openWebUrl?.(webUrl);
+    window.bridge.openExternalBrowserCallbackError = callbackError;
+    window.JSBridge.openExternalBrowser?.(webUrl);
   } else if (window.webkit) {
     // ios
-    window.bridge.openWebUrlCallbackError = callbackError;
+    window.bridge.openExternalBrowserCallbackError = callbackError;
     const message = {
-      name: "openWebUrl",
+      name: "openExternalBrowser",
       webUrl: webUrl,
     };
     window.webkit.messageHandlers.observer.postMessage(message);
@@ -102,7 +102,7 @@ const closeWebview = () => {
 };
 
 export {
-  openWebUrl,
+  openExternalBrowser,
   openDeepLink,
   openMicrosite,
   openWebview,
