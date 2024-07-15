@@ -125,8 +125,8 @@ export default function PermissionPage() {
     router.push("/permission/share-text");
   };
 
-  const onClickCdiConsentJSBridge = () => {
-    router.push("/permission/cdi-consent");
+  const onClickAgreementFlowJSBridge = () => {
+    router.push("/permission/agreement-flow");
   };
 
   const onClickPinAndFaceScanJSBridge = () => {
@@ -166,8 +166,8 @@ export default function PermissionPage() {
       openPwPCallbackError: null,
       initAuthCallback: null,
       initAuthCallbackError: null,
-      openCdiConsentCallback: null,
-      openCdiConsentCallbackError: null,
+      openAgreementFlowCallback: null,
+      openAgreementFlowCallbackError: null,
       openPinAndFaceScanCallback: null,
       openPinAndFaceScanCallbackError: null,
       openWebviewCallbackError: null,
@@ -258,7 +258,7 @@ export default function PermissionPage() {
         <Button label="openWebview" onClick={onClickOpenWebviewJSBridge} />
         <Button label="closeWebview" onClick={onClickCloseWebviewJSBridge} />
         <Button label="shareText" onClick={onClickShareTextJSBridge} />
-        <Button label="openCdiConsent" onClick={onClickCdiConsentJSBridge} />
+        <Button label="openAgreementFlow" onClick={onClickAgreementFlowJSBridge} />
         <Button
           label="openPinAndFaceScan"
           onClick={onClickPinAndFaceScanJSBridge}

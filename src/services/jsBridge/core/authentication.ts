@@ -17,23 +17,23 @@ const initAuth = (
   }
 };
 
-const openCdiConsent = (
-  workflowId: string,
-  callback: (accepted: boolean) => void,
+const openAgreementFlow = (
+  agreementFlowId: string,
+  callback: () => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
   if (window.JSBridge) {
     // android
-    window.bridge.openCdiConsentCallbackError = callbackError;
-    window.bridge.openCdiConsentCallback = callback;
-    window.JSBridge.openCdiConsent?.(workflowId);
+    window.bridge.openAgreementFlowCallbackError = callbackError;
+    window.bridge.openAgreementFlowCallback = callback;
+    window.JSBridge.openAgreementFlow?.(agreementFlowId);
   } else if (window.webkit) {
     // ios
-    window.bridge.openCdiConsentCallbackError = callbackError;
-    window.bridge.openCdiConsentCallback = callback;
+    window.bridge.openAgreementFlowCallbackError = callbackError;
+    window.bridge.openAgreementFlowCallback = callback;
     const message = {
-      name: "openCdiConsent",
-      workflowId: workflowId,
+      name: "openAgreementFlow",
+      workflowId: agreementFlowId,
     };
     window.webkit.messageHandlers.observer.postMessage(message);
   }
@@ -57,4 +57,4 @@ const openPinAndFaceScan = (
   }
 };
 
-export { initAuth, openCdiConsent, openPinAndFaceScan };
+export { initAuth, openAgreementFlow, openPinAndFaceScan };
