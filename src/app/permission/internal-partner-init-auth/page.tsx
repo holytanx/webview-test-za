@@ -16,9 +16,6 @@ type InternalPartnerInitAuthForm = {
 
 export default function InternalPartnerInitAuth() {
   const router = useRouter();
-  // const setAuthorizationCode = usePaotangPassStore(
-  //   (state) => state.setAuthorizationCode
-  // );
 
   const [authorizationCode, setAuthorizationCode] = useState<string | null>(
     null
@@ -55,14 +52,6 @@ export default function InternalPartnerInitAuth() {
         <p>
           <b>Authorization Code:</b> {authorizationCode ?? "no data"}
         </p>
-
-        <Button
-          className="w-full"
-          label="Back"
-          onClick={() => {
-            setAuthorizationCode(null);
-          }}
-        />
       </div>
     );
   }
