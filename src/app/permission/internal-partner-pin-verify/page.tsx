@@ -18,7 +18,7 @@ type InternalPartnerPinVerifyForm = {
 export default function InternalPartnerPinVerify() {
   const router = useRouter();
 
-  const [pinVerRefId, setPinVerRefId] = useState<string | null>("null");
+  const [pinVerRefId, setPinVerRefId] = useState<string | null>(null);
 
   const form = useForm<InternalPartnerPinVerifyForm>({
     mode: "onChange",
