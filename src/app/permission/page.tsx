@@ -129,6 +129,14 @@ export default function PermissionPage() {
     router.push("/permission/agreement-flow");
   };
 
+  const onClickInternalPartnerInitAuthJSBridge = () => {
+    router.push("/permission/internal-partner-init-auth");
+  };
+
+  const onClickInternalPartnerPinVerifyJSBridge = () => {
+    router.push("/permission/internal-partner-pin-verify");
+  };
+
   const onClickPinAndFaceScanJSBridge = () => {
     openPinAndFaceScan(
       (authorizationCode: string) => {
@@ -174,6 +182,10 @@ export default function PermissionPage() {
       openDeepLinkCallbackError: null,
       openMicrositeCallbackError: null,
       openExternalBrowserCallbackError: null,
+      internalPartnerInitAuthCallback: null,
+      internalPartnerInitAuthCallbackError: null,
+      internalPartnerPinVerifyCallback: null,
+      internalPartnerPinVerifyCallbackError: null,
     };
   }, []);
 
@@ -252,16 +264,30 @@ export default function PermissionPage() {
           onClick={onClickInitAuthJSBridge}
         />
 
-        <Button label="openExternalBrowser" onClick={onClickOpenWebUrlJSBridge} />
+        <Button
+          label="openExternalBrowser"
+          onClick={onClickOpenWebUrlJSBridge}
+        />
         <Button label="openDeeplink" onClick={onClickOpenDeeplinkJSBridge} />
         <Button label="openMicrosite" onClick={onClickOpenMicrositeJSBridge} />
         <Button label="openWebview" onClick={onClickOpenWebviewJSBridge} />
         <Button label="closeWebview" onClick={onClickCloseWebviewJSBridge} />
         <Button label="shareText" onClick={onClickShareTextJSBridge} />
-        <Button label="openAgreementFlow" onClick={onClickAgreementFlowJSBridge} />
+        <Button
+          label="openAgreementFlow"
+          onClick={onClickAgreementFlowJSBridge}
+        />
         <Button
           label="openPinAndFaceScan"
           onClick={onClickPinAndFaceScanJSBridge}
+        />
+        <Button
+          label="internalPartnerInitAuth"
+          onClick={onClickInternalPartnerInitAuthJSBridge}
+        />
+        <Button
+          label="internalPartnerPinVerify"
+          onClick={onClickInternalPartnerPinVerifyJSBridge}
         />
       </div>
 

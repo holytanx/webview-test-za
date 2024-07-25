@@ -57,4 +57,56 @@ const openPinAndFaceScan = (
   }
 };
 
-export { initAuth, openAgreementFlow, openPinAndFaceScan };
+const internalPartnerInitAuth = (
+  controlStepFlow: string,
+  navigateFlow: string,
+  callback: (authorizationCode: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.internalPartnerInitAuthCallback = callback;
+    window.bridge.internalPartnerInitAuthCallbackError = callbackError;
+    window.JSBridge.internalPartnerInitAuth?.(controlStepFlow, navigateFlow);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.internalPartnerInitAuthCallback = callback;
+    window.bridge.internalPartnerInitAuthCallbackError = callbackError;
+    const message = {
+      name: "internalPartnerInitAuth",
+      controlStepFlow: controlStepFlow,
+      navigateFlow: navigateFlow,
+    };
+    window.webkit.messageHandlers.observer.postMessage(message);
+  }
+};
+
+const internalPartnerPinVerify = (
+  partnerReqId: string,
+  callback: (pinVerRefId: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.internalPartnerPinVerifyCallback = callback;
+    window.bridge.internalPartnerPinVerifyCallbackError = callbackError;
+    window.JSBridge.internalPartnerPinVerify?.(partnerReqId);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.internalPartnerPinVerifyCallback = callback;
+    window.bridge.internalPartnerPinVerifyCallbackError = callbackError;
+    const message = {
+      name: "internalPartnerPinVerify",
+      partnerReqId: partnerReqId,
+    };
+    window.webkit.messageHandlers.observer.postMessage(message);
+  }
+};
+
+export {
+  initAuth,
+  openAgreementFlow,
+  openPinAndFaceScan,
+  internalPartnerInitAuth,
+  internalPartnerPinVerify,
+};

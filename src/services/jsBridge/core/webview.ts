@@ -39,19 +39,38 @@ const openDeepLink = (
 const openMicrosite = (
   webUrl: string,
   title: string,
+  providerName: string,
+  callback: (result: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
   if (window.JSBridge) {
     // android
+    window.bridge.openMicrositeCallback = callback;
     window.bridge.openMicrositeCallbackError = callbackError;
-    window.JSBridge.openMicrosite?.(webUrl, title);
+    window.JSBridge.openMicrosite?.(webUrl, title, providerName);
   } else if (window.webkit) {
     // ios
+    window.bridge.openMicrositeCallback = callback;
     window.bridge.openMicrositeCallbackError = callbackError;
     const message = {
       name: "openMicrosite",
       webUrl: webUrl,
       title: title,
+      providerName: providerName,
+    };
+    window.webkit.messageHandlers.observer.postMessage(message);
+  }
+};
+
+const closeMicrositeWithResult = (result: string) => {
+  if (window.JSBridge) {
+    // android
+    window.JSBridge.closeMicrositeWithResult?.(result);
+  } else if (window.webkit) {
+    // ios
+    const message = {
+      name: "closeMicrositeWithResult",
+      result: result,
     };
     window.webkit.messageHandlers.observer.postMessage(message);
   }
@@ -105,6 +124,7 @@ export {
   openExternalBrowser,
   openDeepLink,
   openMicrosite,
+  closeMicrositeWithResult,
   openWebview,
   closeWebview,
   shareText,
