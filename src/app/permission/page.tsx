@@ -181,6 +181,7 @@ export default function PermissionPage() {
       openPinAndFaceScanCallbackError: null,
       openWebviewCallbackError: null,
       openDeepLinkCallbackError: null,
+      openMicrositeCallback: null,
       openMicrositeCallbackError: null,
       openExternalBrowserCallbackError: null,
       internalPartnerInitAuthCallback: null,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { DatePicker } from "antd";
+import { DatePicker, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
@@ -12,9 +12,7 @@ import CurrencyInput from "react-currency-input-field";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import openAPIService from "../https/openAPI/openAPIService";
-import {
-  GenerateDeeplinkOpenAPIForm
-} from "../types/openAPI";
+import { GenerateDeeplinkOpenAPIForm } from "../types/openAPI";
 import Button from "./Button";
 
 dayjs.extend(buddhistEra);
@@ -24,6 +22,7 @@ export default function FormPayment() {
   const randomRefId = uuidv4();
 
   const [errorDesc, setErrorDesc] = useState<string>("");
+  const [useGWallet, setUseGWallet] = useState<boolean>(false);
 
   const openPwP = (
     ppoaTnxRefId: string,
@@ -81,7 +80,7 @@ export default function FormPayment() {
     },
   });
 
-  const { handleSubmit, control, getValues } =
+  const { handleSubmit, control, getValues, setValue } =
     useForm<GenerateDeeplinkOpenAPIForm>({
       defaultValues: {
         partnerTxnCreatedDt: dayjs().format(),
@@ -175,6 +174,20 @@ export default function FormPayment() {
     }
   }, [deeplinkResponse]);
 
+  useEffect(() => {
+    setValue("additionalInfo.additionalInfo7", useGWallet ? "GWallet" : "");
+  }, [setValue, useGWallet]);
+
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
+  }
+
   return (
     /* "handleSubmit" will validate your inputs before invoking "onSubmit" */
     <form
@@ -261,6 +274,54 @@ export default function FormPayment() {
           </div>
 
           <div className="flex-1">
+            <h3 className="m-0">Ref 2 value</h3>
+            <Controller
+              name="paymentInfo.ref2value"
+              control={control}
+              render={({ field: { value, onChange } }) => (
+                <input
+                  value={value}
+                  onChange={onChange}
+                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
+                  maxLength={16}
+                ></input>
+              )}
+            />
+          </div>
+
+          <div className="flex-1">
+            <h3 className="m-0">Ref 3 value</h3>
+            <Controller
+              name="paymentInfo.ref3value"
+              control={control}
+              render={({ field: { value, onChange } }) => (
+                <input
+                  value={value}
+                  onChange={onChange}
+                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
+                  maxLength={16}
+                ></input>
+              )}
+            />
+          </div>
+
+          <div className="flex-1">
+            <h3 className="m-0">Ref 4 value</h3>
+            <Controller
+              name="paymentInfo.ref4value"
+              control={control}
+              render={({ field: { value, onChange } }) => (
+                <input
+                  value={value}
+                  onChange={onChange}
+                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
+                  maxLength={16}
+                ></input>
+              )}
+            />
+          </div>
+
+          <div className="flex-1">
             <h3 className="m-0">Total Amount</h3>
             <Controller
               name="paymentInfo.amount"
@@ -280,6 +341,16 @@ export default function FormPayment() {
                 />
               )}
             />
+          </div>
+
+          <div className="flex-1 flex gap-[16px]">
+            <Switch
+              value={useGWallet}
+              onChange={(e) => {
+                setUseGWallet(e);
+              }}
+            />
+            <h3 className="m-0">G wallet</h3>
           </div>
         </div>
       </div>
