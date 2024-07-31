@@ -194,7 +194,7 @@ export default function FormPayment() {
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col w-full h-screen min-h-[550px] py-[16px] gap-[32px]"
     >
-      <div className="flex flex-col justify-between h-full">
+      <div className="flex flex-col justify-between">
         <div className="flex flex-col gap-[36px]">
           <h2 className="m-0">Set expiration time</h2>
 
@@ -354,6 +354,7 @@ export default function FormPayment() {
           </div>
         </div>
       </div>
+
       <div className="w-full flex flex-col gap-[16px]">
         {errorDesc ? <p className="text-red-700">{errorDesc}</p> : null}
         <input
