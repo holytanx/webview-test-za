@@ -80,6 +80,20 @@ export default function FormPayment() {
     },
   });
 
+  const genRefValue = (length: number) => {
+    let ref = Date.now().toString();
+
+    if (ref.length > length) {
+      return ref.slice(0, length);
+    }
+
+    if (ref.length < length) {
+      return ref + "0".repeat(length - ref.length);
+    }
+
+    return ref;
+  };
+
   const { handleSubmit, control, getValues, setValue } =
     useForm<GenerateDeeplinkOpenAPIForm>({
       defaultValues: {
@@ -87,7 +101,7 @@ export default function FormPayment() {
         paymentInfo: {
           paymentMethod: "KTB-PT",
           partnerTxnRef: randomRefId,
-          ref1value: Date.now().toString() + "000",
+          ref1value: genRefValue(13),
           compCode: "",
         },
         additionalInfo: {
