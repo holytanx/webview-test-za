@@ -72,6 +72,7 @@ export default function OpenMicrosite() {
             <Input
               value={field.value}
               onChange={(e) => field.onChange(e.target.value)}
+              allowClear
             />
           )}
         />
