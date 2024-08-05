@@ -37,7 +37,7 @@ const triggerNativeSaveImageToGallery = (
   }
 };
 
-const getGalleryImage = (
+const getGalleryImageMVP2_2 = (
   config: string,
   callback: (base64Image: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
@@ -61,5 +61,5 @@ const getGalleryImage = (
 export {
   triggerNativeGetGalleryImage,
   triggerNativeSaveImageToGallery,
-  getGalleryImage,
+  getGalleryImageMVP2_2,
 };

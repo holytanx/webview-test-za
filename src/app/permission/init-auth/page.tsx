@@ -1,6 +1,6 @@
 "use client";
 import Button from "@/components/Button";
-import { initAuth } from "@/services/jsBridge/core/authentication";
+import { initAuthMVP2_2 } from "@/services/jsBridge/core/authentication";
 import { Input } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { useRouter } from "next/navigation";
@@ -92,7 +92,7 @@ export default function InitAuth() {
   });
 
   const onSubmit = (data: InitAuthForm) => {
-    initAuth(
+    initAuthMVP2_2(
       data.clientId,
       data.scope,
       (authorizationCode: string) => {

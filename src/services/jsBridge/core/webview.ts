@@ -120,6 +120,19 @@ const closeWebview = () => {
   }
 };
 
+const closeToPaotangHome = (card: string) => {
+  if (window.JSBridge) {
+    // android
+    window.JSBridge.closeToPaotangHome?.(card);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "closeToPaotangHome",
+      card: card,
+    });
+  }
+};
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -128,4 +141,5 @@ export {
   openWebview,
   closeWebview,
   shareText,
+  closeToPaotangHome,
 };

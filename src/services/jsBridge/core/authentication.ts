@@ -1,4 +1,23 @@
-const initAuth = (
+const initAuthMVP1_1 = (
+  callback: (authorizationCode: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.initAuthCallback = callback;
+    window.bridge.initAuthCallbackError = callbackError;
+    window.JSBridge.initAuth?.();
+  } else if (window.webkit) {
+    // ios
+    window.bridge.initAuthCallback = callback;
+    window.bridge.initAuthCallbackError = callbackError;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "initAuth",
+    });
+  }
+};
+
+const initAuthMVP2_2 = (
   clientId: string,
   scope: string,
   callback: (authorizationCode: string) => void,
@@ -109,7 +128,8 @@ const internalPartnerPinVerify = (
 };
 
 export {
-  initAuth,
+  initAuthMVP1_1,
+  initAuthMVP2_2,
   openAgreementFlow,
   openPinAndFaceScan,
   internalPartnerInitAuth,
