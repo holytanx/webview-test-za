@@ -127,6 +127,35 @@ const internalPartnerPinVerify = (
   }
 };
 
+const internalPartnerFaceScan = (
+  agreementFlowId: string,
+  productRefId: string,
+  productType: string,
+  callback: () => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.internalPartnerFaceScanCallback = callback;
+    window.bridge.internalPartnerFaceScanCallbackError = callbackError;
+    window.JSBridge.internalPartnerFaceScan?.(
+      agreementFlowId,
+      productRefId,
+      productType
+    );
+  } else if (window.webkit) {
+    // ios
+    window.bridge.internalPartnerFaceScanCallback = callback;
+    window.bridge.internalPartnerFaceScanCallbackError = callbackError;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "internalPartnerFaceScan",
+      agreementFlowId: agreementFlowId,
+      productRefId: productRefId,
+      productType: productType,
+    });
+  }
+};
+
 export {
   initAuthMVP1_1,
   initAuthMVP2_2,
@@ -134,4 +163,5 @@ export {
   openPinAndFaceScan,
   internalPartnerInitAuth,
   internalPartnerPinVerify,
+  internalPartnerFaceScan,
 };

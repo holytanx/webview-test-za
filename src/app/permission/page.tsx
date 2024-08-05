@@ -168,6 +168,10 @@ export default function PermissionPage() {
     router.push("/permission/close-to-paotang-home");
   };
 
+  const onClickInternalPartnerFaceScanJSBridge = () => {
+    router.push("/permission/internal-partner-face-scan");
+  };
+
   const handleErrorJSBridge = (errorCode: string, errorDescription: string) => {
     router.push(
       `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
@@ -204,6 +208,9 @@ export default function PermissionPage() {
       internalPartnerInitAuthCallbackError: null,
       internalPartnerPinVerifyCallback: null,
       internalPartnerPinVerifyCallbackError: null,
+      internalPartnerGATaggingCallbackError: null,
+      internalPartnerFaceScanCallback: null,
+      internalPartnerFaceScanCallbackError: null,
     };
   }, []);
 
@@ -324,6 +331,10 @@ export default function PermissionPage() {
         <Button
           label="[MVP2.2] getGalleryImage"
           onClick={onClickGetGalleryImageJSBridge}
+        />
+        <Button
+          label="[MVP2.2] internalPartnerFaceScan"
+          onClick={onClickInternalPartnerFaceScanJSBridge}
         />
         <Button
           label="[MVP2.2] internalPartnerGATagging"
