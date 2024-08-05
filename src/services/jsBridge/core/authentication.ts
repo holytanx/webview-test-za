@@ -33,7 +33,7 @@ const openAgreementFlow = (
     window.bridge.openAgreementFlowCallback = callback;
     const message = {
       name: "openAgreementFlow",
-      workflowId: agreementFlowId,
+      agreementFlowId: agreementFlowId,
     };
     window.webkit.messageHandlers.observer.postMessage(message);
   }
