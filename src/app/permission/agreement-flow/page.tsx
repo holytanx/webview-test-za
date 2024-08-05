@@ -2,10 +2,9 @@
 
 import Button from "@/components/Button";
 import { openAgreementFlow } from "@/services/jsBridge/core/authentication";
-import { openExternalBrowser } from "@/services/jsBridge/core/webview";
 import { Input } from "antd";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 type OpenCDIConsentForm = {
@@ -28,6 +27,7 @@ export default function OpenWebview() {
     openAgreementFlow(
       data.agreementFlowId,
       () => {
+        console.log("Agreement flow completed");
         setAccepted(true);
       },
       (errorCode: string, errorDescription: string) => {
