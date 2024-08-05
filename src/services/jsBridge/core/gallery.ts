@@ -37,4 +37,29 @@ const triggerNativeSaveImageToGallery = (
   }
 };
 
-export { triggerNativeGetGalleryImage, triggerNativeSaveImageToGallery };
+const getGalleryImage = (
+  config: string,
+  callback: (base64Image: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.getGalleryImageCallbackError = callbackError;
+    window.bridge.getGalleryImageCallback = callback;
+    window.JSBridge.getGalleryImage?.(config);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.getGalleryImageCallbackError = callbackError;
+    window.bridge.getGalleryImageCallback = callback;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "getGalleryImage",
+      config: config,
+    });
+  }
+};
+
+export {
+  triggerNativeGetGalleryImage,
+  triggerNativeSaveImageToGallery,
+  getGalleryImage,
+};

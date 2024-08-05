@@ -52,13 +52,13 @@ const openMicrosite = (
     // ios
     window.bridge.openMicrositeCallback = callback;
     window.bridge.openMicrositeCallbackError = callbackError;
-    const message = {
+
+    window.webkit.messageHandlers.observer.postMessage({
       name: "openMicrosite",
       webUrl: webUrl,
       title: title,
       providerName: providerName,
-    };
-    window.webkit.messageHandlers.observer.postMessage(message);
+    });
   }
 };
 

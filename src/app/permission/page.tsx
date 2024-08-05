@@ -96,10 +96,7 @@ export default function PermissionPage() {
   };
 
   const onClickInitAuthJSBridge = () => {
-    initAuth((authorizationCode: string) => {
-      setAuthorizationCode(authorizationCode);
-      router.push("/permission/init-auth-callback");
-    }, handleErrorJSBridge);
+    router.push("/permission/init-auth");
   };
 
   const onClickOpenWebviewJSBridge = () => {
@@ -197,7 +194,7 @@ export default function PermissionPage() {
       {testMsg}
       <div className="flex flex-col gap-[16px]">
         <Button
-          label="เปิดกล้อง - JSBridge"
+          label="[MVP1] เปิดกล้อง - JSBridge"
           onClick={onClickOpenCameraJSBridge}
         />
         <Button
@@ -213,11 +210,11 @@ export default function PermissionPage() {
           }}
         />
         <Button
-          label="เปิด gallery - JSBridge"
+          label="[MVP1] เปิด gallery - JSBridge"
           onClick={onClickOpenGalleryJSBridge}
         />
         <Button
-          label="save image - JSBridge"
+          label="[MVP1] save image - JSBridge"
           onClick={() => {
             onClickSaveImageJSBridge(
               "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
@@ -241,15 +238,18 @@ export default function PermissionPage() {
           ></Button>
         </div>
 
-        <Button label="Scan QR Code" onClick={onClickScanQRCodeJSBridge} />
         <Button
-          label="get location One time - JSBridge"
+          label="[MVP1] Scan QR Code"
+          onClick={onClickScanQRCodeJSBridge}
+        />
+        <Button
+          label="[MVP1] get location One time - JSBridge"
           onClick={() => {
             router.push("/permission/location?mode=jsbridge&continuous=false");
           }}
         />
         <Button
-          label="get location Continuous - JSBridge"
+          label="[MVP1] get location Continuous - JSBridge"
           onClick={() => {
             router.push("/permission/location?mode=jsbridge&continuous=true");
           }}
@@ -261,34 +261,43 @@ export default function PermissionPage() {
             router.push("/permission/location?mode=js");
           }}
         />
-        <Button
-          label="initAuth for access PT Pass"
-          onClick={onClickInitAuthJSBridge}
-        />
+        <Button label="[MVP2.2] initAuth" onClick={onClickInitAuthJSBridge} />
 
         <Button
-          label="openExternalBrowser"
+          label="[MVP2.2] openExternalBrowser"
           onClick={onClickOpenWebUrlJSBridge}
         />
-        <Button label="openDeeplink" onClick={onClickOpenDeeplinkJSBridge} />
-        <Button label="openMicrosite" onClick={onClickOpenMicrositeJSBridge} />
-        <Button label="openWebview" onClick={onClickOpenWebviewJSBridge} />
-        <Button label="closeWebview" onClick={onClickCloseWebviewJSBridge} />
-        <Button label="shareText" onClick={onClickShareTextJSBridge} />
         <Button
-          label="openAgreementFlow"
+          label="[MVP2.2] openDeeplink"
+          onClick={onClickOpenDeeplinkJSBridge}
+        />
+        <Button
+          label="[MVP2.2] openMicrosite"
+          onClick={onClickOpenMicrositeJSBridge}
+        />
+        <Button
+          label="[MVP2.2] openWebview"
+          onClick={onClickOpenWebviewJSBridge}
+        />
+        <Button
+          label="[MVP2.1] closeWebview"
+          onClick={onClickCloseWebviewJSBridge}
+        />
+        <Button label="[MVP2.2] shareText" onClick={onClickShareTextJSBridge} />
+        <Button
+          label="[MVP2.2] openAgreementFlow"
           onClick={onClickAgreementFlowJSBridge}
         />
         <Button
-          label="openPinAndFaceScan"
+          label="[MVP2.2] openPinAndFaceScan"
           onClick={onClickPinAndFaceScanJSBridge}
         />
         <Button
-          label="internalPartnerInitAuth"
+          label="[MVP2.2] internalPartnerInitAuth"
           onClick={onClickInternalPartnerInitAuthJSBridge}
         />
         <Button
-          label="internalPartnerPinVerify"
+          label="[MVP2.2] internalPartnerPinVerify"
           onClick={onClickInternalPartnerPinVerifyJSBridge}
         />
       </div>

@@ -1,4 +1,6 @@
 const initAuth = (
+  clientId: string,
+  scope: string,
   callback: (authorizationCode: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
@@ -6,14 +8,17 @@ const initAuth = (
     // android
     window.bridge.initAuthCallback = callback;
     window.bridge.initAuthCallbackError = callbackError;
-    window.JSBridge.initAuth?.();
+    window.JSBridge.initAuth?.(clientId, scope);
   } else if (window.webkit) {
     // ios
     window.bridge.initAuthCallback = callback;
     window.bridge.initAuthCallbackError = callbackError;
 
-    const message = { name: "initAuth" };
-    window.webkit.messageHandlers.observer.postMessage(message);
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "initAuth",
+      clientId: clientId,
+      scope: scope,
+    });
   }
 };
 
