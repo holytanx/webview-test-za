@@ -14,6 +14,7 @@ import { v4 as uuidv4 } from "uuid";
 import openAPIService from "../https/openAPI/openAPIService";
 import { GenerateDeeplinkOpenAPIForm } from "../types/openAPI";
 import Button from "./Button";
+import { openPwP } from "@/services/jsBridge/core/pwp";
 
 dayjs.extend(buddhistEra);
 
@@ -24,29 +25,29 @@ export default function FormPayment() {
   const [errorDesc, setErrorDesc] = useState<string>("");
   const [useGWallet, setUseGWallet] = useState<boolean>(false);
 
-  const openPwP = (
-    ppoaTnxRefId: string,
-    callbackError: (errorCode: string, errorDescription: string) => void
-  ) => {
-    try {
-      if (window.JSBridge) {
-        // android
-        window.bridge.openPwPCallbackError = callbackError;
-        window.JSBridge.openPwP?.(ppoaTnxRefId);
-      } else if (window.webkit) {
-        // ios
-        window.bridge.openPwPCallbackError = callbackError;
-        const message = {
-          name: "openPwP",
-          ppoaTnxRefId: ppoaTnxRefId,
-        };
-        window.webkit.messageHandlers.observer.postMessage(message);
-      }
-    } catch (error) {
-      console.log("openPwP kaboom");
-      console.log(error);
-    }
-  };
+  // const openPwP = (
+  //   ppoaTnxRefId: string,
+  //   callbackError: (errorCode: string, errorDescription: string) => void
+  // ) => {
+  //   try {
+  //     if (window.JSBridge) {
+  //       // android
+  //       window.bridge.openPwPCallbackError = callbackError;
+  //       window.JSBridge.openPwP?.(ppoaTnxRefId);
+  //     } else if (window.webkit) {
+  //       // ios
+  //       window.bridge.openPwPCallbackError = callbackError;
+  //       const message = {
+  //         name: "openPwP",
+  //         ppoaTnxRefId: ppoaTnxRefId,
+  //       };
+  //       window.webkit.messageHandlers.observer.postMessage(message);
+  //     }
+  //   } catch (error) {
+  //     console.log("openPwP kaboom");
+  //     console.log(error);
+  //   }
+  // };
 
   const { mutate: genToken, data: genTokenResponse } = useMutation({
     mutationFn: openAPIService.generateToken,
