@@ -43,6 +43,12 @@ const openMicrosite = (
   callback: (result: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+
+  window.bridge = {
+    openMicrositeCallback: null,
+    openMicrositeCallbackError: null,
+  };
+
   if (window.JSBridge) {
     // android
     window.bridge.openMicrositeCallback = callback;

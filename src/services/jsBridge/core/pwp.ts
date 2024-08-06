@@ -2,6 +2,10 @@ const openPwP = (
   ppoaTnxRefId: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    openPwPCallbackError: null,
+  };
+
   if (window.JSBridge) {
     // android
     window.bridge.openPwPCallbackError = callbackError;

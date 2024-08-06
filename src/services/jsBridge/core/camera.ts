@@ -2,6 +2,11 @@ const triggerNativeGetCameraImage = (
   callback: (base64Image: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    getCameraImageCallbackError: null,
+    getCameraImageCallback: null,
+  };
+
   if (window.JSBridge) {
     // android
     window.bridge.getCameraImageCallbackError = callbackError;
@@ -21,6 +26,10 @@ const triggerNativeGetQrCode = (
   callback: (qrData: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    getQrCodeCallbackError: null,
+    getQrCodeCallback: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.getQrCodeCallbackError = callbackError;
