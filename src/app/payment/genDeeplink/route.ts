@@ -33,6 +33,13 @@ export async function POST(request: Request) {
       req.partnerInfo.deeplink = process.env.OVERRIDE_DEEPLINK;
     }
 
+    if (
+      process.env.APP_TYPE != "sandbox" &&
+      req.additionalInfo?.subMerchantName
+    ) {
+      req.additionalInfo.subMerchantName = undefined;
+    }
+
     const generateDeeplinkResponse = await fetch(url, {
       method: "POST",
       headers: {

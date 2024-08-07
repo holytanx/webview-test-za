@@ -132,12 +132,6 @@ export default function FormPayment() {
           form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format();
         }
 
-        if (process.env.NEXT_PUBLIC_OAPI_ENV !== "sandbox") {
-          if (form.additionalInfo) {
-            form.additionalInfo.subMerchantName = undefined;
-          }
-        }
-
         genOpenAPIDeeplink({
           token: genTokenResponse.data.data.access_token,
           deeplinkForm: form,
