@@ -21,7 +21,7 @@ export default function Error() {
           className="w-full"
           label="Back"
           onClick={() => {
-            router.push("/permission");
+            router.push("/payment");
           }}
         />
       </div>

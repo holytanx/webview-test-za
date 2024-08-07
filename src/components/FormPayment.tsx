@@ -1,12 +1,13 @@
 "use client";
 
+import { openPwP } from "@/services/jsBridge/core/pwp";
 import { useMutation } from "@tanstack/react-query";
 import { DatePicker, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
 import buddhistEra from "dayjs/plugin/buddhistEra";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CurrencyInput from "react-currency-input-field";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
@@ -14,7 +15,6 @@ import { v4 as uuidv4 } from "uuid";
 import openAPIService from "../https/openAPI/openAPIService";
 import { GenerateDeeplinkOpenAPIForm } from "../types/openAPI";
 import Button from "./Button";
-import { openPwP } from "@/services/jsBridge/core/pwp";
 
 dayjs.extend(buddhistEra);
 
@@ -53,7 +53,7 @@ export default function FormPayment() {
     mutationFn: openAPIService.generateToken,
     onError: (error: AxiosError) => {
       console.error("Mutation error:", error);
-      redirect(
+      router.push(
         `/payment/error?code=${error.code}&description=${error.message}`
       );
     },
@@ -68,7 +68,7 @@ export default function FormPayment() {
     mutationFn: openAPIService.generateOpenAPIDeeplink,
     onError: (error: AxiosError) => {
       console.error("Mutation error111:", error);
-      redirect(
+      router.push(
         `/payment/error?code=${error.code}&description=${error.message}`
       );
     },
@@ -182,8 +182,12 @@ export default function FormPayment() {
         console.log("trigger jsbridge");
         const ppoaTnxRefId = deeplinkResponse.data.txnRefId;
 
+        console.log("ppoaTnxRefId", ppoaTnxRefId);
+
         openPwP(ppoaTnxRefId, (errorCode: string, errorDescription: string) => {
-          redirect(`/error?code=${errorCode}&description=${errorDescription}`);
+          router.push(
+            `/payment/error?code=${errorCode}&description=${errorDescription}`
+          );
         });
       }
     }
@@ -376,6 +380,16 @@ export default function FormPayment() {
           type="submit"
           className="h-[48px] text-[18px] font-semibold bg-blue-600 text-white border-0 rounded-[4px]"
           value="Checkout"
+          // onClick={() => {
+          //   openPwP(
+          //     "39177c30-0b14-413a-9153-5fdb55abdd97",
+          //     (errorCode: string, errorDescription: string) => {
+          //       router.push(
+          //         `/payment/error?code=${errorCode}&description=${errorDescription}`
+          //       );
+          //     }
+          //   );
+          // }}
         />
 
         <Button

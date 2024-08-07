@@ -5,7 +5,7 @@ const openPwP = (
   window.bridge = {
     openPwPCallbackError: null,
   };
-
+  
   if (window.JSBridge) {
     // android
     window.bridge.openPwPCallbackError = callbackError;
