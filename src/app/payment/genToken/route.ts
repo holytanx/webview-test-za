@@ -5,6 +5,10 @@ export async function POST() {
   console.log(
     "Client Secret: " + process.env.CLIENT_SECRET?.slice(0, 8) + "..."
   );
+  console.log(
+    "URL: " +
+      `${process.env.OPEN_API_EXTERNAL_BASE_URL}/oauth/authentication/api/v2/token`
+  );
 
   try {
     const tokenResponse = await fetch(
