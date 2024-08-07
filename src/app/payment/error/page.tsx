@@ -7,8 +7,8 @@ export default function Error() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const errorCode = searchParams.get("errorCode");
-  const errorDescription = searchParams.get("errorDescription");
+  const errorCode = searchParams.get("code");
+  const errorDescription = searchParams.get("description");
 
   return (
     <div className="h-screen flex flex-col justify-center items-center">
