@@ -15,7 +15,7 @@ export async function POST(
 
   try {
     let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/inquiry/${txnRefIdValue}`;
-    if (process.env.NEXT_PUBLIC_OAPI_ENV === "sandbox") {
+    if (process.env.APP_TYPE === "sandbox") {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/inquiry/${txnRefIdValue}`;
     }
 
