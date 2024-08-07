@@ -2,7 +2,7 @@
 
 import { openPwP } from "@/services/jsBridge/core/pwp";
 import { useMutation } from "@tanstack/react-query";
-import { DatePicker, InputNumber, Switch } from "antd";
+import { DatePicker, Input, InputNumber, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
@@ -188,9 +188,13 @@ export default function FormPayment() {
         <div className="flex flex-col gap-[36px]">
           <h2 className="m-0">Set expiration time</h2>
 
-          <div className="flex-1 w-full">
+          <div className="flex-1">
             <h3 className="m-0">Partner Transaction Ref</h3>
-            <p className="m-0">{getValues("paymentInfo.partnerTxnRef")}</p>
+            <Controller
+              name="paymentInfo.partnerTxnRef"
+              control={control}
+              render={({ field }) => <Input {...field} allowClear />}
+            />
           </div>
 
           <div className="flex-1 w-full">
@@ -198,16 +202,15 @@ export default function FormPayment() {
             <Controller
               name="txnSessionValidUntil"
               control={control}
-              render={({ field: { onChange, value } }) => (
+              render={({ field }) => (
                 <DatePicker
+                  style={{ width: "100%" }}
                   showTime
                   locale={buddhistLocale}
-                  onChange={(e) => {
-                    onChange(e);
-                  }}
                   minDate={dayjs()}
                   format={dateTimeFormat}
-                  value={value}
+                  {...field}
+                  placement="bottomRight"
                 />
               )}
             />
@@ -218,14 +221,7 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.billerId"
               control={control}
-              render={({ field: { onChange, value } }) => (
-                <input
-                  value={value}
-                  onChange={onChange}
-                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  maxLength={15}
-                ></input>
-              )}
+              render={({ field }) => <Input {...field} allowClear />}
             />
           </div>
 
@@ -234,14 +230,7 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.compCode"
               control={control}
-              render={({ field: { onChange, value } }) => (
-                <input
-                  value={value}
-                  onChange={onChange}
-                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  maxLength={15}
-                ></input>
-              )}
+              render={({ field }) => <Input {...field} allowClear />}
             />
           </div>
 
@@ -250,14 +239,7 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.ref1value"
               control={control}
-              render={({ field: { value, onChange } }) => (
-                <input
-                  value={value}
-                  onChange={onChange}
-                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  maxLength={16}
-                ></input>
-              )}
+              render={({ field }) => <Input {...field} allowClear />}
             />
           </div>
 
@@ -266,14 +248,7 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.ref2value"
               control={control}
-              render={({ field: { value, onChange } }) => (
-                <input
-                  value={value}
-                  onChange={onChange}
-                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  maxLength={16}
-                ></input>
-              )}
+              render={({ field }) => <Input {...field} allowClear />}
             />
           </div>
 
@@ -282,14 +257,7 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.ref3value"
               control={control}
-              render={({ field: { value, onChange } }) => (
-                <input
-                  value={value}
-                  onChange={onChange}
-                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  maxLength={16}
-                ></input>
-              )}
+              render={({ field }) => <Input {...field} allowClear />}
             />
           </div>
 
@@ -298,14 +266,7 @@ export default function FormPayment() {
             <Controller
               name="paymentInfo.ref4value"
               control={control}
-              render={({ field: { value, onChange } }) => (
-                <input
-                  value={value}
-                  onChange={onChange}
-                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  maxLength={16}
-                ></input>
-              )}
+              render={({ field }) => <Input {...field} allowClear />}
             />
           </div>
 
@@ -316,10 +277,9 @@ export default function FormPayment() {
               control={control}
               render={({ field }) => (
                 <InputNumber
-                  style={{ width: 190 }}
+                  style={{ width: "100%" }}
                   className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
                   type="number"
-                  placeholder="0"
                   {...field}
                 />
               )}
@@ -344,16 +304,6 @@ export default function FormPayment() {
           type="submit"
           className="h-[48px] text-[18px] font-semibold bg-blue-600 text-white border-0 rounded-[4px]"
           value="Checkout"
-          // onClick={() => {
-          //   openPwP(
-          //     "39177c30-0b14-413a-9153-5fdb55abdd97",
-          //     (errorCode: string, errorDescription: string) => {
-          //       router.push(
-          //         `/payment/error?code=${errorCode}&description=${errorDescription}`
-          //       );
-          //     }
-          //   );
-          // }}
         />
 
         <Button
