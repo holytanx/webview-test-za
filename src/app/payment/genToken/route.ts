@@ -1,5 +1,11 @@
 export async function POST() {
   var formBody = `client_id=${process.env.CLIENT_ID}&client_secret=${process.env.CLIENT_SECRET}`;
+  console.log("App Type: " + process.env.APP_TYPE);
+  console.log("Client ID: " + process.env.CLIENT_ID);
+  console.log(
+    "Client Secret: " + process.env.CLIENT_SECRET?.slice(0, 8) + "..."
+  );
+
   try {
     const tokenResponse = await fetch(
       `${process.env.OPEN_API_EXTERNAL_BASE_URL}/oauth/authentication/api/v2/token`,
