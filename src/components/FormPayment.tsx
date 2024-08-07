@@ -2,14 +2,13 @@
 
 import { openPwP } from "@/services/jsBridge/core/pwp";
 import { useMutation } from "@tanstack/react-query";
-import { DatePicker, Switch } from "antd";
+import { DatePicker, InputNumber, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
 import buddhistEra from "dayjs/plugin/buddhistEra";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import CurrencyInput from "react-currency-input-field";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import openAPIService from "../https/openAPI/openAPIService";
@@ -24,30 +23,6 @@ export default function FormPayment() {
 
   const [errorDesc, setErrorDesc] = useState<string>("");
   const [useGWallet, setUseGWallet] = useState<boolean>(false);
-
-  // const openPwP = (
-  //   ppoaTnxRefId: string,
-  //   callbackError: (errorCode: string, errorDescription: string) => void
-  // ) => {
-  //   try {
-  //     if (window.JSBridge) {
-  //       // android
-  //       window.bridge.openPwPCallbackError = callbackError;
-  //       window.JSBridge.openPwP?.(ppoaTnxRefId);
-  //     } else if (window.webkit) {
-  //       // ios
-  //       window.bridge.openPwPCallbackError = callbackError;
-  //       const message = {
-  //         name: "openPwP",
-  //         ppoaTnxRefId: ppoaTnxRefId,
-  //       };
-  //       window.webkit.messageHandlers.observer.postMessage(message);
-  //     }
-  //   } catch (error) {
-  //     console.log("openPwP kaboom");
-  //     console.log(error);
-  //   }
-  // };
 
   const { mutate: genToken, data: genTokenResponse } = useMutation({
     mutationFn: openAPIService.generateToken,
@@ -151,6 +126,8 @@ export default function FormPayment() {
 
         let form = getValues();
 
+        form.paymentInfo.amount = Number(form.paymentInfo.amount);
+
         if (form.txnSessionValidUntil) {
           form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format();
         }
@@ -232,8 +209,6 @@ export default function FormPayment() {
                   showTime
                   locale={buddhistLocale}
                   onChange={(e) => {
-                    // console.log(dayjs(e).format());
-                    // onChange(dayjs(e).format());
                     onChange(e);
                   }}
                   minDate={dayjs()}
@@ -340,23 +315,18 @@ export default function FormPayment() {
             />
           </div>
 
-          <div className="flex-1">
+          <div className="flex-1 w-full">
             <h3 className="m-0">Total Amount</h3>
             <Controller
               name="paymentInfo.amount"
               control={control}
-              render={({ field: { onChange, value } }) => (
-                <CurrencyInput
-                  value={value}
-                  allowNegativeValue={false}
-                  placeholder="00.00 บาท"
-                  decimalsLimit={2}
-                  decimalScale={2}
-                  suffix=" บาท"
+              render={({ field }) => (
+                <InputNumber
+                  style={{ width: 190 }}
                   className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  onValueChange={(e) => {
-                    onChange(Number(e));
-                  }}
+                  type="number"
+                  placeholder="0"
+                  {...field}
                 />
               )}
             />
