@@ -29,6 +29,8 @@ export async function POST(request: Request) {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
 
+    req.partnerInfo.deeplink = `${req.partnerInfo.deeplink}&miniAppUUID=${process.env.MINI_APP_UUID}&destination=miniapp`;
+
     if (process.env.OVERRIDE_DEEPLINK) {
       req.partnerInfo.deeplink = process.env.OVERRIDE_DEEPLINK;
     }
