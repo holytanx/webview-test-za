@@ -23,6 +23,7 @@ export default function FormPayment() {
 
   const [errorDesc, setErrorDesc] = useState<string>("");
   const [useGWallet, setUseGWallet] = useState<boolean>(false);
+  const [miniappUUID, setMiniappUUID] = useState<string>("");
 
   const { mutate: genToken, data: genTokenResponse } = useMutation({
     mutationFn: openAPIService.generateToken,
@@ -126,6 +127,7 @@ export default function FormPayment() {
 
         let form = getValues();
 
+        form.partnerInfo.deeplink += `&miniAppUUID=${miniappUUID}&destination=miniapp`;
         form.paymentInfo.amount = Number(form.paymentInfo.amount);
 
         if (form.txnSessionValidUntil) {
@@ -283,6 +285,17 @@ export default function FormPayment() {
                   {...field}
                 />
               )}
+            />
+          </div>
+
+          <div className="flex-1 w-full">
+            <h3 className="m-0">Mini App UUID*</h3>
+            <Input
+              placeholder="Mini App UUID used for redirect to mini app after payment success"
+              value={miniappUUID}
+              onChange={(e) => {
+                setMiniappUUID(e.target.value);
+              }}
             />
           </div>
 
