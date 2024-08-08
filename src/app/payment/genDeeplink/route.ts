@@ -22,14 +22,14 @@ export async function POST(request: Request) {
   try {
     console.log("APP Type: " + process.env.APP_TYPE);
     console.log("OVERRIDE_DEEPLINK: " + process.env.OVERRIDE_DEEPLINK);
-    console.log("Request body: " + JSON.stringify(req));
-
+    
     let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/deeplink`;
     if (process.env.APP_TYPE === "sandbox") {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
-
+    
     req.partnerInfo.deeplink = `${req.partnerInfo.deeplink}&miniAppUUID=${process.env.MINI_APP_UUID}&destination=miniapp`;
+    console.log("Request body: " + JSON.stringify(req));
 
     if (process.env.OVERRIDE_DEEPLINK) {
       req.partnerInfo.deeplink = process.env.OVERRIDE_DEEPLINK;
