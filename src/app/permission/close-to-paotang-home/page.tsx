@@ -2,7 +2,7 @@
 
 import Button from "@/components/Button";
 import { closeToPaotangHome } from "@/services/jsBridge/core/webview";
-import { Radio, Space } from "antd";
+import { Input, Radio, Space } from "antd";
 import { Controller, useForm } from "react-hook-form";
 
 type CloseToPaotangHomeForm = {
@@ -83,6 +83,13 @@ export default function InternalPartnerInitAuth() {
             </Space>
           </Radio.Group>
         )}
+      />
+
+      <Input
+        onChange={(e) => {
+          form.setValue("type", e.target.value);
+        }}
+        placeholder="custom key"
       />
 
       <Button label="Submit" type="submit" />

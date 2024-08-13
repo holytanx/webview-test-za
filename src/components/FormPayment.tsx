@@ -2,7 +2,7 @@
 
 import { openPwP } from "@/services/jsBridge/core/pwp";
 import { useMutation } from "@tanstack/react-query";
-import { DatePicker, Input, InputNumber, Switch } from "antd";
+import { Button, DatePicker, Input, InputNumber, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
@@ -13,7 +13,7 @@ import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import openAPIService from "../https/openAPI/openAPIService";
 import { GenerateDeeplinkOpenAPIForm } from "../types/openAPI";
-import Button from "./Button";
+// import Button from "./Button";
 
 dayjs.extend(buddhistEra);
 
@@ -21,11 +21,12 @@ export default function FormPayment() {
   const router = useRouter();
   const randomRefId = uuidv4();
 
+  const [errorCode, setErrorCode] = useState<string>("");
   const [errorDesc, setErrorDesc] = useState<string>("");
   const [useGWallet, setUseGWallet] = useState<boolean>(false);
   const [miniappUUID, setMiniappUUID] = useState<string>("");
 
-  const { mutate: genToken, data: genTokenResponse } = useMutation({
+  const { mutate: genToken, data: genTokenResponse, isPending: isLoadinggenGenToken } = useMutation({
     mutationFn: openAPIService.generateToken,
     onError: (error: AxiosError) => {
       console.error("Mutation error:", error);
@@ -40,7 +41,7 @@ export default function FormPayment() {
     },
   });
 
-  const { mutate: genOpenAPIDeeplink, data: deeplinkResponse } = useMutation({
+  const { mutate: genOpenAPIDeeplink, data: deeplinkResponse, isPending: isLoadingGenDeeplink } = useMutation({
     mutationFn: openAPIService.generateOpenAPIDeeplink,
     onError: (error: AxiosError) => {
       console.error("Mutation error111:", error);
@@ -119,6 +120,7 @@ export default function FormPayment() {
   };
 
   useEffect(() => {
+    setErrorCode("");
     setErrorDesc("");
     if (genTokenResponse) {
       if (genTokenResponse.data.code == "0000") {
@@ -141,14 +143,17 @@ export default function FormPayment() {
 
         return;
       }
+      setErrorCode(genTokenResponse.data.code);
       setErrorDesc(genTokenResponse.data.message);
     }
   }, [genOpenAPIDeeplink, genTokenResponse, getValues]);
 
   useEffect(() => {
+    setErrorCode("");
     setErrorDesc("");
     if (deeplinkResponse) {
       if (deeplinkResponse.data.status) {
+        setErrorCode(deeplinkResponse.data.status.code ?? "");
         setErrorDesc(deeplinkResponse.data.status.description ?? "");
       }
       if (deeplinkResponse.data.txnRefId) {
@@ -184,7 +189,7 @@ export default function FormPayment() {
     /* "handleSubmit" will validate your inputs before invoking "onSubmit" */
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col w-full h-screen min-h-[550px] py-[16px] gap-[32px]"
+      className="flex flex-col w-full min-h-[550px] py-[16px] gap-[32px]"
     >
       <div className="flex flex-col justify-between">
         <div className="flex flex-col gap-[36px]">
@@ -312,19 +317,30 @@ export default function FormPayment() {
       </div>
 
       <div className="w-full flex flex-col gap-[16px]">
-        {errorDesc ? <p className="text-red-700">{errorDesc}</p> : null}
-        <input
-          type="submit"
-          className="h-[48px] text-[18px] font-semibold bg-blue-600 text-white border-0 rounded-[4px]"
-          value="Checkout"
-        />
-
+        <div>
+          {errorCode ? (
+            <p>
+              errorCode:
+              <span className="text-red-700"> {errorCode}</span>
+            </p>
+          ) : null}
+          {errorDesc ? (
+            <p>
+              errorDescription:
+              <span className="text-red-700">{errorDesc}</span>
+            </p>
+          ) : null}
+        </div>
+        <Button type="primary" htmlType="submit" loading={isLoadinggenGenToken || isLoadingGenDeeplink}>
+          Checkout
+        </Button>
         <Button
-          label="Back"
           onClick={() => {
             router.push("/");
           }}
-        />
+        >
+          Back
+        </Button>
       </div>
     </form>
   );

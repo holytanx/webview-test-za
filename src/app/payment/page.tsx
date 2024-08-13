@@ -11,7 +11,7 @@ export default function PaymantPage() {
   }, []);
 
   return (
-    <div className="">
+    <div className="pb-[16px]">
       <FromPayment />
     </div>
   );

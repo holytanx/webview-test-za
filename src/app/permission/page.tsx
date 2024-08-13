@@ -316,10 +316,7 @@ export default function PermissionPage() {
           label="[MVP2.2] openAgreementFlow"
           onClick={onClickAgreementFlowJSBridge}
         />
-        <Button
-          label="[MVP2.2] openPinAndFaceScan"
-          onClick={onClickPinAndFaceScanJSBridge}
-        />
+
         <Button
           label="[MVP2.2] internalPartnerInitAuth"
           onClick={onClickInternalPartnerInitAuthJSBridge}
