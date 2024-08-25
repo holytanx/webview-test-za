@@ -1,7 +1,8 @@
 "use client";
 
+import appConfigService from "@/https/appConfig/appConfigService";
 import { openPwP } from "@/services/jsBridge/core/pwp";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Button, DatePicker, Input, InputNumber, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
@@ -26,7 +27,11 @@ export default function FormPayment() {
   const [useGWallet, setUseGWallet] = useState<boolean>(false);
   const [miniappUUID, setMiniappUUID] = useState<string>("");
 
-  const { mutate: genToken, data: genTokenResponse, isPending: isLoadinggenGenToken } = useMutation({
+  const {
+    mutate: genToken,
+    data: genTokenResponse,
+    isPending: isLoadinggenGenToken,
+  } = useMutation({
     mutationFn: openAPIService.generateToken,
     onError: (error: AxiosError) => {
       console.error("Mutation error:", error);
@@ -41,7 +46,16 @@ export default function FormPayment() {
     },
   });
 
-  const { mutate: genOpenAPIDeeplink, data: deeplinkResponse, isPending: isLoadingGenDeeplink } = useMutation({
+  const appConfig = useQuery({
+    queryKey: ["appConfig"],
+    queryFn: appConfigService.getAppConfig,
+  });
+
+  const {
+    mutate: genOpenAPIDeeplink,
+    data: deeplinkResponse,
+    isPending: isLoadingGenDeeplink,
+  } = useMutation({
     mutationFn: openAPIService.generateOpenAPIDeeplink,
     onError: (error: AxiosError) => {
       console.error("Mutation error111:", error);
@@ -94,7 +108,7 @@ export default function FormPayment() {
           subMerchantName: "mock merchant name",
         },
         partnerInfo: {
-          deeplink: `${process.env.NEXT_PUBLIC_WEBVIEW_BASE_URL}/payment/result?partnerTxnRef=${randomRefId}`,
+          deeplink: `${appConfig.data?.data.appUrl}/payment/result?partnerTxnRef=${randomRefId}`,
         },
       },
     });
@@ -183,6 +197,14 @@ export default function FormPayment() {
 
   if (!isClient) {
     return null;
+  }
+
+  if (appConfig.isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (appConfig.isError) {
+    return <div>Error: {(appConfig.error as Error).message}</div>;
   }
 
   return (
@@ -331,7 +353,11 @@ export default function FormPayment() {
             </p>
           ) : null}
         </div>
-        <Button type="primary" htmlType="submit" loading={isLoadinggenGenToken || isLoadingGenDeeplink}>
+        <Button
+          type="primary"
+          htmlType="submit"
+          loading={isLoadinggenGenToken || isLoadingGenDeeplink}
+        >
           Checkout
         </Button>
         <Button

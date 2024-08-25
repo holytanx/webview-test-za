@@ -1,6 +1,6 @@
-import { ErrorBoundary } from "next/dist/client/components/error-boundary";
+"use client";
+
 import React, { Suspense } from "react";
-import Error from "./error";
 
 interface propsType {
   children: React.ReactNode;

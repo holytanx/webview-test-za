@@ -21,11 +21,12 @@ export async function POST(request: Request) {
 
   try {
     console.log("APP Type: " + process.env.APP_TYPE);
+    console.log(process.env.APP_TYPE?.includes("sandbox"));
     console.log("OVERRIDE_DEEPLINK: " + process.env.OVERRIDE_DEEPLINK);
     console.log("Request body: " + JSON.stringify(req));
 
     let url = `${process.env.OPEN_API_BASE_URL}/oapi/payment/deeplink`;
-    if (process.env.APP_TYPE === "sandbox") {
+    if (process.env.APP_TYPE?.includes("sandbox")) {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
 
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     if (
-      process.env.APP_TYPE != "sandbox" &&
+      !process.env.APP_TYPE?.includes("sandbox") &&
       req.additionalInfo?.subMerchantName
     ) {
       req.additionalInfo.subMerchantName = undefined;

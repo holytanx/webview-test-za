@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { Inter } from "next/font/google";
 import VConsoleWrapper from "../components/VConsoleWrapper";
 import "./globals.css";
+import QueryClientWrapper from "@/components/QueryClientWrapper";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -16,7 +17,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} px-[8px]`}>{children}</body>
+      <body className={`${inter.className} px-[8px]`}>
+        <QueryClientWrapper>{children}</QueryClientWrapper>
+      </body>
       <VConsoleWrapper />
     </html>
   );

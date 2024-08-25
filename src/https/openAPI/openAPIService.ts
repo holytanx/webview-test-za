@@ -1,24 +1,31 @@
 import {
+  ExchangeTokenRequest,
+  ExchangeTokenResponse,
+} from "@/types/api/internal/exchange-token";
+import {
   GenerateDeeplinkOpenAPIRequest,
   GenerateDeeplinkOpenAPIResponse,
-  GenerateTokenRequest,
   GenerateTokenResponse,
   InquiryTransactionOpenAPIRequest,
   InquiryTransactionOpenAPIResponse,
 } from "../../types/openAPI";
-import { axiosOpenAPITokenService, axiosOpenAPIService } from "../httpsOpenAPI";
+import { httpClient } from "../httpClient";
+import {
+  GetCustomerProfileRequest,
+  GetCustomerProfileResponse,
+} from "@/types/api/internal/get-customer-profile";
 
 class OpenAPIService {
   generateToken() {
-    return axiosOpenAPITokenService.post<GenerateTokenResponse>(
-      `/genToken`,
+    return httpClient.post<GenerateTokenResponse>(
+      `/api/oapi/payment/generate-token`,
       null,
       {}
     );
   }
   generateOpenAPIDeeplink(payload: GenerateDeeplinkOpenAPIRequest) {
-    return axiosOpenAPIService.post<GenerateDeeplinkOpenAPIResponse>(
-      `/genDeeplink`,
+    return httpClient.post<GenerateDeeplinkOpenAPIResponse>(
+      `/api/oapi/payment/generate-deeplink`,
       payload.deeplinkForm,
       {
         headers: {
@@ -29,12 +36,8 @@ class OpenAPIService {
   }
 
   inquiryOpenAPITransaction(payload: InquiryTransactionOpenAPIRequest) {
-    return axiosOpenAPIService.post<InquiryTransactionOpenAPIResponse>(
-      // `pwp/v1/open-api/payment/inquiry/37782a3c-d049-43ad-83a3-b6ba12f40850`, //success
-      // `pwp/v1/open-api/payment/inquiry/55258363-c0fb-4cbc-98ff-feec3dd19d5e`, //fail
-      // `pwp/v1/open-api/payment/inquiry/${localStorage.getItem("txnRefId")}`,
-      `/inquiryTxn/${payload.partnerTransactionParam}`,
-      // localStorage.getItem("txnRefId"),
+    return httpClient.post<InquiryTransactionOpenAPIResponse>(
+      `/api/oapi/payment/inquiry-transaction/${payload.partnerTransactionParam}`,
       {},
       {
         headers: {
@@ -43,6 +46,50 @@ class OpenAPIService {
       }
     );
   }
+
+  exchangeToken = async (
+    req: ExchangeTokenRequest
+  ): Promise<ExchangeTokenResponse> => {
+    const res = await httpClient.post<ExchangeTokenResponse>(
+      "/api/oapi/pt-pass/exchange-token",
+      req
+    );
+
+    if (res.status !== 200) {
+      throw new Error("Failed to get customer profile");
+    }
+
+    if (res.data.code !== "0000") {
+      throw new Error(res.data.message);
+    }
+
+    return res.data;
+  };
+
+  getCustomerProfile = async (
+    req: GetCustomerProfileRequest
+  ): Promise<GetCustomerProfileResponse> => {
+    const res = await httpClient.post<GetCustomerProfileResponse>(
+      "/api/oapi/pt-pass/get-customer-profile",
+      null,
+      {
+        headers: {
+          Authorization: `Bearer ${req.access_token}`,
+        },
+      }
+    );
+
+    if (res.status !== 200) {
+      throw new Error("Failed to get customer profile");
+    }
+
+    if (res.data.code !== "0000") {
+      throw new Error(res.data.message);
+    }
+
+    return res.data;
+  };
 }
 
-export default new OpenAPIService();
+const openAPIServiceInstance = new OpenAPIService();
+export default openAPIServiceInstance;
