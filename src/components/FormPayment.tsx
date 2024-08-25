@@ -14,7 +14,6 @@ import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import openAPIService from "../https/openAPI/openAPIService";
 import { GenerateDeeplinkOpenAPIForm } from "../types/openAPI";
-// import Button from "./Button";
 
 dayjs.extend(buddhistEra);
 
@@ -160,7 +159,7 @@ export default function FormPayment() {
       setErrorCode(genTokenResponse.data.code);
       setErrorDesc(genTokenResponse.data.message);
     }
-  }, [genOpenAPIDeeplink, genTokenResponse, getValues]);
+  }, [genOpenAPIDeeplink, genTokenResponse, getValues, miniappUUID]);
 
   useEffect(() => {
     setErrorCode("");
@@ -183,7 +182,7 @@ export default function FormPayment() {
         });
       }
     }
-  }, [deeplinkResponse]);
+  }, [deeplinkResponse, router]);
 
   useEffect(() => {
     setValue("additionalInfo.additionalInfo7", useGWallet ? "GWallet" : "");

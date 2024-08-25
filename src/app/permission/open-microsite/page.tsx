@@ -1,11 +1,13 @@
 "use client";
 
 import Button from "@/components/Button";
+import appConfigService from "@/https/appConfig/appConfigService";
 import { openMicrosite } from "@/services/jsBridge/core/webview";
+import { useQuery } from "@tanstack/react-query";
 import { Input } from "antd";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
-import { Controller, set, useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 
 type OpenMicrositeForm = {
   webUrl: string;
@@ -17,13 +19,24 @@ export default function OpenMicrosite() {
   const router = useRouter();
   const [result, setResult] = React.useState<string | null>(null);
 
+  const appConfig = useQuery({
+    queryKey: ["appConfig"],
+    queryFn: appConfigService.getAppConfig,
+  });
+
   const form = useForm<OpenMicrositeForm>({
     defaultValues: {
-      webUrl: process.env.NEXT_PUBLIC_WEBVIEW_BASE_URL + "/microsite",
+      webUrl: "/microsite",
       title: "Microsite demo",
       providerName: "Mini App Company",
     },
   });
+
+  useEffect(() => {
+    if (appConfig.data) {
+      form.setValue("webUrl", appConfig.data.data.appUrl + "/microsite");
+    }
+  }, [appConfig.data, form]);
 
   const onSubmit = (data: OpenMicrositeForm) => {
     openMicrosite(
@@ -40,6 +53,14 @@ export default function OpenMicrosite() {
       }
     );
   };
+
+  if (appConfig.isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (appConfig.isError) {
+    return <div>Error: {appConfig.error.message}</div>;
+  }
 
   if (result) {
     return (

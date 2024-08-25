@@ -6,5 +6,6 @@ export interface AppConfigResponse extends CommonApiResponse {
     appType: string;
     ptPassClientId: string;
     ptPassScope: string;
+    cdiConsentWorkflowId: string;
   };
 }
