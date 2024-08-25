@@ -3,7 +3,7 @@ import { httpClient } from "../httpClient";
 
 class AppConfigService {
   async getAppConfig(): Promise<AppConfigResponse> {
-    const res = await httpClient.get<AppConfigResponse>("/api/app-config");
+    const res = await httpClient.post<AppConfigResponse>("/api/app-config");
 
     if (!res.data) {
       throw new Error("Failed to fetch app config");

@@ -1,7 +1,6 @@
 import { AppConfigResponse } from "@/types/api/internal/app-config";
 
-export async function GET() {
-  console.log("APP Type: " + process.env.OVERRIDE_DEEPLINK);
+export async function POST() {
   console.log("APP Type: " + process.env.APP_TYPE);
 
   const response: AppConfigResponse = {
@@ -16,7 +15,7 @@ export async function GET() {
   };
 
   console.log("Response: " + JSON.stringify(response));
-  
+
 
   return Response.json({
     code: "0000",
