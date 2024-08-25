@@ -16,6 +16,7 @@ export async function GET() {
   };
 
   console.log("Response: " + JSON.stringify(response));
+  
 
   return Response.json({
     code: "0000",
