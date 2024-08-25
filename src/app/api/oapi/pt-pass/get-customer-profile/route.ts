@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     }
 
     const url = `${
-      process.env.PT_PASS_BASE_URL
+      process.env.PT_PASS_OAPI_BASE_URL
     }/v1/paotangid/get-customer-profile${
       process.env.APP_TYPE?.includes("sandbox") ? "-sandbox" : ""
     }`;
