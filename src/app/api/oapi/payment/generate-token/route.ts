@@ -1,4 +1,6 @@
 export async function POST() {
+  console.log("Starting to generate token");
+
   var formBody = `client_id=${process.env.CLIENT_ID}&client_secret=${process.env.CLIENT_SECRET}`;
   console.log("App Type: " + process.env.APP_TYPE);
   console.log("Client ID: " + process.env.CLIENT_ID);
@@ -25,8 +27,16 @@ export async function POST() {
     if (!tokenResponse.ok) {
       try {
         const errResponseJson = await tokenResponse.json();
+        console.log(
+          `Failed to generate token with http status:${
+            tokenResponse.status
+          } (${JSON.stringify(errResponseJson)})`
+        );
         return Response.json(errResponseJson);
       } catch (err) {
+        console.log(
+          `Failed to generate token with http status:${tokenResponse.status} (${tokenResponse.statusText})`
+        );
         return Response.json({
           code: "9999",
           message: `fail to generate token URL:${tokenResponse.url} with http status:${tokenResponse.status} (${tokenResponse.statusText})`,
@@ -36,8 +46,11 @@ export async function POST() {
 
     const tokenResponseJson = await tokenResponse.json();
 
+    console.log("Generat token successfully");
     return Response.json(tokenResponseJson);
   } catch (err) {
+    console.log(`Failed to generate token with error:${err}`);
+
     return Response.json({
       code: "9999",
       message: `fail to generate token with error:${err}`,

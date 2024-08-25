@@ -1,6 +1,4 @@
-import {
-  ExternalExchangeTokenResponse
-} from "@/types/api/external/exchange-token";
+import { ExternalExchangeTokenResponse } from "@/types/api/external/exchange-token";
 import {
   ExchangeTokenRequest,
   ExchangeTokenResponse,
@@ -8,6 +6,7 @@ import {
 import { randomUUID } from "crypto";
 
 export async function POST(request: Request) {
+  console.log("Starting to exchange token");
   try {
     const reqBody = (await request.json()) as ExchangeTokenRequest;
 
@@ -37,6 +36,9 @@ export async function POST(request: Request) {
 
     if (rawResponse.status !== 200) {
       const res = await rawResponse.text();
+      console.log(
+        `Failed to exchange token with http status ${rawResponse.status} ${res}`
+      );
       return Response.json({
         code: "EX9999",
         message: `fail to exchange token, with http status ${rawResponse.status} ${res}`,
@@ -54,8 +56,10 @@ export async function POST(request: Request) {
       },
     };
 
+    console.log("Exchange token successfully");
     return Response.json(response);
   } catch (error) {
+    console.log(`Failed to exchange token ${error}`);
     return Response.json({
       code: "CL9999",
       message: `fail to exchange token ${error}`,

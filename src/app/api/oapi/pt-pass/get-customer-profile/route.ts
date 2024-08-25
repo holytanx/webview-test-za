@@ -2,8 +2,8 @@ import { ExternalGetCustomerProfileResponse } from "@/types/api/external/get-cus
 import { GetCustomerProfileResponse } from "@/types/api/internal/get-customer-profile";
 
 export async function POST(request: Request) {
+  console.log("Starting to get customer profile");
   try {
-    console.log("Starting to get customer profile");
     console.log("APP Type: " + process.env.APP_TYPE);
 
     const accessToken = request.headers.get("Authorization");
@@ -44,7 +44,6 @@ export async function POST(request: Request) {
     const customerProfile =
       (await rawResponse.json()) as ExternalGetCustomerProfileResponse;
 
-    console.log("Get customer profile success");
     const response: GetCustomerProfileResponse = {
       code: "0000",
       message: "",
@@ -54,6 +53,7 @@ export async function POST(request: Request) {
         email: customerProfile.data.email,
       },
     };
+    console.log("Get customer profile successfully");
     return Response.json(response);
   } catch (error) {
     console.log("Get customer profile failed with error " + error);

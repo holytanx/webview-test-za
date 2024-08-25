@@ -7,6 +7,8 @@ declare global {
 }
 
 export async function POST(request: Request) {
+  console.log("Starting to generate deeplink");
+
   globalThis.__PARTNER_TXN_REF__ = "";
   globalThis.__TXN_REF_ID__ = "";
 
@@ -53,8 +55,16 @@ export async function POST(request: Request) {
     if (!generateDeeplinkResponse.ok) {
       try {
         const errResponseJson = await generateDeeplinkResponse.json();
+        console.log(
+          `Failed to generate deeplink with http status:${
+            generateDeeplinkResponse.status
+          } (${JSON.stringify(errResponseJson)})`
+        );
         return Response.json(errResponseJson);
       } catch (err) {
+        console.log(
+          `Failed to parse error response from OAPI generate deeplink URL:${generateDeeplinkResponse.url} with http status:${generateDeeplinkResponse.status} (${generateDeeplinkResponse.statusText})`
+        );
         return Response.json({
           status: {
             code: "9999",
@@ -80,8 +90,10 @@ export async function POST(request: Request) {
     console.log("-product result-");
     console.log(generateDeeplinkJson);
 
+    console.log("Deeplink generate successfully");
     return Response.json(generateDeeplinkJson);
   } catch (err) {
+    console.log("Failed to generate deeplink with error " + err);
     return Response.json({
       status: {
         code: "9999",
