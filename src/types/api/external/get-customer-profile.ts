@@ -4,18 +4,18 @@ export interface ExternalGetCustomerProfileRequest {}
 
 export interface ExternalGetCustomerProfileResponse extends CommonApiResponse {
   data: {
-    cid: string;
-    fullNameEn: {
-      engFirstName: string;
-      engLastName: string;
-      engMiddleName: string;
+    cid?: string;
+    fullNameEn?: {
+      engFirstName?: string;
+      engLastName?: string;
+      engMiddleName?: string;
     };
-    fullNameTh: {
-      thaiFirstName: string;
-      thaiLastName: string;
-      thaiMiddleName: string;
+    fullNameTh?: {
+      thaiFirstName?: string;
+      thaiLastName?: string;
+      thaiMiddleName?: string;
     };
-    title: string;
+    title?: string;
   };
 }
 

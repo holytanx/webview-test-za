@@ -142,7 +142,6 @@ export default function FormPayment() {
 
         let form = getValues();
 
-        form.partnerInfo.deeplink += `&miniAppUUID=${miniappUUID}&destination=miniapp`;
         form.paymentInfo.amount = Number(form.paymentInfo.amount);
 
         if (form.txnSessionValidUntil) {
@@ -151,7 +150,13 @@ export default function FormPayment() {
 
         genOpenAPIDeeplink({
           token: genTokenResponse.data.data.access_token,
-          deeplinkForm: form,
+          deeplinkForm: {
+            ...form,
+            partnerInfo: {
+              ...form.partnerInfo,
+              deeplink: `${form.partnerInfo.deeplink}&miniAppUUID=${miniappUUID}&destination=miniapp`,
+            },
+          },
         });
 
         return;

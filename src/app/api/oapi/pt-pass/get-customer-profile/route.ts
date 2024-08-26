@@ -48,18 +48,18 @@ export async function POST(request: Request) {
       code: "0000",
       message: "",
       data: {
-        cid: customerProfile.data.cid,
+        cid: customerProfile.data.cid ?? "",
         fullNameEn: {
-          engFirstName: customerProfile.data.fullNameEn.engFirstName,
-          engLastName: customerProfile.data.fullNameEn.engLastName,
-          engMiddleName: customerProfile.data.fullNameEn.engMiddleName,
+          engFirstName: customerProfile.data.fullNameEn?.engFirstName ?? "",
+          engLastName: customerProfile.data.fullNameEn?.engLastName ?? "",
+          engMiddleName: customerProfile.data.fullNameEn?.engMiddleName ?? "",
         },
         fullNameTh: {
-          thaiFirstName: customerProfile.data.fullNameTh.thaiFirstName,
-          thaiLastName: customerProfile.data.fullNameTh.thaiLastName,
-          thaiMiddleName: customerProfile.data.fullNameTh.thaiMiddleName,
+          thaiFirstName: customerProfile.data.fullNameTh?.thaiFirstName ?? "",
+          thaiLastName: customerProfile.data.fullNameTh?.thaiLastName ?? "",
+          thaiMiddleName: customerProfile.data.fullNameTh?.thaiMiddleName ?? "",
         },
-        title: customerProfile.data.title,
+        title: customerProfile.data.title ?? "",
       },
     };
     console.log("Get customer profile successfully");
