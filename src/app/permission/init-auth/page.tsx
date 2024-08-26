@@ -148,6 +148,7 @@ export default function InitAuth() {
         <Button
           label="Reset result"
           onClick={() => {
+            setAuthorizationCode(null);
             setCustomerProfile(null);
           }}
         />
