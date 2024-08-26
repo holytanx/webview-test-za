@@ -140,14 +140,12 @@ export default function InitAuth() {
     return (
       <div className="flex flex-col gap-[32px]">
         <div className="flex flex-col gap-[16px]">
+          <p>Cid: {customerProfile.data.cid ?? "no data"}</p>
           <p>
-            <b>Cid:</b> {customerProfile.data.cid ?? "no data"}
+            {`Full name: ${customerProfile.data.fullNameTh.thaiFirstName} ${customerProfile.data.fullNameTh.thaiMiddleName} ${customerProfile.data.fullNameTh.thaiLastName}`}
           </p>
           <p>
-            {`<b>Full name:</b> ${customerProfile.data.fullNameTh.thaiFirstName} ${customerProfile.data.fullNameTh.thaiMiddleName} ${customerProfile.data.fullNameTh.thaiLastName}`}
-          </p>
-          <p>
-            {`<b>Full name (en):</b> ${customerProfile.data.fullNameEn.engFirstName} ${customerProfile.data.fullNameEn.engMiddleName} ${customerProfile.data.fullNameEn.engLastName}`}
+            {`Full name (en): ${customerProfile.data.fullNameEn.engFirstName} ${customerProfile.data.fullNameEn.engMiddleName} ${customerProfile.data.fullNameEn.engLastName}`}
           </p>
         </div>
 
