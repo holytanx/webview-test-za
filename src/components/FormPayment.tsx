@@ -194,6 +194,7 @@ export default function FormPayment() {
         "partnerInfo.deeplink",
         `${appConfig.data?.data.appUrl}/payment/result?partnerTxnRef=${randomRefId}`
       );
+      setValue("paymentInfo.partnerTxnRef", randomRefId);
     }
   }, [appConfig.data, randomRefId, setValue]);
 

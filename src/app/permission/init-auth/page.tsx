@@ -139,11 +139,17 @@ export default function InitAuth() {
   ) {
     return (
       <div className="flex flex-col gap-[32px]">
-        <p>
-          <b>Cid:</b> {customerProfile.data.cid ?? "no data"}
-          <b>Email:</b> {customerProfile.data.email ?? "no data"}
-          <b>Mobile No:</b> {customerProfile.data.mobileNo ?? "no data"}
-        </p>
+        <div className="flex flex-col gap-[16px]">
+          <p>
+            <b>Cid:</b> {customerProfile.data.cid ?? "no data"}
+          </p>
+          <p>
+            <b>Email:</b> {customerProfile.data.email ?? "no data"}
+          </p>
+          <p>
+            <b>Mobile No:</b> {customerProfile.data.mobileNo ?? "no data"}
+          </p>
+        </div>
 
         <Button
           label="Reset result"
