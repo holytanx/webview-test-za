@@ -3,7 +3,7 @@
 import appConfigService from "@/https/appConfig/appConfigService";
 import { openPwP } from "@/services/jsBridge/core/pwp";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Button, DatePicker, Input, InputNumber, Switch } from "antd";
+import { Button, DatePicker, Divider, Input, InputNumber, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
@@ -25,6 +25,9 @@ export default function FormPayment() {
   const [errorDesc, setErrorDesc] = useState<string>("");
   const [useGWallet, setUseGWallet] = useState<boolean>(false);
   const [miniappUUID, setMiniappUUID] = useState<string>("");
+
+  const [openWithTxnRefId, setOpenWithTxnRefId] = useState<boolean>(false);
+  const [txnRefId, setTxnRefId] = useState<string>("");
 
   const {
     mutate: genToken,
@@ -178,11 +181,11 @@ export default function FormPayment() {
       }
       if (deeplinkResponse.data.txnRefId) {
         console.log("trigger jsbridge");
-        const ppoaTnxRefId = deeplinkResponse.data.txnRefId;
+        const ppoaTxnRefId = deeplinkResponse.data.txnRefId;
 
-        console.log("ppoaTnxRefId", ppoaTnxRefId);
+        console.log("ppoaTxnRefId", ppoaTxnRefId);
 
-        openPwP(ppoaTnxRefId, (errorCode: string, errorDescription: string) => {
+        openPwP(ppoaTxnRefId, (errorCode: string, errorDescription: string) => {
           router.push(
             `/payment/error?code=${errorCode}&description=${errorDescription}`
           );
@@ -223,136 +226,167 @@ export default function FormPayment() {
     return <div>Error: {(appConfig.error as Error).message}</div>;
   }
 
+  const generateDeeplinkForm = () => {
+    return (
+      <>
+        <div className="flex flex-col justify-between">
+          <div className="flex flex-col gap-[36px]">
+            <h2 className="m-0">Set expiration time</h2>
+
+            <div className="flex-1">
+              <h3 className="m-0">Partner Transaction Ref</h3>
+              <Controller
+                name="paymentInfo.partnerTxnRef"
+                control={control}
+                render={({ field }) => <Input {...field} allowClear />}
+              />
+            </div>
+
+            <div className="flex-1 w-full">
+              <h3 className="m-0">Select Date and Time</h3>
+              <Controller
+                name="txnSessionValidUntil"
+                control={control}
+                render={({ field }) => (
+                  <DatePicker
+                    style={{ width: "100%" }}
+                    showTime
+                    locale={buddhistLocale}
+                    minDate={dayjs()}
+                    format={dateTimeFormat}
+                    {...field}
+                    placement="bottomRight"
+                  />
+                )}
+              />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="m-0">Biller ID</h3>
+              <Controller
+                name="paymentInfo.billerId"
+                control={control}
+                render={({ field }) => <Input {...field} allowClear />}
+              />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="m-0">Comp Code</h3>
+              <Controller
+                name="paymentInfo.compCode"
+                control={control}
+                render={({ field }) => <Input {...field} allowClear />}
+              />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="m-0">Ref 1 value</h3>
+              <Controller
+                name="paymentInfo.ref1value"
+                control={control}
+                render={({ field }) => <Input {...field} allowClear />}
+              />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="m-0">Ref 2 value</h3>
+              <Controller
+                name="paymentInfo.ref2value"
+                control={control}
+                render={({ field }) => <Input {...field} allowClear />}
+              />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="m-0">Ref 3 value</h3>
+              <Controller
+                name="paymentInfo.ref3value"
+                control={control}
+                render={({ field }) => <Input {...field} allowClear />}
+              />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="m-0">Ref 4 value</h3>
+              <Controller
+                name="paymentInfo.ref4value"
+                control={control}
+                render={({ field }) => <Input {...field} allowClear />}
+              />
+            </div>
+
+            <div className="flex-1 w-full">
+              <h3 className="m-0">Total Amount</h3>
+              <Controller
+                name="paymentInfo.amount"
+                control={control}
+                render={({ field }) => (
+                  <InputNumber
+                    style={{ width: "100%" }}
+                    className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
+                    type="number"
+                    {...field}
+                  />
+                )}
+              />
+            </div>
+
+            <div className="flex-1 w-full">
+              <h3 className="m-0">Mini App UUID*</h3>
+              <Input
+                placeholder="Mini App UUID used for redirect to mini app after payment success"
+                value={miniappUUID}
+                onChange={(e) => {
+                  setMiniappUUID(e.target.value);
+                }}
+              />
+            </div>
+
+            <div className="flex-1 flex gap-[16px]">
+              <Switch
+                value={useGWallet}
+                onChange={(e) => {
+                  setUseGWallet(e);
+                }}
+              />
+              <h3 className="m-0">G wallet</h3>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  };
+
+  const openWithTxnRefIdForm = () => {
+    return (
+      <>
+        <div className="flex flex-col justify-between">
+          <div className="flex flex-col gap-[36px]">
+            <h2 className="m-0">Open with txnRefId</h2>
+
+            <div className="flex-1">
+              <h3 className="m-0">Transaction Reference ID</h3>
+              <Input
+                value={txnRefId}
+                onChange={(e) => {
+                  setTxnRefId(e.target.value);
+                }}
+                allowClear
+                placeholder="txnRefId"
+              />
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  };
+
   return (
-    /* "handleSubmit" will validate your inputs before invoking "onSubmit" */
     <form
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col w-full min-h-[550px] py-[16px] gap-[32px]"
     >
-      <div className="flex flex-col justify-between">
-        <div className="flex flex-col gap-[36px]">
-          <h2 className="m-0">Set expiration time</h2>
-
-          <div className="flex-1">
-            <h3 className="m-0">Partner Transaction Ref</h3>
-            <Controller
-              name="paymentInfo.partnerTxnRef"
-              control={control}
-              render={({ field }) => <Input {...field} allowClear />}
-            />
-          </div>
-
-          <div className="flex-1 w-full">
-            <h3 className="m-0">Select Date and Time</h3>
-            <Controller
-              name="txnSessionValidUntil"
-              control={control}
-              render={({ field }) => (
-                <DatePicker
-                  style={{ width: "100%" }}
-                  showTime
-                  locale={buddhistLocale}
-                  minDate={dayjs()}
-                  format={dateTimeFormat}
-                  {...field}
-                  placement="bottomRight"
-                />
-              )}
-            />
-          </div>
-
-          <div className="flex-1">
-            <h3 className="m-0">Biller ID</h3>
-            <Controller
-              name="paymentInfo.billerId"
-              control={control}
-              render={({ field }) => <Input {...field} allowClear />}
-            />
-          </div>
-
-          <div className="flex-1">
-            <h3 className="m-0">Comp Code</h3>
-            <Controller
-              name="paymentInfo.compCode"
-              control={control}
-              render={({ field }) => <Input {...field} allowClear />}
-            />
-          </div>
-
-          <div className="flex-1">
-            <h3 className="m-0">Ref 1 value</h3>
-            <Controller
-              name="paymentInfo.ref1value"
-              control={control}
-              render={({ field }) => <Input {...field} allowClear />}
-            />
-          </div>
-
-          <div className="flex-1">
-            <h3 className="m-0">Ref 2 value</h3>
-            <Controller
-              name="paymentInfo.ref2value"
-              control={control}
-              render={({ field }) => <Input {...field} allowClear />}
-            />
-          </div>
-
-          <div className="flex-1">
-            <h3 className="m-0">Ref 3 value</h3>
-            <Controller
-              name="paymentInfo.ref3value"
-              control={control}
-              render={({ field }) => <Input {...field} allowClear />}
-            />
-          </div>
-
-          <div className="flex-1">
-            <h3 className="m-0">Ref 4 value</h3>
-            <Controller
-              name="paymentInfo.ref4value"
-              control={control}
-              render={({ field }) => <Input {...field} allowClear />}
-            />
-          </div>
-
-          <div className="flex-1 w-full">
-            <h3 className="m-0">Total Amount</h3>
-            <Controller
-              name="paymentInfo.amount"
-              control={control}
-              render={({ field }) => (
-                <InputNumber
-                  style={{ width: "100%" }}
-                  className="border-[1px] rounded-[4px] pl-[8px] h-[30px]"
-                  type="number"
-                  {...field}
-                />
-              )}
-            />
-          </div>
-
-          <div className="flex-1 w-full">
-            <h3 className="m-0">Mini App UUID*</h3>
-            <Input
-              placeholder="Mini App UUID used for redirect to mini app after payment success"
-              value={miniappUUID}
-              onChange={(e) => {
-                setMiniappUUID(e.target.value);
-              }}
-            />
-          </div>
-
-          <div className="flex-1 flex gap-[16px]">
-            <Switch
-              value={useGWallet}
-              onChange={(e) => {
-                setUseGWallet(e);
-              }}
-            />
-            <h3 className="m-0">G wallet</h3>
-          </div>
-        </div>
-      </div>
+      {openWithTxnRefId ? openWithTxnRefIdForm() : generateDeeplinkForm()}
 
       <div className="w-full flex flex-col gap-[16px]">
         <div>
@@ -369,13 +403,42 @@ export default function FormPayment() {
             </p>
           ) : null}
         </div>
+        {openWithTxnRefId ? (
+          <Button
+            type="primary"
+            onClick={() => {
+              openPwP(
+                txnRefId,
+                (errorCode: string, errorDescription: string) => {
+                  router.push(
+                    `/payment/error?code=${errorCode}&description=${errorDescription}`
+                  );
+                }
+              );
+            }}
+          >
+            Open payment flow
+          </Button>
+        ) : (
+          <Button
+            type="primary"
+            htmlType="submit"
+            loading={isLoadinggenGenToken || isLoadingGenDeeplink}
+          >
+            Checkout
+          </Button>
+        )}
         <Button
-          type="primary"
-          htmlType="submit"
           loading={isLoadinggenGenToken || isLoadingGenDeeplink}
+          onClick={() => {
+            setOpenWithTxnRefId(!openWithTxnRefId);
+          }}
         >
-          Checkout
+          {openWithTxnRefId
+            ? "Back to generate deeplink"
+            : "Open payment flow with txnRefId"}
         </Button>
+        <Divider />
         <Button
           onClick={() => {
             router.push("/");
