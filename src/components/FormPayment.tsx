@@ -107,7 +107,7 @@ export default function FormPayment() {
           subMerchantName: "mock merchant name",
         },
         partnerInfo: {
-          deeplink: `${appConfig.data?.data.appUrl}/payment/result?partnerTxnRef=${randomRefId}`,
+          deeplink: `/payment/result?partnerTxnRef=${randomRefId}`,
         },
       },
     });
@@ -142,8 +142,6 @@ export default function FormPayment() {
 
         let form = getValues();
 
-        form.paymentInfo.amount = Number(form.paymentInfo.amount);
-
         if (form.txnSessionValidUntil) {
           form.txnSessionValidUntil = dayjs(form.txnSessionValidUntil).format();
         }
@@ -152,9 +150,13 @@ export default function FormPayment() {
           token: genTokenResponse.data.data.access_token,
           deeplinkForm: {
             ...form,
+            paymentInfo: {
+              ...form.paymentInfo,
+              amount: Number(form.paymentInfo.amount),
+            },
             partnerInfo: {
               ...form.partnerInfo,
-              deeplink: `${form.partnerInfo.deeplink}&miniAppUUID=${miniappUUID}&destination=miniapp`,
+              deeplink: `${appConfig.data?.data.appUrl}${form.partnerInfo.deeplink}&miniAppUUID=${miniappUUID}&destination=miniapp`,
             },
           },
         });
@@ -164,7 +166,7 @@ export default function FormPayment() {
       setErrorCode(genTokenResponse.data.code);
       setErrorDesc(genTokenResponse.data.message);
     }
-  }, [genOpenAPIDeeplink, genTokenResponse, getValues, miniappUUID]);
+  }, [genOpenAPIDeeplink, genTokenResponse]);
 
   useEffect(() => {
     setErrorCode("");
@@ -193,15 +195,15 @@ export default function FormPayment() {
     setValue("additionalInfo.additionalInfo7", useGWallet ? "GWallet" : "");
   }, [setValue, useGWallet]);
 
-  useEffect(() => {
-    if (appConfig.data) {
-      setValue(
-        "partnerInfo.deeplink",
-        `${appConfig.data?.data.appUrl}/payment/result?partnerTxnRef=${randomRefId}`
-      );
-      setValue("paymentInfo.partnerTxnRef", randomRefId);
-    }
-  }, [appConfig.data, randomRefId, setValue]);
+  // useEffect(() => {
+  //   if (appConfig.data) {
+  //     setValue(
+  //       "partnerInfo.deeplink",
+  //       `${appConfig.data?.data.appUrl}/payment/result?partnerTxnRef=${randomRefId}`
+  //     );
+  //     setValue("paymentInfo.partnerTxnRef", randomRefId);
+  //   }
+  // }, [appConfig.data]);
 
   const [isClient, setIsClient] = useState(false);
 
