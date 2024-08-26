@@ -5,13 +5,17 @@ export interface ExternalGetCustomerProfileRequest {}
 export interface ExternalGetCustomerProfileResponse extends CommonApiResponse {
   data: {
     cid: string;
-    mobileNo: string;
-    email: string;
-    workProfile: WorkProfile;
-    citizenCardInfo: CitizenCardInfo;
-    legalAddress: LegalAddress;
-    mailingAddress: MailingAddress;
-    officeAddress: OfficeAddress;
+    fullNameEn: {
+      engFirstName: string;
+      engLastName: string;
+      engMiddleName: string;
+    };
+    fullNameTh: {
+      thaiFirstName: string;
+      thaiLastName: string;
+      thaiMiddleName: string;
+    };
+    title: string;
   };
 }
 

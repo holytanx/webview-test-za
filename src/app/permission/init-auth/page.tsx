@@ -144,10 +144,10 @@ export default function InitAuth() {
             <b>Cid:</b> {customerProfile.data.cid ?? "no data"}
           </p>
           <p>
-            <b>Email:</b> {customerProfile.data.email ?? "no data"}
+            {`<b>Full name:</b> ${customerProfile.data.fullNameTh.thaiFirstName} ${customerProfile.data.fullNameTh.thaiMiddleName} ${customerProfile.data.fullNameTh.thaiLastName}`}
           </p>
           <p>
-            <b>Mobile No:</b> {customerProfile.data.mobileNo ?? "no data"}
+            {`<b>Full name (en):</b> ${customerProfile.data.fullNameEn.engFirstName} ${customerProfile.data.fullNameEn.engMiddleName} ${customerProfile.data.fullNameEn.engLastName}`}
           </p>
         </div>
 
