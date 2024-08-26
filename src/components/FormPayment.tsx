@@ -188,6 +188,15 @@ export default function FormPayment() {
     setValue("additionalInfo.additionalInfo7", useGWallet ? "GWallet" : "");
   }, [setValue, useGWallet]);
 
+  useEffect(() => {
+    if (appConfig.data) {
+      setValue(
+        "partnerInfo.deeplink",
+        `${appConfig.data?.data.appUrl}/payment/result?partnerTxnRef=${randomRefId}`
+      );
+    }
+  }, [appConfig.data, randomRefId, setValue]);
+
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
