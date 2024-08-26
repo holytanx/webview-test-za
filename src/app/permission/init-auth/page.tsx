@@ -27,6 +27,7 @@ export default function InitAuth() {
   const [authorizationCode, setAuthorizationCode] = useState<string | null>(
     null
   );
+  const [show, setIsShow] = useState<string | null>(null);
 
   const [error, setError] = useState<string | null>(null);
 
@@ -79,8 +80,10 @@ export default function InitAuth() {
       data.scope,
       (authorizationCode: string) => {
         setAuthorizationCode(authorizationCode);
+        setIsShow("authorizationCode");
         console.log("authorizationCode", authorizationCode);
         if (data.clientSecret) {
+          setIsShow("clientSecret");
           mutateExchangeToken.mutate({
             code: authorizationCode,
             client_id: data.clientId,
@@ -112,7 +115,7 @@ export default function InitAuth() {
     return <div>Error: {(appConfig.error as Error).message}</div>;
   }
 
-  if (authorizationCode) {
+  if (authorizationCode && !customerProfile) {
     return (
       <div className="flex flex-col gap-[32px]">
         <p>
@@ -129,7 +132,11 @@ export default function InitAuth() {
     );
   }
 
-  if (customerProfile && mutateGetCustomerProfile.isSuccess) {
+  if (
+    authorizationCode &&
+    customerProfile &&
+    mutateGetCustomerProfile.isSuccess
+  ) {
     return (
       <div className="flex flex-col gap-[32px]">
         <p>
