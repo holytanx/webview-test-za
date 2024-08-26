@@ -10,7 +10,7 @@ import { Input } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, set, useForm } from "react-hook-form";
 
 type InitAuthForm = {
   clientId: string;
@@ -23,6 +23,10 @@ export default function InitAuth() {
 
   const [customerProfile, setCustomerProfile] =
     useState<GetCustomerProfileResponse | null>(null);
+
+  const [authorizationCode, setAuthorizationCode] = useState<string | null>(
+    null
+  );
 
   const [error, setError] = useState<string | null>(null);
 
@@ -74,13 +78,16 @@ export default function InitAuth() {
       data.clientId,
       data.scope,
       (authorizationCode: string) => {
+        setAuthorizationCode(authorizationCode);
         console.log("authorizationCode", authorizationCode);
-        mutateExchangeToken.mutate({
-          code: authorizationCode,
-          client_id: data.clientId,
-          client_secret: data.clientSecret,
-          scope: data.scope,
-        });
+        if (data.clientSecret) {
+          mutateExchangeToken.mutate({
+            code: authorizationCode,
+            client_id: data.clientId,
+            client_secret: data.clientSecret,
+            scope: data.scope,
+          });
+        }
       },
       (errorCode: string, errorDescription: string) => {
         router.push(
@@ -103,6 +110,23 @@ export default function InitAuth() {
 
   if (appConfig.isError) {
     return <div>Error: {(appConfig.error as Error).message}</div>;
+  }
+
+  if (authorizationCode) {
+    return (
+      <div className="flex flex-col gap-[32px]">
+        <p>
+          <b>Authorization code:</b> {authorizationCode}
+        </p>
+
+        <Button
+          label="Reset result"
+          onClick={() => {
+            setAuthorizationCode(null);
+          }}
+        />
+      </div>
+    );
   }
 
   if (customerProfile && mutateGetCustomerProfile.isSuccess) {
@@ -138,7 +162,7 @@ export default function InitAuth() {
         name="clientId"
         render={({ field }) => (
           <Input
-            placeholder="Enter the controlStepFlow"
+            placeholder="Enter the client id"
             {...field}
             size="large"
             allowClear
@@ -151,7 +175,7 @@ export default function InitAuth() {
         name="clientSecret"
         render={({ field }) => (
           <Input
-            placeholder="Enter the controlStepFlow"
+            placeholder="Enter the secret (optional)"
             {...field}
             size="large"
             allowClear
