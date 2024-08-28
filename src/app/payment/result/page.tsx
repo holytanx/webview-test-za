@@ -41,12 +41,11 @@ export default function PaymentResult() {
   } = useMutation({
     mutationFn: openAPIService.inquiryOpenAPITransaction,
     onError: (error) => {
-      console.error("Mutation error:", error);
+      console.error("Inquiry transaction error: ", error);
     },
     onSuccess: (data) => {
       if (data.status === 200) {
-        console.log("inquiry success");
-        console.log(data.data.txnStatus);
+        console.log("Inquiry transaction success ", data.data);
       }
     },
   });
@@ -80,32 +79,75 @@ export default function PaymentResult() {
       </div>
     );
   }
+
+  if (inquiryData?.data.code !== "0000") {
+    if (inquiryData?.data.code === "9999") {
+      return (
+        <div className="h-screen w-full flex justify-center items-center gap-[32px]">
+          <p>Failed to get transaction with client error</p>
+          <Button
+            className="w-full"
+            label="Return to home"
+            onClick={() => {
+              router.push(`/payment`);
+            }}
+          />
+        </div>
+      );
+    }
+    return (
+      <div className="h-screen w-full flex flex-col justify-center items-center gap-[32px]">
+        <div className="flex flex-col justify-center items-center">
+          <h2>Failed to get transaction</h2>
+          <p>
+            <b>code:</b> {inquiryData?.data.code}
+          </p>
+          <p>
+            <b>message:</b> {inquiryData?.data.message}
+          </p>
+        </div>
+        <Button
+          className="w-full"
+          label="Return to home"
+          onClick={() => {
+            router.push(`/payment`);
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="h-full px-[20px]">
       {apiStatus == "success" ? (
         <div className="w-full h-screen flex flex-col justify-center items-center gap-[32px]">
-          {inquiryData.data.txnStatus == "SUCCESS" ? (
+          {inquiryData.data.data.txnStatus == "SUCCESS" ? (
             <div className="flex flex-col justify-center items-center">
               <h2 className="m-0 text-green-700">Transfer Success</h2>
               <p>
-                Your payment is {inquiryData.data.paymentInfo.amount.toFixed(2)}
+                Your payment is{" "}
+                {inquiryData.data.data.paymentInfo.amount.toFixed(2)}
               </p>
+              <p>txnRefId: {inquiryData.data.data.txnRefId}</p>
               <p>
-                partner transaction reference:{" "}
-                {searchParams.get("partnerTxnRef")}
+                partnerTxnRef: {inquiryData.data.data.paymentInfo.partnerTxnRef}
               </p>
             </div>
-          ) : inquiryData.data.txnStatus == "FAIL" ? (
+          ) : inquiryData.data.data.txnStatus == "FAIL" ? (
             <div className="flex flex-col justify-center items-center">
               <h2 className="m-0 text-red-700">Failure to pay</h2>
-              <p>Payment failed, please try again.</p>
+              <p>Status: {inquiryData.data.data.txnStatus}</p>
+              <p>txnRefId: {inquiryData.data.data.txnRefId}</p>
+              <p>
+                partnerTxnRef: {inquiryData.data.data.paymentInfo.partnerTxnRef}
+              </p>
             </div>
           ) : (
             <div className="flex flex-col justify-center items-center">
               <h2 className="m-0 text-blue-700">IN PROGRESS</h2>
+              <p>txnRefId: {inquiryData.data.data.txnRefId}</p>
               <p>
-                You shouldn't reached this part. Please contact mobile
-                developer.
+                partnerTxnRef: {inquiryData.data.data.paymentInfo.partnerTxnRef}
               </p>
             </div>
           )}

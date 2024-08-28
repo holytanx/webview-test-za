@@ -31,14 +31,16 @@ export interface InquiryTransactionOpenAPIRequest {
   token: string;
   partnerTransactionParam: string | null;
 }
-export interface InquiryTransactionOpenAPIResponse {
-  txnRefId: string;
-  bppTxnRefId: string;
-  txnDateTime: string;
-  txnStatus: string;
-  paymentInfo: PaymentInfoInquiry;
-  additionalInfo?: AdditionalInfo;
-  partnerInfo: PartnerInfo;
+export interface InquiryTransactionOpenAPIResponse extends CommonResponse {
+  data: {
+    txnRefId: string;
+    bppTxnRefId: string;
+    txnDateTime: string;
+    txnStatus: string;
+    paymentInfo: PaymentInfoInquiry;
+    additionalInfo?: AdditionalInfo;
+    partnerInfo: PartnerInfo;
+  };
 }
 export interface PaymentInfoInquiry {
   partnerTxnRef: string;

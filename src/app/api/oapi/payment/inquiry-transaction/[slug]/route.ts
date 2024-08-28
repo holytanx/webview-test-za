@@ -5,14 +5,22 @@ export async function POST(
   console.log("Starting to inquiry transaction");
 
   const slug = params.slug;
-  const token = await request.headers.get("Authorization");
-  let txnRefIdValue: string = "";
+  const token = request.headers.get("Authorization");
+  let txnRefIdValue: string = "5cc9d3fd-b85f-4724-a0c5-42c034a34912"; // default value for testing
 
-  for (var i in __ARRAY_TXN_PAIR__) {
-    if (__ARRAY_TXN_PAIR__[i][0] == slug) {
-      txnRefIdValue = __ARRAY_TXN_PAIR__[i][1];
-      break;
+  try {
+    for (var i in __ARRAY_TXN_PAIR__) {
+      if (__ARRAY_TXN_PAIR__[i][0] == slug) {
+        txnRefIdValue = __ARRAY_TXN_PAIR__[i][1];
+        break;
+      }
     }
+  } catch (err) {
+    console.log(`Failed to get txn ref id with error:${err}`);
+    return Response.json({
+      code: "9999",
+      description: `fail to get txn ref id with error:${err}`,
+    });
   }
 
   try {
@@ -36,15 +44,19 @@ export async function POST(
     if (!inquiryTxnResponse.ok) {
       try {
         const errResponseJson = await inquiryTxnResponse.json();
+        const response = {
+          code: errResponseJson.status.code,
+          message: errResponseJson.status.description,
+        };
         console.log(
           `Failed to call OAPI inquiry txn status with http status:${
             inquiryTxnResponse.status
-          } (${JSON.stringify(errResponseJson)})`
+          } return response (${JSON.stringify(response)})`
         );
-        return Response.json(errResponseJson);
+        return Response.json(response);
       } catch (err) {
         console.log(
-          `Failed to call OAPI inquiry txn status with http status:${inquiryTxnResponse.status} (${inquiryTxnResponse.statusText})`
+          `Failed to call OAPI inquiry txn status with http status:${inquiryTxnResponse.status} (${inquiryTxnResponse.statusText}) with err response:${err}`
         );
         return Response.json({
           code: "9999",
@@ -54,8 +66,15 @@ export async function POST(
     }
 
     const inquiryTxnJson = await inquiryTxnResponse.json();
-    console.log("Inquiry txn status successfully");
-    return Response.json(inquiryTxnJson);
+    const response = {
+      code: "0000",
+      data: inquiryTxnJson,
+    };
+    console.log(
+      "Inquiry txn status successfully with response:" +
+        JSON.stringify(response)
+    );
+    return Response.json(response);
   } catch (err) {
     console.log(`Failed to inquiry txn status with error:${err}`);
     return Response.json({
