@@ -51,8 +51,11 @@ export default function PaymentResult() {
   });
 
   useEffect(() => {
-    genToken();
-  }, [genToken]);
+    genToken({
+      clientId: searchParams.get("clientId") ?? "",
+      clientSecret: searchParams.get("clientSecret") ?? "",
+    });
+  }, [genToken, searchParams]);
 
   useEffect(() => {
     if (genTokenResponse) {
@@ -83,7 +86,7 @@ export default function PaymentResult() {
   if (inquiryData?.data.code !== "0000") {
     if (inquiryData?.data.code === "9999") {
       return (
-        <div className="h-screen w-full flex justify-center items-center gap-[32px]">
+        <div className="h-screen w-full flex flex-col justify-center items-center gap-[32px]">
           <p>Failed to get transaction with client error</p>
           <Button
             className="w-full"

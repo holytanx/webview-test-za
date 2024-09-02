@@ -122,6 +122,11 @@ export default function FormPayment() {
   const onSubmit: SubmitHandler<GenerateDeeplinkOpenAPIForm> = async () => {
     // get openAPI token
     // then call openAPI generate deeplink
+
+    sessionStorage.setItem(
+      "2leggedCredentials",
+      JSON.stringify({ clientId, clientSecret })
+    );
     genToken({
       clientId: clientId,
       clientSecret: clientSecret,
@@ -166,7 +171,7 @@ export default function FormPayment() {
             },
             partnerInfo: {
               ...form.partnerInfo,
-              deeplink: `${appConfig.data?.data.appUrl}${form.partnerInfo.deeplink}&miniAppUUID=${miniappUUID}&destination=miniapp`,
+              deeplink: `${appConfig.data?.data.appUrl}${form.partnerInfo.deeplink}&miniAppUUID=${miniappUUID}&destination=miniapp&clientId=${clientId}&clientSecret=${clientSecret}`,
             },
           },
         });
