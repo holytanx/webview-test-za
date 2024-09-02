@@ -21,10 +21,14 @@ export default function FormPayment() {
   const router = useRouter();
   const randomRefId = uuidv4();
 
+  const [isClient, setIsClient] = useState(false);
   const [errorCode, setErrorCode] = useState<string>("");
   const [errorDesc, setErrorDesc] = useState<string>("");
   const [useGWallet, setUseGWallet] = useState<boolean>(false);
   const [miniappUUID, setMiniappUUID] = useState<string>("");
+
+  const [clientId, setClientId] = useState<string>("");
+  const [clientSecret, setClientSecret] = useState<string>("");
 
   const [openWithTxnRefId, setOpenWithTxnRefId] = useState<boolean>(false);
   const [txnRefId, setTxnRefId] = useState<string>("");
@@ -118,7 +122,10 @@ export default function FormPayment() {
   const onSubmit: SubmitHandler<GenerateDeeplinkOpenAPIForm> = async () => {
     // get openAPI token
     // then call openAPI generate deeplink
-    genToken();
+    genToken({
+      clientId: clientId,
+      clientSecret: clientSecret,
+    });
   };
 
   const dateTimeFormat = "YYYY-MM-DD HH:mm";
@@ -198,21 +205,15 @@ export default function FormPayment() {
     setValue("additionalInfo.additionalInfo7", useGWallet ? "GWallet" : "");
   }, [setValue, useGWallet]);
 
-  // useEffect(() => {
-  //   if (appConfig.data) {
-  //     setValue(
-  //       "partnerInfo.deeplink",
-  //       `${appConfig.data?.data.appUrl}/payment/result?partnerTxnRef=${randomRefId}`
-  //     );
-  //     setValue("paymentInfo.partnerTxnRef", randomRefId);
-  //   }
-  // }, [appConfig.data]);
-
-  const [isClient, setIsClient] = useState(false);
-
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    if (appConfig.data) {
+      setClientId(appConfig.data.data.paymentClientId);
+    }
+  }, [appConfig.data]);
 
   if (!isClient) {
     return null;
@@ -231,8 +232,7 @@ export default function FormPayment() {
       <>
         <div className="flex flex-col justify-between">
           <div className="flex flex-col gap-[36px]">
-            <h2 className="m-0">Set expiration time</h2>
-
+            <p className="font-bold">Deeplink info</p>
             <div className="flex-1">
               <h3 className="m-0">Partner Transaction Ref</h3>
               <Controller
@@ -242,13 +242,14 @@ export default function FormPayment() {
               />
             </div>
 
-            <div className="flex-1 w-full">
-              <h3 className="m-0">Select Date and Time</h3>
+            <div className="flex-1">
+              <h2 className="m-0">Set expiration time</h2>
               <Controller
                 name="txnSessionValidUntil"
                 control={control}
                 render={({ field }) => (
                   <DatePicker
+                    placeholder="if not set, will use default 15 minutes"
                     style={{ width: "100%" }}
                     showTime
                     locale={buddhistLocale}
@@ -331,17 +332,6 @@ export default function FormPayment() {
               />
             </div>
 
-            <div className="flex-1 w-full">
-              <h3 className="m-0">Mini App UUID*</h3>
-              <Input
-                placeholder="Mini App UUID used for redirect to mini app after payment success"
-                value={miniappUUID}
-                onChange={(e) => {
-                  setMiniappUUID(e.target.value);
-                }}
-              />
-            </div>
-
             <div className="flex-1 flex gap-[16px]">
               <Switch
                 value={useGWallet}
@@ -350,6 +340,44 @@ export default function FormPayment() {
                 }}
               />
               <h3 className="m-0">G wallet</h3>
+            </div>
+            <Divider />
+
+            <p className="font-bold">Config</p>
+
+            <div className="flex-1 w-full">
+              <h3 className="m-0">Client Id</h3>
+              <Input
+                placeholder="2 legged client id"
+                value={clientId}
+                onChange={(e) => {
+                  setClientId(e.target.value);
+                }}
+                allowClear
+              />
+            </div>
+
+            <div className="flex-1 w-full">
+              <h3 className="m-0">Client Secret</h3>
+              <Input
+                placeholder="2 legged client secret. Required if not using default client id"
+                value={clientSecret}
+                onChange={(e) => {
+                  setClientSecret(e.target.value);
+                }}
+                allowClear
+              />
+            </div>
+
+            <div className="flex-1 w-full">
+              <h3 className="m-0">Mini App UUID</h3>
+              <Input
+                placeholder="Mini App UUID used for redirect to mini app after payment success"
+                value={miniappUUID}
+                onChange={(e) => {
+                  setMiniappUUID(e.target.value);
+                }}
+              />
             </div>
           </div>
         </div>

@@ -5,6 +5,7 @@ import {
 import {
   GenerateDeeplinkOpenAPIRequest,
   GenerateDeeplinkOpenAPIResponse,
+  GenerateTokenRequest,
   GenerateTokenResponse,
   InquiryTransactionOpenAPIRequest,
   InquiryTransactionOpenAPIResponse,
@@ -16,11 +17,13 @@ import {
 } from "@/types/api/internal/get-customer-profile";
 
 class OpenAPIService {
-  generateToken() {
+  generateToken(req: { clientId: string; clientSecret?: string }) {
     return httpClient.post<GenerateTokenResponse>(
       `/api/oapi/payment/generate-token`,
-      null,
-      {}
+      {
+        clientId: req.clientId,
+        clientSecret: req.clientSecret,
+      }
     );
   }
   generateOpenAPIDeeplink(payload: GenerateDeeplinkOpenAPIRequest) {
