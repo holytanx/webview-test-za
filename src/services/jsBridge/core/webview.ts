@@ -88,7 +88,7 @@ const openWebview = (
 ) => {
   if (window.JSBridge) {
     // android
-    window.JSBridge.openWebviewCallbackError = callbackError;
+    window.bridge.openWebviewCallbackError = callbackError;
     window.JSBridge.openWebview?.(webUrl);
   } else if (window.webkit) {
     // ios
