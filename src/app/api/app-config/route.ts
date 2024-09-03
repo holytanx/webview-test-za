@@ -16,6 +16,7 @@ export async function POST() {
         process.env.CDI_CONSENT_WORKFLOW_ID ??
         "No data (ENV:CDI_CONSENT_WORKFLOW_ID)",
       paymentClientId: process.env.CLIENT_ID ?? "No data (ENV:CLIENT_ID)",
+      enableClientIdConfig: process.env.ENABLE_CLIENT_ID_CONFIG == "true" ? true : false,
     },
   };
   console.log("Get app config successfully " + JSON.stringify(response));

@@ -350,29 +350,33 @@ export default function FormPayment() {
 
             <p className="font-bold">Config</p>
 
-            <div className="flex-1 w-full">
-              <h3 className="m-0">Client Id</h3>
-              <Input
-                placeholder="2 legged client id"
-                value={clientId}
-                onChange={(e) => {
-                  setClientId(e.target.value);
-                }}
-                allowClear
-              />
-            </div>
+            {appConfig.data?.data.enableClientIdConfig ? (
+              <>
+                <div className="flex-1 w-full">
+                  <h3 className="m-0">Client Id</h3>
+                  <Input
+                    placeholder="2 legged client id"
+                    value={clientId}
+                    onChange={(e) => {
+                      setClientId(e.target.value);
+                    }}
+                    allowClear
+                  />
+                </div>
 
-            <div className="flex-1 w-full">
-              <h3 className="m-0">Client Secret</h3>
-              <Input
-                placeholder="2 legged client secret. Required if not using default client id"
-                value={clientSecret}
-                onChange={(e) => {
-                  setClientSecret(e.target.value);
-                }}
-                allowClear
-              />
-            </div>
+                <div className="flex-1 w-full">
+                  <h3 className="m-0">Client Secret</h3>
+                  <Input
+                    placeholder="2 legged client secret. Required if not using default client id"
+                    value={clientSecret}
+                    onChange={(e) => {
+                      setClientSecret(e.target.value);
+                    }}
+                    allowClear
+                  />
+                </div>
+              </>
+            ) : null}
 
             <div className="flex-1 w-full">
               <h3 className="m-0">Mini App UUID</h3>
