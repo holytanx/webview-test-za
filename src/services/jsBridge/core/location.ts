@@ -3,6 +3,10 @@ const triggerNativeGetLocation = (
   callback: (lat: number, long: number) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    getLocationCallback: null,
+    getLocationCallbackError: null,
+  };
   if (window.JSBridge) {
     // Android
     window.bridge.getLocationCallbackError = callbackError;
@@ -22,6 +26,10 @@ const stopNativeLocationUpdates = (
   callback: (successMessage: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    stopLocationUpdatesCallback: null,
+    stopLocationUpdatesCallbackError: null,
+  };
   if (window.JSBridge) {
     // Android
     window.bridge.stopLocationUpdatesCallback = callback;
