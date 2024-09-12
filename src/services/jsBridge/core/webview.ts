@@ -2,6 +2,9 @@ const openExternalBrowser = (
   webUrl: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    openExternalBrowserCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.openExternalBrowserCallbackError = callbackError;
@@ -21,6 +24,9 @@ const openDeepLink = (
   deepLink: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    openDeepLinkCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.openDeepLinkCallbackError = callbackError;
@@ -86,6 +92,9 @@ const openWebview = (
   webUrl: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    openWebviewCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.openWebviewCallbackError = callbackError;

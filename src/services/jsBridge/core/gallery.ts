@@ -2,6 +2,10 @@ const triggerNativeGetGalleryImage = (
   callback: (base64Image: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    getGalleryImageCallback: null,
+    getGalleryImageCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.getGalleryImageCallbackError = callbackError;
@@ -22,6 +26,10 @@ const triggerNativeSaveImageToGallery = (
   callback: (success: boolean) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    saveImageToGalleryCallback: null,
+    saveImageToGalleryCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.saveImageToGalleryCallbackError = callbackError;
@@ -42,6 +50,10 @@ const getGalleryImageMVP2_2 = (
   callback: (base64Image: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    getGalleryImageCallback: null,
+    getGalleryImageCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.getGalleryImageCallbackError = callbackError;

@@ -2,6 +2,9 @@ const internalPartnerGATagging = (
   ga: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    internalPartnerGATaggingCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.internalPartnerGATaggingCallbackError = callbackError;
