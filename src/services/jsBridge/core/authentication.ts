@@ -2,6 +2,10 @@ const initAuthMVP1_1 = (
   callback: (authorizationCode: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  window.bridge = {
+    initAuthCallback: null,
+    initAuthCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.initAuthCallback = callback;
