@@ -178,6 +178,10 @@ export default function PermissionPage() {
     );
   };
 
+  const onClickInternalPartnerAppsFlyerTagging = () => {
+    router.push("/permission/internal-partner-apps-flyer-tagging")
+  }
+
   useEffect(() => {
     window.bridge = {
       getLocationCallbackError: null,
@@ -341,6 +345,11 @@ export default function PermissionPage() {
           label="[MVP2.2] closeToPaotangHome"
           onClick={onClickCloseToPaotangHomeJSBridge}
         />
+        <Button
+          label="[MVP2.3] internalPartnerAppsFlyerTagging"
+          onClick={onClickInternalPartnerAppsFlyerTagging}
+        >
+        </Button>
       </div>
 
       <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>

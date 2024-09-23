@@ -19,4 +19,25 @@ const internalPartnerGATagging = (
   }
 };
 
-export { internalPartnerGATagging };
+const internalPartnerAppsFlyerTagging = (
+  appsFlyer: string,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  window.bridge = {
+    internalPartnerAppsFlyerTaggingCallbackError: null
+  }
+  if (window.JSBridge) {
+    // android
+    window.bridge.internalPartnerAppsFlyerTaggingCallbackError = callbackError;
+    window.JSBridge.internalPartnerAppsFlyerTagging?.(appsFlyer);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.internalPartnerAppsFlyerTaggingCallbackError = callbackError;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: 'internalPartnerAppsFlyerTagging',
+      appsFlyer: appsFlyer
+    });
+  }
+}
+
+export { internalPartnerGATagging, internalPartnerAppsFlyerTagging };
