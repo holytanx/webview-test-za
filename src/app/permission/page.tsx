@@ -19,8 +19,6 @@ import {
 } from "../../services/jsBridge/core/gallery";
 import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
-import { useForm } from "react-hook-form";
-import SecondMiniAppForm from "@/components/SecondMiniAppForm";
 
 
 export default function PermissionPage() {
@@ -192,6 +190,14 @@ export default function PermissionPage() {
     router.push("/permission/open-mini-app")
   }
 
+  const onClickCloseMiniAppWithResult = () => {
+    router.push("/permission/close-mini-app-with-result")
+  }
+
+  const onClickCloseMicrositeWithResult = () => {
+    router.push("/permission/close-microsite-with-result")
+  }
+
   useEffect(() => {
     window.bridge = {
       getLocationCallbackError: null,
@@ -318,6 +324,10 @@ export default function PermissionPage() {
           onClick={onClickOpenMicrositeJSBridge}
         />
         <Button
+          label="[MVP2.2] closeMicrositeWithResult"
+          onClick={onClickCloseMicrositeWithResult}
+        />
+        <Button
           label="[MVP2.2] openWebview"
           onClick={onClickOpenWebviewJSBridge}
         />
@@ -365,20 +375,20 @@ export default function PermissionPage() {
           onClick={onClickOpenMiniApp}
         >
         </Button>
+        <Button
+          label="[MVP2.3] closeMiniAppWithResult"
+          onClick={onClickCloseMiniAppWithResult}
+        >
+        </Button>
       </div>
 
       <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
-      { !secondMiniApp ? 
-        <Button
-          label="Back"
-          onClick={() => {
-            router.push("/");
-          }}
-        />
-        : 
-        <SecondMiniAppForm/>
-      
-      }
+      <Button
+        label="Back"
+        onClick={() => {
+          router.push("/");
+        }}
+      />
     </div>
   );
 }

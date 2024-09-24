@@ -26,7 +26,7 @@ export default function OpenMicrosite() {
 
   const form = useForm<OpenMicrositeForm>({
     defaultValues: {
-      webUrl: "/microsite",
+      webUrl: "/permission",
       title: "Microsite demo",
       providerName: "Mini App Company",
     },
@@ -34,7 +34,7 @@ export default function OpenMicrosite() {
 
   useEffect(() => {
     if (appConfig.data) {
-      form.setValue("webUrl", appConfig.data.data.appUrl + "/microsite");
+      form.setValue("webUrl", appConfig.data.data.appUrl + "/permission");
     }
   }, [appConfig.data, form]);
 
