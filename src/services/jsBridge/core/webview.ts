@@ -148,6 +148,50 @@ const closeToPaotangHome = (card: string) => {
   }
 };
 
+const openMiniApp = (
+  miniAppUUID: string,
+  miniAppDestination: string,
+  miniAppParams: string,
+  callback: (result: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  window.bridge = {
+    openMiniAppCallback: null,
+    openMiniAppCallbackError: null,
+  };
+  if (window.JSBridge) {
+    // android
+    window.bridge.openMiniAppCallback = callback;
+    window.bridge.openMiniAppCallbackError = callbackError;
+    window.JSBridge.openMiniApp?.(miniAppUUID, miniAppDestination, miniAppParams);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.openMiniAppCallback = callback;
+    window.bridge.openMiniAppCallbackError = callbackError;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: 'openMiniApp',
+      miniAppUUID: miniAppUUID,
+      miniAppDestination: miniAppDestination,
+      miniAppParams: miniAppParams
+    });
+  }
+}
+
+const closeMiniAppWithResult = (
+  result: string
+) => {
+  if (window.JSBridge) {
+    // android
+    window.JSBridge.closeMiniAppWithResult?.(result);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage({
+      name: 'closeMiniAppWithResult',
+      result: result
+    });
+  }
+}
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -157,4 +201,6 @@ export {
   closeWebview,
   shareText,
   closeToPaotangHome,
+  openMiniApp,
+  closeMiniAppWithResult
 };

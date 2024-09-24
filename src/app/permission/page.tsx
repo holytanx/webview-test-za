@@ -1,13 +1,12 @@
 "use client";
 import {
   initAuthMVP1_1,
-  internalPartnerPinVerify,
   openPinAndFaceScan,
 } from "@/services/jsBridge/core/authentication";
 import { closeWebview } from "@/services/jsBridge/core/webview";
 import usePinAndFaceScanStore from "@/stores/faceScan";
 import useImageStore from "@/stores/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import Button from "../../components/Button";
 import {
@@ -20,11 +19,18 @@ import {
 } from "../../services/jsBridge/core/gallery";
 import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
+import { useForm } from "react-hook-form";
+import SecondMiniAppForm from "@/components/SecondMiniAppForm";
+
 
 export default function PermissionPage() {
   const router = useRouter();
   const testMsg = useLocationStore((state) => state.test);
   const inputFile = useRef<HTMLInputElement>(null);
+  const searchParams = useSearchParams();
+
+  const secondMiniApp = searchParams.get('secondMiniApp')
+
   const setAuthorizationCode = usePaotangPassStore(
     (state) => state.setAuthorizationCode
   );
@@ -180,6 +186,10 @@ export default function PermissionPage() {
 
   const onClickInternalPartnerAppsFlyerTagging = () => {
     router.push("/permission/internal-partner-apps-flyer-tagging")
+  }
+
+  const onClickOpenMiniApp = () => {
+    router.push("/permission/open-mini-app")
   }
 
   useEffect(() => {
@@ -350,15 +360,25 @@ export default function PermissionPage() {
           onClick={onClickInternalPartnerAppsFlyerTagging}
         >
         </Button>
+        <Button
+          label="[MVP2.3] openMiniApp"
+          onClick={onClickOpenMiniApp}
+        >
+        </Button>
       </div>
 
       <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
-      <Button
-        label="Back"
-        onClick={() => {
-          router.push("/");
-        }}
-      />
+      { !secondMiniApp ? 
+        <Button
+          label="Back"
+          onClick={() => {
+            router.push("/");
+          }}
+        />
+        : 
+        <SecondMiniAppForm/>
+      
+      }
     </div>
   );
 }
