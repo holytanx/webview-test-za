@@ -20,36 +20,34 @@ export default function GetGalleryImage() {
     mode: "onChange",
     defaultValues: {
       config: `{
-  "title": "Get Gallery Image",
-  "description": "Get Gallery Image Description",
-  "crop": true,
-  "cropConfig": {
-    "showOverlay": "face",
-    "cropShape": "rect",
-    "cropRatio": {
-      "width": 3,
-      "height": 4
-    }
-  },
-  "removeBackground": true,
-  "backgroudColor": "#FFFFFF",
-  "validateConfig": {
-    "maxFileSize": 0,
-    "faceDetect": false,
-    "noOfFaceDetect": 1,
-    "noOfAttemptRemoveBackground": 1,
-    "fileType": [
-      "jpg"
-    ]
-  },
-  "outputFileConfig": {
-    "width": 600,
-    "height": 800,
-    "type": "jpg",
-    "dpi": 10,
-    "resize": 0
-  }
-}`,
+        "title": "Get Gallery Image",
+        "description": "Get Gallery Image Description",
+        "crop": true,
+        "cropConfig": {
+          "showOverlay": "face",
+          "cropShape": "rect",
+          "cropRatio": {
+            "width": 3,
+            "height": 4
+          }
+        },
+        "removeBackground": true,
+        "backgroudColor": "#FFFFFF",
+        "validateConfig": {
+          "maxFileSize": 0,
+          "faceDetect": false,
+          "noOfFaceDetect": 1,
+          "noOfAttemptRemoveBackground": 1,
+          "fileType": ["jpg", "jpeg", "png", "heic", "heif"]
+        },
+        "outputFileConfig": {
+          "width": 600,
+          "height": 800,
+          "type": "jpg",
+          "dpi": 10,
+          "resize": 0
+        }
+      }`,
     },
   });
 
