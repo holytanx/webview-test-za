@@ -32,7 +32,7 @@ export default function GetGalleryImage() {
           }
         },
         "removeBackground": true,
-        "backgroudColor": "#FFFFFF",
+        "backgroundColor": "#FFFFFF",
         "validateConfig": {
           "maxFileSize": 0,
           "faceDetect": false,
@@ -52,13 +52,14 @@ export default function GetGalleryImage() {
   });
 
   const onSubmit = (data: GetGalleryImageForm) => {
-    let jStr = "";
+    console.log("Orginal config result: ", data.config);
 
+    let jStr = ""
     form.clearErrors();
     try {
       const jObj = JSON.parse(data.config);
       jStr = JSON.stringify(jObj);
-      console.log(jStr);
+      console.log("JSON.stringify config result: ", jStr);
     } catch (e) {
       console.log(e);
       form.setError("config", {
@@ -68,7 +69,7 @@ export default function GetGalleryImage() {
     }
 
     getGalleryImageMVP2_2(
-      jStr,
+      data.config,
       (base64Image: string) => {
         console.log(base64Image);
 
