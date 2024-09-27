@@ -69,7 +69,7 @@ export default function GetGalleryImage() {
     }
 
     getGalleryImageMVP2_2(
-      data.config,
+      jStr,
       (base64Image: string) => {
         console.log(base64Image);
 
