@@ -18,10 +18,9 @@ export default function InternalPartnerAppsFlyerTagging() {
         defaultValues: {
           appsFlyer: `
           {
-            "event": { "action": "click", "category": "ProfileCreated", "label": null },
-            "customDimensions": [{ "key": "xxx", "value": "yyy" }],
-            "firebaseParam": [{ "key": "aaa", "value": "bbb" }]
-            }
+            "event": { "label": "xxx" },
+            "appsflyerParam": [{ "key": "aaa", "value": "bbb" }]
+          }
         `,
         },
       });

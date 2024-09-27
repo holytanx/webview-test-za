@@ -24,7 +24,7 @@ export default function GetGalleryImage() {
   "description": "Get Gallery Image Description",
   "crop": true,
   "cropConfig": {
-    "showOverlay": "none",
+    "showOverlay": "face",
     "cropShape": "rect",
     "cropRatio": {
       "width": 3,
@@ -33,11 +33,19 @@ export default function GetGalleryImage() {
   },
   "removeBackground": true,
   "backgroudColor": "#FFFFFF",
-  "maxFileSize": 0,
+  "validateConfig": {
+    "maxFileSize": 0,
+    "faceDetect": false,
+    "noOfFaceDetect": 1,
+    "noOfAttemptRemoveBackground": 1,
+    "fileType": [
+      "jpg"
+    ]
+  },
   "outputFileConfig": {
     "width": 600,
     "height": 800,
-    "type": "png",
+    "type": "jpg",
     "dpi": 10,
     "resize": 0
   }
