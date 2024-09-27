@@ -32,7 +32,7 @@ export default function GetGalleryImage() {
           }
         },
         "removeBackground": true,
-        "backgroundColor": "#FFFFFF",
+        "backgroudColor": "#FFFFFF",
         "validateConfig": {
           "maxFileSize": 0,
           "faceDetect": false,

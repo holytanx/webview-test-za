@@ -192,6 +192,27 @@ const closeMiniAppWithResult = (
   }
 }
 
+const copyToClipboard = (
+  text: string, 
+  callback: () => void
+) => {
+  window.bridge = {
+    copyToClipboardCallback: null
+  }
+  if (window.JSBridge) {
+    // android
+    window.bridge.copyToClipboardCallback = callback;
+    window.JSBridge.copyToClipboard?.(text);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.copyToClipboardCallback = callback;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: 'copyToClipboard',
+      text: text,
+    });
+  }
+}
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -202,5 +223,6 @@ export {
   shareText,
   closeToPaotangHome,
   openMiniApp,
-  closeMiniAppWithResult
+  closeMiniAppWithResult,
+  copyToClipboard
 };

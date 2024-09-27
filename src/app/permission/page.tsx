@@ -198,6 +198,10 @@ export default function PermissionPage() {
     router.push("/permission/close-microsite-with-result")
   }
 
+  const onClickCopyToClipboard = () => {
+    router.push("/permission/copy-to-clipboard")
+  }
+
   useEffect(() => {
     window.bridge = {
       getLocationCallbackError: null,
@@ -378,6 +382,11 @@ export default function PermissionPage() {
         <Button
           label="[MVP2.3] closeMiniAppWithResult"
           onClick={onClickCloseMiniAppWithResult}
+        >
+        </Button>
+        <Button
+          label="[MVP2.3] copyToClipboard"
+          onClick={onClickCopyToClipboard}
         >
         </Button>
       </div>
