@@ -3,6 +3,7 @@
 import Button from "@/components/Button";
 import { copyToClipboard } from "@/services/jsBridge/core/webview";
 import TextArea from "antd/es/input/TextArea";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 type Form = {
@@ -10,6 +11,7 @@ type Form = {
 };
 
 export default function CopyToClipBoardPage() {
+  const [success, setSuccess] = useState<boolean | null>(null);
 
   const form = useForm<Form>({
     mode: "onChange",
@@ -19,11 +21,20 @@ export default function CopyToClipBoardPage() {
   });
 
   const onSubmit = (data: Form) => {
+    setSuccess(true)
     copyToClipboard(data.text, () => {
-      alert("Success copied to clipboard")
+      setSuccess(true);
     });
   };
 
+  if (success) {
+    return (
+      <div className="flex flex-col gap-[32px] text-emerald-500">
+        <p>Copied text successfully</p>
+        <Button label="Reset" onClick={() => setSuccess(null)} />
+      </div>
+    );
+  }
   return (
     <form
       className="flex flex-col gap-4"
