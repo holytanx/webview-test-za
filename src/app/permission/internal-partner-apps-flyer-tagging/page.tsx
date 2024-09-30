@@ -19,7 +19,7 @@ export default function InternalPartnerAppsFlyerTagging() {
           appsFlyer: `
           {
             "event": { "label": "xxx" },
-            "appsflyerParam": [{ "key": "aaa", "value": "bbb" }]
+            "appsFlyerParam": [{ "key": "aaa", "value": "bbb" }]
           }
         `,
         },
