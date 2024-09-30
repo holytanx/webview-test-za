@@ -93,7 +93,7 @@ export default function GetGalleryImage() {
         <div className="relative w-full h-[500px] mx-auto">
           <Image
             className="h-auto object-contain"
-            src={base64Image ?? ""}
+            src={base64Image ? `data:image/png;base64,${base64Image}` : ""}
             fill
             style={{ objectFit: "contain", objectPosition: "center" }}
             alt="preview-image"
