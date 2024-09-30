@@ -21,7 +21,6 @@ export default function CopyToClipBoardPage() {
   });
 
   const onSubmit = (data: Form) => {
-    setSuccess(true)
     copyToClipboard(data.text, () => {
       setSuccess(true);
     });
