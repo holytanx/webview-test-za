@@ -56,6 +56,7 @@ export async function POST(request: Request) {
         "x-devops-dest": "miniapp",
         "x-devops-key": process.env.X_DEVOPS_KEY ?? ""
       }
+      console.log("headers: ", headers);
     }
   
     if (process.env.OVERRIDE_DEEPLINK) {
