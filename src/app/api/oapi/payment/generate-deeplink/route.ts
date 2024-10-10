@@ -71,10 +71,7 @@ export async function POST(request: Request) {
 
     const generateDeeplinkResponse = await fetch(url, {
       method: "POST",
-      headers: {
-        "content-type": "application/json;charset=UTF-8",
-        Authorization: `${token}`,
-      },
+      headers: headers,
       body: JSON.stringify(req),
     });
 
