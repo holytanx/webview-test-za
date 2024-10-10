@@ -11,7 +11,6 @@ export async function POST(request: Request) {
   const skipFacade = searchParams.get('skipFacade');
   
   console.log("Starting to generate deeplink");
-  
   console.log("Skip facade: ", skipFacade)
 
   globalThis.__PARTNER_TXN_REF__ = "";
