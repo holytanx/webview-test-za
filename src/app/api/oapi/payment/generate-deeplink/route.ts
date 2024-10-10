@@ -54,7 +54,7 @@ export async function POST(request: Request) {
         "oapi-partner-id": "f6cac73f-3d82-4f3a-a74f-ebf5804c0683",
         "x-devops-src": "oapi-gw",
         "x-devops-dest": "miniapp",
-        "x-devops-key": "fWA8nmzk87YuyFIBWnjM3fqRFVpkfFzu"
+        "x-devops-key": process.env.X_DEVOPS_KEY ?? ""
       }
     }
   

@@ -116,6 +116,7 @@ export default function FormPayment() {
         },
         partnerInfo: {
           deeplink: `/payment/result?partnerTxnRef=${randomRefId}`,
+          deeplinkUnsuccess: `/payment/deeplink-unsuccess`
         },
       },
     });
@@ -174,6 +175,7 @@ export default function FormPayment() {
             partnerInfo: {
               ...form.partnerInfo,
               deeplink: `${appConfig.data?.data.appUrl}${form.partnerInfo.deeplink}&miniAppUUID=${miniappUUID}&destination=miniapp&clientId=${clientId}&clientSecret=${clientSecret}`,
+              deeplinkUnsuccess: `${appConfig.data?.data.appUrl}${form.partnerInfo.deeplinkUnsuccess}&miniAppUUID=${miniappUUID}&destination=miniapp&clientId=${clientId}&clientSecret=${clientSecret}`,
             },
           },
         });
