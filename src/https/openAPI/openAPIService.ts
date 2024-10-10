@@ -27,8 +27,9 @@ class OpenAPIService {
     );
   }
   generateOpenAPIDeeplink(payload: GenerateDeeplinkOpenAPIRequest) {
+    const defaultRoute = `/api/oapi/payment/generate-deeplink`
     return httpClient.post<GenerateDeeplinkOpenAPIResponse>(
-      `/api/oapi/payment/generate-deeplink`,
+      payload.skipFacade ? `${defaultRoute}?skipFacade=true` : defaultRoute,
       payload.deeplinkForm,
       {
         headers: {

@@ -7,6 +7,10 @@ declare global {
 }
 
 export async function POST(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const skipFacade = searchParams.get('skipFacade');
+  console.log("Skip facade: ", skipFacade)
+
   console.log("Starting to generate deeplink");
 
   globalThis.__PARTNER_TXN_REF__ = "";
@@ -21,6 +25,15 @@ export async function POST(request: Request) {
   const token = request.headers.get("Authorization");
   globalThis.__PARTNER_TXN_REF__ = req.paymentInfo.partnerTxnRef;
 
+  const defaultHeaders = {
+    "content-type": "application/json;charset=UTF-8",
+    Authorization: `${token}`,
+  }
+
+  let headers: { [key: string]: string } = {
+    ... defaultHeaders
+  };
+
   try {
     console.log("APP Type: " + process.env.APP_TYPE);
     console.log(process.env.APP_TYPE?.includes("sandbox"));
@@ -31,7 +44,20 @@ export async function POST(request: Request) {
     if (process.env.APP_TYPE?.includes("sandbox")) {
       url = `${process.env.OPEN_API_BASE_URL}/pwp/v1/open-api/payment/deeplink`;
     }
+    // Add logic skip Facade and check if skip Facade = true
+    if (process.env.APP_TYPE?.includes("sit") && skipFacade) {
+      url = `https://partnergw-miniapp-sit.arisetech.dev/api/v1/payment-sandbox/deeplink`
 
+      headers = {
+        ... defaultHeaders,
+        "oapi-client-id": "06e85fe0-5425-4750-9e29-d24abfc2b5a8",
+        "oapi-partner-id": "f6cac73f-3d82-4f3a-a74f-ebf5804c0683",
+        "x-devops-src": "oapi-gw",
+        "x-devops-dest": "miniapp",
+        "x-devops-key": process.env.X_DEVOPS_KEY ?? ""
+      }
+    }
+  
     if (process.env.OVERRIDE_DEEPLINK) {
       req.partnerInfo.deeplink = process.env.OVERRIDE_DEEPLINK;
     }
