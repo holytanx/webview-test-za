@@ -9,9 +9,9 @@ declare global {
 export async function POST(request: Request) {
   const { searchParams } = new URL(request.url);
   const skipFacade = searchParams.get('skipFacade');
-  console.log("Skip facade: ", skipFacade)
-
+  
   console.log("Starting to generate deeplink");
+  console.log("Skip facade: ", skipFacade)
 
   globalThis.__PARTNER_TXN_REF__ = "";
   globalThis.__TXN_REF_ID__ = "";
