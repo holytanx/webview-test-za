@@ -3,7 +3,7 @@
 import appConfigService from "@/https/appConfig/appConfigService";
 import { openPwP } from "@/services/jsBridge/core/pwp";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Button, Checkbox, DatePicker, Divider, Input, InputNumber, Switch } from "antd";
+import { Button, DatePicker, Divider, Input, InputNumber, Switch } from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
@@ -32,8 +32,7 @@ export default function FormPayment() {
 
   const [openWithTxnRefId, setOpenWithTxnRefId] = useState<boolean>(false);
   const [txnRefId, setTxnRefId] = useState<string>("");
-  const [skipFacade, setSkipFacade] = useState<boolean>(true);
-  
+
   const {
     mutate: genToken,
     data: genTokenResponse,
@@ -165,7 +164,6 @@ export default function FormPayment() {
 
         genOpenAPIDeeplink({
           token: genTokenResponse.data.data.access_token,
-          skipFacade: skipFacade,
           deeplinkForm: {
             ...form,
             paymentInfo: {
@@ -392,9 +390,6 @@ export default function FormPayment() {
                 }}
               />
             </div>
-              <div className="flex-1 w-full" >
-                  <Checkbox checked={skipFacade} onChange={(e) => setSkipFacade(!skipFacade)}>Skip Facade (For SIT)</Checkbox>
-              </div>
           </div>
         </div>
       </>
