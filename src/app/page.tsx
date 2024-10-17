@@ -37,6 +37,12 @@ export default function Home() {
           router.push("/permission");
         }}
       />
+      <Button
+        label="Event listener"
+        onClick={() => {
+          router.push("/event-listener");
+        }}
+      />
 
       <div className="w-full">
         <p className=" text-right">env: {appConfig.data?.data.appType}</p>
