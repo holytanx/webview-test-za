@@ -13,24 +13,12 @@ export default function EventListenerPage() {
   const router = useRouter();
   const [enabledBackPress, setEnabledBackPress] = useState<boolean>(false);
   const [api, contextHolder] = notification.useNotification();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Introduce a 3-second delay
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (enabledBackPress) {
       addEventListner(enabledBackPressNotification)
     } else {
-      window.bridge = {
-        onBackPressed: null,
-      };
+      window.bridge = {};
     }
   }, [enabledBackPress])
 
@@ -45,11 +33,6 @@ export default function EventListenerPage() {
   const onBackPressChange: CheckboxProps['onChange'] = (e) => {
     setEnabledBackPress(!enabledBackPress);
   };
-  
-
-  if (loading) {
-    return <div>Loading ...</div>
-  }
   
   return (
     <div className="flex flex-col gap-[24px] py-[16px] h-screen justify-center">
