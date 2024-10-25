@@ -32,7 +32,7 @@ export default function FormPayment() {
 
   const [openWithTxnRefId, setOpenWithTxnRefId] = useState<boolean>(false);
   const [txnRefId, setTxnRefId] = useState<string>("");
-  const [skipFacade, setSkipFacade] = useState<boolean>(true);
+  const [skipFacade, setSkipFacade] = useState<boolean>(false);
   
   const {
     mutate: genToken,
