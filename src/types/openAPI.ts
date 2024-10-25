@@ -25,6 +25,7 @@ export interface GenerateTokenResponseData {
 export interface GenerateDeeplinkOpenAPIRequest {
   token: string;
   deeplinkForm: GenerateDeeplinkOpenAPIForm;
+  skipFacade: boolean;
 }
 
 export interface InquiryTransactionOpenAPIRequest {
