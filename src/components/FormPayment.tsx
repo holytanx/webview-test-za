@@ -116,7 +116,7 @@ export default function FormPayment() {
         },
         partnerInfo: {
           deeplink: `/payment/result?partnerTxnRef=${randomRefId}`,
-          deeplinkUnsuccess: `/payment/deeplink-unsuccess`
+          deeplinkUnsuccess: `/payment/deeplink-unsuccess?partnerTxnRef=${randomRefId}`
         },
       },
     });
