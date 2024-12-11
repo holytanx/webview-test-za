@@ -275,7 +275,7 @@ export default function PermissionPage() {
           label="[MVP1] getGalleryImage"
           onClick={onClickOpenGalleryJSBridge}
         />
-        <Button label="[MVP1] initAuth" onClick={onClickInitAuthJSBridge} />
+        {/* <Button label="[MVP1] initAuth" onClick={onClickInitAuthJSBridge} /> */}
         <Button
           label="เปิดกล้อง - JavaScript (react-webcam)"
           onClick={() => {
