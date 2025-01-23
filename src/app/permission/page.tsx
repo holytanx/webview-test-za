@@ -1,7 +1,6 @@
 "use client";
 import {
   initAuthMVP1_1,
-  internalPartnerInitAuth,
   openPinAndFaceScan,
 } from "@/services/jsBridge/core/authentication";
 import { closeWebview } from "@/services/jsBridge/core/webview";
