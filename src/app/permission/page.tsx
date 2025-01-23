@@ -20,14 +20,13 @@ import {
 import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
 
-
 export default function PermissionPage() {
   const router = useRouter();
   const testMsg = useLocationStore((state) => state.test);
   const inputFile = useRef<HTMLInputElement>(null);
   const searchParams = useSearchParams();
 
-  const secondMiniApp = searchParams.get('secondMiniApp')
+  const secondMiniApp = searchParams.get("secondMiniApp");
 
   const setAuthorizationCode = usePaotangPassStore(
     (state) => state.setAuthorizationCode
@@ -122,6 +121,10 @@ export default function PermissionPage() {
     router.push("/permission/open-deeplink");
   };
 
+  const onClickOpenInternalDeeplinkJSBridge = () => {
+    router.push("/permission/open-internal-deeplink");
+  };
+
   const onClickOpenMicrositeJSBridge = () => {
     router.push("/permission/open-microsite");
   };
@@ -138,8 +141,10 @@ export default function PermissionPage() {
     router.push("/permission/agreement-flow");
   };
 
-  const onClickInternalPartnerInitAuthJSBridge = () => {
-    router.push("/permission/internal-partner-init-auth");
+  const onClickInternalPartnerInitAuthJSBridge = (withPinScope: boolean) => {
+    router.push(
+      `/permission/internal-partner-init-auth?withPinScope=${withPinScope}`
+    );
   };
 
   const onClickInternalPartnerPinVerifyJSBridge = () => {
@@ -183,24 +188,24 @@ export default function PermissionPage() {
   };
 
   const onClickInternalPartnerAppsFlyerTagging = () => {
-    router.push("/permission/internal-partner-apps-flyer-tagging")
-  }
+    router.push("/permission/internal-partner-apps-flyer-tagging");
+  };
 
   const onClickOpenMiniApp = () => {
-    router.push("/permission/open-mini-app")
-  }
+    router.push("/permission/open-mini-app");
+  };
 
   const onClickCloseMiniAppWithResult = () => {
-    router.push("/permission/close-mini-app-with-result")
-  }
+    router.push("/permission/close-mini-app-with-result");
+  };
 
   const onClickCloseMicrositeWithResult = () => {
-    router.push("/permission/close-microsite-with-result")
-  }
+    router.push("/permission/close-microsite-with-result");
+  };
 
   const onClickCopyToClipboard = () => {
-    router.push("/permission/copy-to-clipboard")
-  }
+    router.push("/permission/copy-to-clipboard");
+  };
 
   useEffect(() => {
     window.bridge = {
@@ -225,11 +230,14 @@ export default function PermissionPage() {
       openPinAndFaceScanCallbackError: null,
       openWebviewCallbackError: null,
       openDeepLinkCallbackError: null,
+      openInternalDeepLinkCallbackError: null,
       openMicrositeCallback: null,
       openMicrositeCallbackError: null,
       openExternalBrowserCallbackError: null,
       internalPartnerInitAuthCallback: null,
       internalPartnerInitAuthCallbackError: null,
+      internalPartnerInitAuthWithScopeCallback: null,
+      internalPartnerInitAuthWithScopeCallbackError: null,
       internalPartnerPinVerifyCallback: null,
       internalPartnerPinVerifyCallbackError: null,
       internalPartnerGATaggingCallbackError: null,
@@ -324,6 +332,10 @@ export default function PermissionPage() {
           onClick={onClickOpenDeeplinkJSBridge}
         />
         <Button
+          label="[MVP3] openInternalDeeplink"
+          onClick={onClickOpenInternalDeeplinkJSBridge}
+        />
+        <Button
           label="[MVP2.2] openMicrosite"
           onClick={onClickOpenMicrositeJSBridge}
         />
@@ -347,7 +359,15 @@ export default function PermissionPage() {
 
         <Button
           label="[MVP2.2] internalPartnerInitAuth"
-          onClick={onClickInternalPartnerInitAuthJSBridge}
+          onClick={() => {
+            onClickInternalPartnerInitAuthJSBridge(false);
+          }}
+        />
+        <Button
+          label="[MVP3] internalPartnerInitAuthWithPinScope"
+          onClick={() => {
+            onClickInternalPartnerInitAuthJSBridge(true);
+          }}
         />
         <Button
           label="[MVP2.2] internalPartnerPinVerify"
@@ -372,23 +392,19 @@ export default function PermissionPage() {
         <Button
           label="[MVP2.3] internalPartnerAppsFlyerTagging"
           onClick={onClickInternalPartnerAppsFlyerTagging}
-        >
-        </Button>
+        ></Button>
         <Button
           label="[MVP2.3] openMiniApp"
           onClick={onClickOpenMiniApp}
-        >
-        </Button>
+        ></Button>
         <Button
           label="[MVP2.3] closeMiniAppWithResult"
           onClick={onClickCloseMiniAppWithResult}
-        >
-        </Button>
+        ></Button>
         <Button
           label="[MVP2.3] copyToClipboard"
           onClick={onClickCopyToClipboard}
-        >
-        </Button>
+        ></Button>
       </div>
 
       <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>

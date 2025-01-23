@@ -105,12 +105,40 @@ const internalPartnerInitAuth = (
     // ios
     window.bridge.internalPartnerInitAuthCallback = callback;
     window.bridge.internalPartnerInitAuthCallbackError = callbackError;
-    const message = {
+    window.webkit.messageHandlers.observer.postMessage({
       name: "internalPartnerInitAuth",
       controlStepFlow: controlStepFlow,
       navigateFlow: navigateFlow,
-    };
-    window.webkit.messageHandlers.observer.postMessage(message);
+    });
+  }
+};
+
+const internalPartnerInitAuthWithPinScope = (
+  controlStepFlow: string,
+  navigateFlow: string,
+  requirePinScope: Boolean,
+  callback: (authorizationCode: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.internalPartnerInitAuthCallback = callback;
+    window.bridge.internalPartnerInitAuthCallbackError = callbackError;
+    window.JSBridge.internalPartnerInitAuth?.(
+      controlStepFlow,
+      navigateFlow,
+      requirePinScope
+    );
+  } else if (window.webkit) {
+    // ios
+    window.bridge.internalPartnerInitAuthCallback = callback;
+    window.bridge.internalPartnerInitAuthCallbackError = callbackError;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "internalPartnerInitAuth",
+      controlStepFlow: controlStepFlow,
+      navigateFlow: navigateFlow,
+      requirePinScope: requirePinScope,
+    });
   }
 };
 
@@ -171,6 +199,7 @@ export {
   openAgreementFlow,
   openPinAndFaceScan,
   internalPartnerInitAuth,
+  internalPartnerInitAuthWithPinScope,
   internalPartnerPinVerify,
   internalPartnerFaceScan,
 };
