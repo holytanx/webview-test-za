@@ -141,10 +141,8 @@ export default function PermissionPage() {
     router.push("/permission/agreement-flow");
   };
 
-  const onClickInternalPartnerInitAuthJSBridge = (withPinScope: boolean) => {
-    router.push(
-      `/permission/internal-partner-init-auth?withPinScope=${withPinScope}`
-    );
+  const onClickInternalPartnerInitAuthJSBridge = () => {
+    router.push("/permission/internal-partner-init-auth");
   };
 
   const onClickInternalPartnerPinVerifyJSBridge = () => {
@@ -236,8 +234,6 @@ export default function PermissionPage() {
       openExternalBrowserCallbackError: null,
       internalPartnerInitAuthCallback: null,
       internalPartnerInitAuthCallbackError: null,
-      internalPartnerInitAuthWithScopeCallback: null,
-      internalPartnerInitAuthWithScopeCallbackError: null,
       internalPartnerPinVerifyCallback: null,
       internalPartnerPinVerifyCallbackError: null,
       internalPartnerGATaggingCallbackError: null,
@@ -358,16 +354,8 @@ export default function PermissionPage() {
         />
 
         <Button
-          label="[MVP2.2] internalPartnerInitAuth"
-          onClick={() => {
-            onClickInternalPartnerInitAuthJSBridge(false);
-          }}
-        />
-        <Button
-          label="[MVP3] internalPartnerInitAuthWithPinScope"
-          onClick={() => {
-            onClickInternalPartnerInitAuthJSBridge(true);
-          }}
+          label="[MVP3] internalPartnerInitAuth"
+          onClick={onClickInternalPartnerInitAuthJSBridge}
         />
         <Button
           label="[MVP2.2] internalPartnerPinVerify"
