@@ -42,6 +42,28 @@ const openDeepLink = (
   }
 };
 
+const openInternalDeepLink = (
+  deepLink: string,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  window.bridge = {
+    openInternalDeepLinkCallbackError: null,
+  };
+
+  if (window.JSBridge) {
+    // android
+    window.bridge.openInternalDeepLinkCallbackError = callbackError;
+    window.JSBridge.openInternalDeepLink?.(deepLink);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.openInternalDeepLinkCallbackError = callbackError;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "openInternalDeepLink",
+      deepLink: deepLink,
+    });
+  }
+};
+
 const openMicrosite = (
   webUrl: string,
   title: string,
@@ -49,7 +71,6 @@ const openMicrosite = (
   callback: (result: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
-
   window.bridge = {
     openMicrositeCallback: null,
     openMicrositeCallbackError: null,
@@ -163,42 +184,41 @@ const openMiniApp = (
     // android
     window.bridge.openMiniAppCallback = callback;
     window.bridge.openMiniAppCallbackError = callbackError;
-    window.JSBridge.openMiniApp?.(miniAppUUID, miniAppDestination, miniAppParams);
+    window.JSBridge.openMiniApp?.(
+      miniAppUUID,
+      miniAppDestination,
+      miniAppParams
+    );
   } else if (window.webkit) {
     // ios
     window.bridge.openMiniAppCallback = callback;
     window.bridge.openMiniAppCallbackError = callbackError;
     window.webkit.messageHandlers.observer.postMessage({
-      name: 'openMiniApp',
+      name: "openMiniApp",
       miniAppUUID: miniAppUUID,
       miniAppDestination: miniAppDestination,
-      miniAppParams: miniAppParams
+      miniAppParams: miniAppParams,
     });
   }
-}
+};
 
-const closeMiniAppWithResult = (
-  result: string
-) => {
+const closeMiniAppWithResult = (result: string) => {
   if (window.JSBridge) {
     // android
     window.JSBridge.closeMiniAppWithResult?.(result);
   } else if (window.webkit) {
     // ios
     window.webkit.messageHandlers.observer.postMessage({
-      name: 'closeMiniAppWithResult',
-      result: result
+      name: "closeMiniAppWithResult",
+      result: result,
     });
   }
-}
+};
 
-const copyToClipboard = (
-  text: string, 
-  callback: () => void
-) => {
+const copyToClipboard = (text: string, callback: () => void) => {
   window.bridge = {
-    copyToClipboardCallback: null
-  }
+    copyToClipboardCallback: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.copyToClipboardCallback = callback;
@@ -207,15 +227,16 @@ const copyToClipboard = (
     // ios
     window.bridge.copyToClipboardCallback = callback;
     window.webkit.messageHandlers.observer.postMessage({
-      name: 'copyToClipboard',
+      name: "copyToClipboard",
       text: text,
     });
   }
-}
+};
 
 export {
   openExternalBrowser,
   openDeepLink,
+  openInternalDeepLink,
   openMicrosite,
   closeMicrositeWithResult,
   openWebview,
@@ -224,5 +245,5 @@ export {
   closeToPaotangHome,
   openMiniApp,
   closeMiniAppWithResult,
-  copyToClipboard
+  copyToClipboard,
 };
