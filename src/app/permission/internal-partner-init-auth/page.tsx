@@ -13,13 +13,12 @@ import { Controller, useForm } from "react-hook-form";
 type InternalPartnerInitAuthForm = {
   controlStepFlow: string;
   navigateFlow: string;
-  requirePinScope?: boolean;
+  enablePinScope: boolean;
+  requirePinScope: boolean;
 };
 
 export default function InternalPartnerInitAuth() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const withPinScope = searchParams.get("withPinScope") === "true";
 
   const [authorizationCode, setAuthorizationCode] = useState<string | null>(
     null
@@ -30,12 +29,13 @@ export default function InternalPartnerInitAuth() {
     defaultValues: {
       controlStepFlow: "",
       navigateFlow: "",
-      requirePinScope: withPinScope ? false : undefined,
+      enablePinScope: false,
+      requirePinScope: false,
     },
   });
 
   const onSubmit = (data: InternalPartnerInitAuthForm) => {
-    if (withPinScope && data.requirePinScope != undefined) {
+    if (data.enablePinScope) {
       internalPartnerInitAuthWithPinScope(
         data.controlStepFlow,
         data.navigateFlow,
@@ -111,21 +111,32 @@ export default function InternalPartnerInitAuth() {
           />
         )}
       />
-      {withPinScope && (
-        <div>
-          <p>Require Pin Scope</p>
-          <Controller
-            control={form.control}
-            name="requirePinScope"
-            render={({ field }) => (
-              <Checkbox
-                checked={field.value}
-                onChange={(e) => field.onChange(e.target.checked)}
-              />
-            )}
-          />
-        </div>
-      )}
+
+      <div>
+        <p>Enable Pin Scope feature</p>
+        <Controller
+          control={form.control}
+          name="enablePinScope"
+          render={({ field }) => (
+            <Checkbox
+              checked={field.value}
+              onChange={(e) => field.onChange(e.target.checked)}
+            />
+          )}
+        />
+        <p>Require Pin Scope</p>
+        <Controller
+          control={form.control}
+          name="requirePinScope"
+          render={({ field }) => (
+            <Checkbox
+              checked={field.value}
+              disabled={!form.getValues("enablePinScope")}
+              onChange={(e) => field.onChange(e.target.checked)}
+            />
+          )}
+        />
+      </div>
       <Button label="Submit" type="submit" />
     </form>
   );
