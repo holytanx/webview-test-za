@@ -1,17 +1,20 @@
 "use client";
 
 import Button from "@/components/Button";
-import { internalPartnerInitAuth } from "@/services/jsBridge/core/authentication";
-import { openWebview } from "@/services/jsBridge/core/webview";
-import usePaotangPassStore from "@/stores/paotangPass";
-import { Input } from "antd";
-import { useRouter } from "next/navigation";
+import {
+  internalPartnerInitAuth,
+  internalPartnerInitAuthWithPinScope,
+} from "@/services/jsBridge/core/authentication";
+import { Checkbox, Input } from "antd";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 type InternalPartnerInitAuthForm = {
   controlStepFlow: string;
   navigateFlow: string;
+  enablePinScope: boolean;
+  requirePinScope: boolean;
 };
 
 export default function InternalPartnerInitAuth() {
@@ -26,22 +29,40 @@ export default function InternalPartnerInitAuth() {
     defaultValues: {
       controlStepFlow: "",
       navigateFlow: "",
+      enablePinScope: false,
+      requirePinScope: false,
     },
   });
 
   const onSubmit = (data: InternalPartnerInitAuthForm) => {
-    internalPartnerInitAuth(
-      data.controlStepFlow,
-      data.navigateFlow,
-      (authorizationCode: string) => {
-        setAuthorizationCode(authorizationCode);
-      },
-      (errorCode: string, errorDescription: string) => {
-        router.push(
-          `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
-        );
-      }
-    );
+    if (data.enablePinScope) {
+      internalPartnerInitAuthWithPinScope(
+        data.controlStepFlow,
+        data.navigateFlow,
+        data.requirePinScope,
+        (authorizationCode: string) => {
+          setAuthorizationCode(authorizationCode);
+        },
+        (errorCode: string, errorDescription: string) => {
+          router.push(
+            `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+          );
+        }
+      );
+    } else {
+      internalPartnerInitAuth(
+        data.controlStepFlow,
+        data.navigateFlow,
+        (authorizationCode: string) => {
+          setAuthorizationCode(authorizationCode);
+        },
+        (errorCode: string, errorDescription: string) => {
+          router.push(
+            `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+          );
+        }
+      );
+    }
   };
 
   if (authorizationCode) {
@@ -90,6 +111,32 @@ export default function InternalPartnerInitAuth() {
           />
         )}
       />
+
+      <div>
+        <p>Enable Pin Scope feature</p>
+        <Controller
+          control={form.control}
+          name="enablePinScope"
+          render={({ field }) => (
+            <Checkbox
+              checked={field.value}
+              onChange={(e) => field.onChange(e.target.checked)}
+            />
+          )}
+        />
+        <p>Require Pin Scope</p>
+        <Controller
+          control={form.control}
+          name="requirePinScope"
+          render={({ field }) => (
+            <Checkbox
+              checked={field.value}
+              disabled={!form.getValues("enablePinScope")}
+              onChange={(e) => field.onChange(e.target.checked)}
+            />
+          )}
+        />
+      </div>
       <Button label="Submit" type="submit" />
     </form>
   );
