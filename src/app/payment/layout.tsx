@@ -13,9 +13,7 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className="flex flex-col gap-[32px]">
-      <div className="text-center text-xl font-bold">
-        Internal Partner InitAuth
-      </div>
+      <div className="text-center text-xl font-bold">Payment</div>
       <div>{children}</div>
       <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
       <Button
