@@ -1,9 +1,17 @@
 "use client";
 
 import appConfigService from "@/https/appConfig/appConfigService";
-import { openPwP } from "@/services/jsBridge/core/pwp";
+import { openPayment, openPwP } from "@/services/jsBridge/core/payment";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Button, Checkbox, DatePicker, Divider, Input, InputNumber, Switch } from "antd";
+import {
+  Button,
+  Checkbox,
+  DatePicker,
+  Divider,
+  Input,
+  InputNumber,
+  Switch,
+} from "antd";
 import en from "antd/es/date-picker/locale/en_US";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
@@ -17,7 +25,11 @@ import { GenerateDeeplinkOpenAPIForm } from "../types/openAPI";
 
 dayjs.extend(buddhistEra);
 
-export default function FormPayment() {
+type PaymentProps = {
+  paymentMethod: "openPwP" | "openPayment";
+};
+
+export default function FormPayment({ paymentMethod }: PaymentProps) {
   const router = useRouter();
   const randomRefId = uuidv4();
 
@@ -33,7 +45,7 @@ export default function FormPayment() {
   const [openWithTxnRefId, setOpenWithTxnRefId] = useState<boolean>(false);
   const [txnRefId, setTxnRefId] = useState<string>("");
   const [skipFacade, setSkipFacade] = useState<boolean>(false);
-  
+
   const {
     mutate: genToken,
     data: genTokenResponse,
@@ -116,7 +128,7 @@ export default function FormPayment() {
         },
         partnerInfo: {
           deeplink: `/payment/result?partnerTxnRef=${randomRefId}`,
-          deeplinkUnsuccess: `/payment/deeplink-unsuccess?partnerTxnRef=${randomRefId}`
+          deeplinkUnsuccess: `/payment/deeplink-unsuccess?partnerTxnRef=${randomRefId}`,
         },
       },
     });
@@ -133,6 +145,26 @@ export default function FormPayment() {
       clientId: clientId,
       clientSecret: clientSecret,
     });
+  };
+
+  const onJSBridgePayment = (refId: string) => {
+    switch (paymentMethod) {
+      case "openPwP":
+        openPwP(refId, (errorCode: string, errorDescription: string) => {
+          router.push(
+            `/payment/error?code=${errorCode}&description=${errorDescription}`
+          );
+        });
+        break;
+      case "openPayment":
+        openPayment(refId, (errorCode: string, errorDescription: string) => {
+          router.push(
+            `/payment/error?code=${errorCode}&description=${errorDescription}`
+          );
+        });
+      default:
+        break;
+    }
   };
 
   const dateTimeFormat = "YYYY-MM-DD HH:mm";
@@ -201,11 +233,7 @@ export default function FormPayment() {
 
         console.log("ppoaTxnRefId", ppoaTxnRefId);
 
-        openPwP(ppoaTxnRefId, (errorCode: string, errorDescription: string) => {
-          router.push(
-            `/payment/error?code=${errorCode}&description=${errorDescription}`
-          );
-        });
+        onJSBridgePayment(ppoaTxnRefId);
       }
     }
   }, [deeplinkResponse, router]);
@@ -392,9 +420,14 @@ export default function FormPayment() {
                 }}
               />
             </div>
-              <div className="flex-1 w-full" >
-                  <Checkbox checked={skipFacade} onChange={(e) => setSkipFacade(!skipFacade)}>Skip Facade (For SIT)</Checkbox>
-              </div>
+            <div className="flex-1 w-full">
+              <Checkbox
+                checked={skipFacade}
+                onChange={(e) => setSkipFacade(!skipFacade)}
+              >
+                Skip Facade (For SIT)
+              </Checkbox>
+            </div>
           </div>
         </div>
       </>
@@ -451,14 +484,7 @@ export default function FormPayment() {
           <Button
             type="primary"
             onClick={() => {
-              openPwP(
-                txnRefId,
-                (errorCode: string, errorDescription: string) => {
-                  router.push(
-                    `/payment/error?code=${errorCode}&description=${errorDescription}`
-                  );
-                }
-              );
+              onJSBridgePayment(txnRefId);
             }}
           >
             Open payment flow

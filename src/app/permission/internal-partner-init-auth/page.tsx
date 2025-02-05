@@ -5,16 +5,21 @@ import {
   internalPartnerInitAuth,
   internalPartnerInitAuthWithPinScope,
 } from "@/services/jsBridge/core/authentication";
-import { Checkbox, Input } from "antd";
-import { useRouter, useSearchParams } from "next/navigation";
+import { Input, Radio, Space } from "antd";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 type InternalPartnerInitAuthForm = {
   controlStepFlow: string;
   navigateFlow: string;
-  enablePinScope: boolean;
-  requirePinScope: boolean;
+  requirePinScope: boolean | "";
+};
+
+type RadioOption = {
+  id: string;
+  label: string;
+  value: boolean | "";
 };
 
 export default function InternalPartnerInitAuth() {
@@ -24,18 +29,35 @@ export default function InternalPartnerInitAuth() {
     null
   );
 
+  const radioOptions: RadioOption[] = [
+    {
+      id: "requirePinScope",
+      label: "Require Pin Scope",
+      value: true,
+    },
+    {
+      id: "notRequirePinScope",
+      label: "Not Require Pin Scope",
+      value: false,
+    },
+    {
+      id: "undefined",
+      label: "Undefined",
+      value: "",
+    },
+  ];
+
   const form = useForm<InternalPartnerInitAuthForm>({
     mode: "onChange",
     defaultValues: {
       controlStepFlow: "",
       navigateFlow: "",
-      enablePinScope: false,
       requirePinScope: false,
     },
   });
 
   const onSubmit = (data: InternalPartnerInitAuthForm) => {
-    if (data.enablePinScope) {
+    if (data.requirePinScope !== "") {
       internalPartnerInitAuthWithPinScope(
         data.controlStepFlow,
         data.navigateFlow,
@@ -113,27 +135,20 @@ export default function InternalPartnerInitAuth() {
       />
 
       <div>
-        <p>Enable Pin Scope feature</p>
-        <Controller
-          control={form.control}
-          name="enablePinScope"
-          render={({ field }) => (
-            <Checkbox
-              checked={field.value}
-              onChange={(e) => field.onChange(e.target.checked)}
-            />
-          )}
-        />
-        <p>Require Pin Scope</p>
+        <p>Pin Scope</p>
         <Controller
           control={form.control}
           name="requirePinScope"
           render={({ field }) => (
-            <Checkbox
-              checked={field.value}
-              disabled={!form.getValues("enablePinScope")}
-              onChange={(e) => field.onChange(e.target.checked)}
-            />
+            <Radio.Group {...field}>
+              <Space direction="vertical">
+                {radioOptions.map((option) => (
+                  <Radio key={option.id} value={option.value}>
+                    {option.label}
+                  </Radio>
+                ))}
+              </Space>
+            </Radio.Group>
           )}
         />
       </div>
