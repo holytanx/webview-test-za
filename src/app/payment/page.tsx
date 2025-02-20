@@ -49,6 +49,14 @@ export default function PaymantPage() {
           <p className="text-gray-500">ไม่พบผลลัพธ์</p>
         )}
       </div>
+      <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
+      <Button
+        className="w-full"
+        label="Back"
+        onClick={() => {
+          router.push("/");
+        }}
+      />
     </div>
   );
 }
