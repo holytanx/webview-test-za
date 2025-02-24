@@ -20,8 +20,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} bg-rose-200`}>
         <QueryClientWrapper>
-          <Navbar />
           <main>
+          <Navbar />
             <BackButton/>
             {children}
           </main>
