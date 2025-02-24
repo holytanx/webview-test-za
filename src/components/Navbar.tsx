@@ -1,18 +1,25 @@
 'use client'
 
+import BackButton from "./BackButton"
+
 
 export default function Navbar() {
 
   return (
-    <div className="bg-black fixed top-0 left-0 right-0 h-14 bg-white shadow-sm flex items-center"
+    <div
+      className="fixed top-0 left-0 right-0 h-14 bg-black shadow-sm flex items-center"
       style={{
         paddingTop: 'env(safe-area-inset-top)',
         paddingLeft: 'env(safe-area-inset-left)',
         paddingRight: 'env(safe-area-inset-right)'
       }}
     >
-      <div className="flex w-full justify-center h-16">
-        <div className="flex items-center text-white">
+      <div className="flex items-center w-full px-4">
+        {/* Back button */}
+        <BackButton/>
+
+        {/* Title */}
+        <div className="flex-1 text-center text-white">
           Webview Demo
         </div>
       </div>

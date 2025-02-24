@@ -21,8 +21,7 @@ export default function RootLayout({
       <body className={`${inter.className} bg-rose-200`}>
         <QueryClientWrapper>
           <main>
-          <Navbar />
-            <BackButton/>
+            <Navbar />
             {children}
           </main>
         </QueryClientWrapper>
