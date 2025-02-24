@@ -4,7 +4,7 @@ export default function BackButton() {
   return (
     <button
       onClick={() => console.log("Click")}
-      className="p-2 rounded-full bg-white hover:bg-gray-300"
+      className="rounded-full bg-white hover:bg-gray-300"
       aria-label="Go back"
     >
       <svg
