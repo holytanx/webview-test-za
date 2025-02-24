@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} px-[8px]`}>
+      <body className={`${inter.className} px-[8px] bg-rose-200`}>
         <QueryClientWrapper>
         <BackButton/>
           {children}
