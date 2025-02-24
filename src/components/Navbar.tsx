@@ -7,7 +7,7 @@ export default function Navbar() {
 
   return (
     <div
-      className="fixed top-[89px] left-0 right-0 h-14 bg-gray-800 shadow-sm flex items-center"
+      className="fixed top-[44px] left-0 right-0 h-14 bg-gray-800 shadow-sm flex items-center"
       style={{
         paddingTop: 'env(safe-area-inset-top)',
         paddingLeft: 'env(safe-area-inset-left)',
