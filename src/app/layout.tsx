@@ -22,7 +22,9 @@ export default function RootLayout({
         <QueryClientWrapper>
           <main>
             <Navbar />
-            {children}
+            <div className="pt-20 overflow-y-auto">
+              {children}
+            </div>
           </main>
         </QueryClientWrapper>
       </body>
