@@ -4,14 +4,18 @@
 export default function Navbar() {
 
   return (
-    <nav className="bg-black shadow-md fixed w-full top-0 z-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex justify-center h-16">
-          <div className="flex items-center text-white">
-            Webview Demo
-          </div>
+    <div className="bg-black fixed top-0 left-0 right-0 h-14 bg-white shadow-sm flex items-center"
+      style={{
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingLeft: 'env(safe-area-inset-left)',
+        paddingRight: 'env(safe-area-inset-right)'
+      }}
+    >
+      <div className="flex w-full justify-center h-16">
+        <div className="flex items-center text-white">
+          Webview Demo
         </div>
       </div>
-    </nav>
+    </div>
   )
 }
