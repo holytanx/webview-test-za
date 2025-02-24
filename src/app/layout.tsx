@@ -4,6 +4,7 @@ import VConsoleWrapper from "../components/VConsoleWrapper";
 import "./globals.css";
 import QueryClientWrapper from "@/components/QueryClientWrapper";
 import BackButton from "@/components/BackButton";
+import Navbar from "@/components/Navbar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -17,11 +18,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} px-[8px] bg-rose-200`}>
+      <body className={`${inter.className} bg-rose-200`}>
         <QueryClientWrapper>
-        <BackButton/>
-          {children}
-          </QueryClientWrapper>
+          <Navbar />
+          <main>
+            <BackButton/>
+            {children}
+          </main>
+        </QueryClientWrapper>
       </body>
       <VConsoleWrapper />
     </html>
