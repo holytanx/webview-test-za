@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-rose-200`}>
+      <body className={`${inter.className} min-h-[100dvh] bg-rose-200`}>
         <QueryClientWrapper>
           <main>
             <Navbar />

@@ -9,10 +9,7 @@ export default function Navbar() {
   useEffect(() => {
     const style = getComputedStyle(document.documentElement);
     console.log('Safe area insets:', {
-      top: style.getPropertyValue('--sat'),
-      right: style.getPropertyValue('--sar'),
-      bottom: style.getPropertyValue('--sab'),
-      left: style.getPropertyValue('--sal')
+      top: 'env(safe-area-inset-top)',
     });
   }, []);
 
@@ -20,7 +17,7 @@ export default function Navbar() {
     <div
       className="fixed left-0 right-0 h-[32px] bg-gray-800 shadow-sm flex items-center"
       style={{
-        top: 'calc(var(--sat) + 6px)',
+        top: 'env(safe-area-inset-top)',
         paddingLeft: 'env(safe-area-inset-left)',
         paddingRight: 'env(safe-area-inset-right)'
       }}
