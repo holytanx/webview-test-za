@@ -29,7 +29,7 @@ export default function RootLayout({
         <QueryClientWrapper>
           <main>
             <Navbar />
-            <div className="pt-20 overflow-y-auto">
+            <div className="pt-24 overflow-y-auto">
               {children}
             </div>
           </main>

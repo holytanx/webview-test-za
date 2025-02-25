@@ -6,21 +6,10 @@ import BackButton from "./BackButton"
 
 export default function Navbar() {
 
-  useEffect(() => {
-    const style = getComputedStyle(document.documentElement);
-    console.log('Safe area insets:', {
-      top: 'env(safe-area-inset-top)',
-    });
-  }, []);
 
   return (
     <div
-      className="fixed left-0 right-0 h-[32px] bg-gray-800 shadow-sm flex items-center"
-      style={{
-        top: 'env(safe-area-inset-top)',
-        paddingLeft: 'env(safe-area-inset-left)',
-        paddingRight: 'env(safe-area-inset-right)'
-      }}
+      className="fixed top-[59px] left-0 right-0 h-[34px] bg-gray-800 shadow-sm flex items-center"
     >
       <div className="flex items-center w-full px-4">
         {/* Back button */}
