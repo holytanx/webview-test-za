@@ -46,8 +46,7 @@ export async function POST(request: Request) {
     }
     // Add logic skip Facade and check if skip Facade = true
     if (process.env.APP_TYPE?.includes("sit") && skipFacade) {
-      url = `https://partnergw-miniapp-sit.arisetech.dev/api/v1/payment-sandbox/deeplink`
-
+      url = process.env.PARTNER_GW_URL ?? `https://partnergw-miniapp-sit.arisetech.dev/api/v1/payment-sandbox/deeplink`
       headers = {
         ... defaultHeaders,
         "oapi-client-id": "06e85fe0-5425-4750-9e29-d24abfc2b5a8",
