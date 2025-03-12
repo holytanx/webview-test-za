@@ -343,8 +343,13 @@ export default function PermissionPage() {
     },
   ];
 
+
   const filteredButtons = buttons.filter((btn) =>
     btn.label.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const sortedButtons: ButtonProps[] = [...filteredButtons].sort((a, b) => 
+    a.label.localeCompare(b.label)
   );
 
   useEffect(() => {
@@ -405,8 +410,8 @@ export default function PermissionPage() {
           onChange={handleFileUpload}
         />
         <div className="flex flex-col gap-2">
-          {filteredButtons.length > 0 ? (
-            filteredButtons.map((btn, index) => (
+          {sortedButtons.length > 0 ? (
+            sortedButtons.map((btn, index) => (
               <Button key={index} label={btn.label} onClick={btn.onClick} />
             ))
           ) : (
