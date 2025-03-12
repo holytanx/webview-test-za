@@ -302,7 +302,7 @@ export default function PermissionPage() {
       onClick: onClickAgreementFlowJSBridge,
     },
     {
-      label: "[MVP2.3] internalPartnerInitAuth",
+      label: "[MVP3] internalPartnerInitAuth",
       onClick: onClickInternalPartnerInitAuthJSBridge,
     },
     {
