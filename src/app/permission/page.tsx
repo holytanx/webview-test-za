@@ -439,6 +439,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     }))
     .filter((category) => category.items.length > 0);
 
+  const sortedButtons: ButtonProps[] = [...filteredButtons].sort((a, b) => 
+    a.label.localeCompare(b.label)
+  );
+
   useEffect(() => {
     window.bridge = {
       getLocationCallbackError: null,
