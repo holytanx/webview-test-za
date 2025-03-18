@@ -4,7 +4,7 @@ import React from "react";
 
 export default function OpenPaymentPage() {
   return (
-    <div className="pb-14">
+    <div className="pb-14 p-2">
       <FormPayment paymentMethod="openPayment" />
     </div>
   );

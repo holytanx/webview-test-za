@@ -1,9 +1,13 @@
-'use client'
+"use client";
 
-export default function BackButton() {
+interface backButtonProps {
+  onClick: () => void;
+}
+
+export default function BackButton({ onClick }: Readonly<backButtonProps>) {
   return (
     <button
-      onClick={() => console.log("Click")}
+      onClick={() => onClick()}
       className="rounded-full bg-white hover:bg-gray-300"
       aria-label="Go back"
     >
@@ -22,5 +26,5 @@ export default function BackButton() {
         />
       </svg>
     </button>
-  )
+  );
 }

@@ -1,23 +1,15 @@
 "use client";
-import Button from "@/components/Button";
+import withSearchBar from "@/hoc/withSearchBar";
 import { useRouter } from "next/navigation";
 
 import { useEffect } from "react";
 
-interface ButtonProps {
-  label: string;
-  onClick: () => void;
-}
+type Props = {
+  selectedMvp: string;
+  searchQuery: string;
+};
 
-export default function PaymantPage() {
-  const router = useRouter();
-  useEffect(() => {
-    window.bridge = {
-      openPwPCallbackError: null,
-      openPaymentCallbackError: null,
-    };
-  }, []);
-
+function PaymantPage({ selectedMvp, searchQuery }: Props) {
   const onClickOpenPwP = () => {
     router.push("/payment/open-pwp");
   };
@@ -26,37 +18,93 @@ export default function PaymantPage() {
     router.push("/payment/open-payment");
   };
 
-  const buttons: ButtonProps[] = [
+  const categoryMenu: CategoryMenu[] = [
     {
-      label: "[MVP1] openPwP",
-      onClick: onClickOpenPwP,
-    },
-    {
-      label: "[MVP3] openPayment",
-      onClick: onClickOpenPayment,
+      label: "Payment",
+      items: [
+        {
+          label: "openPWP (Deprecated)",
+          description: "Trigger payment workflows",
+          mvp: "MVP 1",
+          onClick: onClickOpenPwP,
+        },
+        {
+          label: "openPayment",
+          description: "Trigger payment workflows",
+          mvp: "MVP 3",
+          onClick: onClickOpenPayment,
+        },
+      ],
     },
   ];
 
+  const categoryMenuFiltered = categoryMenu
+    .map((category) => ({
+      ...category,
+      items: category.items
+        .filter((item) => {
+          return (
+            item.mvp === selectedMvp ||
+            selectedMvp === "All" ||
+            selectedMvp === ""
+          );
+        })
+        .filter((item) => {
+          return item.label.toLowerCase().includes(searchQuery.toLowerCase());
+        }),
+    }))
+    .filter((category) => category.items.length > 0);
+
+  const router = useRouter();
+  useEffect(() => {
+    window.bridge = {
+      openPwPCallbackError: null,
+      openPaymentCallbackError: null,
+    };
+  }, []);
+
   return (
-    <div className="flex flex-col gap-[24px] py-[16px]">
-      <h1 className="font-bold">เลือกหัวข้อที่ต้องการทดสอบ</h1>
-      <div className="flex flex-col gap-2">
-        {buttons.length > 0 ? (
-          buttons.map((btn, index) => (
-            <Button key={index} label={btn.label} onClick={btn.onClick} />
-          ))
-        ) : (
-          <p className="text-gray-500">ไม่พบผลลัพธ์</p>
-        )}
-      </div>
-      <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
-      <Button
-        className="w-full"
-        label="Back"
-        onClick={() => {
-          router.push("/");
-        }}
-      />
+    <div className="overflow-y-auto w-full mt-6">
+      {categoryMenuFiltered.map((category, categoryIndex) => (
+        <div key={categoryIndex} className="p-2 w-full">
+          <h2 className="font-bold text-base mb-4">{category.label}</h2>
+
+          <div className="bg-white rounded-xl overflow-hidden shadow-sm w-full">
+            {category.items.map((method, methodIndex) => (
+              <div
+                key={methodIndex}
+                className={`h-[75px] border-b border-gray-100 ${
+                  methodIndex === category.items.length - 1 ? "border-b-0" : ""
+                }`}
+              >
+                <div className="p-4 flex gap-2 w-full items-center justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="inline-block px-1 text-blue-700 text-xs font-medium rounded-md border border-blue-700">
+                        {method.mvp}
+                      </span>
+                      <span className="text-sm font-medium">
+                        {method.label}
+                      </span>
+                    </div>
+                    <p className="text-[10px] w-[280px] text-gray-500 truncate">
+                      {method.description}
+                    </p>
+                  </div>
+                  <button
+                    onClick={method.onClick}
+                    className="text-blue-600 text-sm underline"
+                  >
+                    ทดสอบ
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
+
+export default withSearchBar(PaymantPage);
