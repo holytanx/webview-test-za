@@ -3,8 +3,8 @@ import { Inter } from "next/font/google";
 import VConsoleWrapper from "../components/VConsoleWrapper";
 import "./globals.css";
 import QueryClientWrapper from "@/components/QueryClientWrapper";
-import BackButton from "@/components/BackButton";
 import Navbar from "@/components/Navbar";
+import SearchBar from "@/components/SearchBar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  viewportFit: 'cover',
+  viewportFit: "cover",
   maximumScale: 1,
-  userScalable: false
-}
+  userScalable: false,
+};
 
 export default function RootLayout({
   children,
@@ -27,16 +27,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-[100dvh] bg-rose-200`}>
-        <QueryClientWrapper>
-          <main>
+      <QueryClientWrapper>
+        <body
+          className={`${inter.className} min-h-[100dvh] h-[100dvh] bg-rose-200`}
+        >
+          <main className="flex flex-col h-full">
             <Navbar />
-            <div className="pt-24 overflow-y-auto">
-              {children}
-            </div>
+            <div className="overflow-y-auto flex-1">{children}</div>
           </main>
-        </QueryClientWrapper>
-      </body>
+        </body>
+      </QueryClientWrapper>
       <VConsoleWrapper />
     </html>
   );
