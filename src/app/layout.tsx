@@ -28,13 +28,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} min-h-[100dvh] h-[100dvh] bg-rose-200`}
+        className={`${inter.className} bg-rose-200`}
       >
         <QueryClientWrapper>
-          <main className="flex flex-col h-full">
+          <div className="flex flex-col">
             <Navbar />
-            <div className="overflow-y-auto flex-1">{children}</div>
-          </main>
+            <main className="flex-grow">{children}</main>
+          </div>
         </QueryClientWrapper>
       </body>
       <VConsoleWrapper />
