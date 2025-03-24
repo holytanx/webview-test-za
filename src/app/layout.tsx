@@ -31,7 +31,7 @@ export default function RootLayout({
         className={`${inter.className} bg-rose-200`}
       >
         <QueryClientWrapper>
-          <div className="flex flex-col">
+          <div className="flex flex-col min-h-screen">
             <Navbar />
             <main className="flex-grow">{children}</main>
           </div>

@@ -45,7 +45,7 @@ export default function Home() {
   }
 
   return (
-    <div className="h-full flex flex-col gap-[24px] justify-center">
+    <div className="h-screen flex flex-col gap-[24px] justify-center">
       {appMenu.map((menu) => (
         <Button key={menu.label} label={menu.label} onClick={menu.onClick} />
       ))}
