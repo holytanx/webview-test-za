@@ -6,7 +6,7 @@ type Props = {
 
 function CategoryMenu({ categoryMenu }: Props) {
   return (
-    <div className="overflow-y-auto w-full mt-6">
+    <div className="flex flex-col w-full mt-6">
       {categoryMenu.map((category, categoryIndex) => (
         <div key={categoryIndex} className="p-2 w-full">
           <h2 className="font-bold text-base mb-4">{category.label}</h2>
