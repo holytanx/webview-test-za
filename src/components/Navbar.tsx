@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="sticky top-0 left-0 h-[34px] w-full bg-gray-800 flex items-center">
+      <div className="sticky top-0 left-0 h-[34px] w-full bg-gray-800 flex items-center z-50">
         <div className="flex w-full px-4">
           {/* Back button */}
           {pathname !== "/" && <BackButton onClick={() => router.back()} />}

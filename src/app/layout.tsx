@@ -15,8 +15,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
-  maximumScale: 1,
   userScalable: false,
 };
 
@@ -27,16 +25,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <QueryClientWrapper>
-        <body
-          className={`${inter.className} min-h-[100dvh] h-[100dvh] bg-rose-200`}
-        >
-          <main className="flex flex-col h-full">
+      <body
+        className={`${inter.className} bg-rose-200`}
+      >
+        <QueryClientWrapper>
+          <div className="flex flex-col min-h-screen">
             <Navbar />
-            <div className="overflow-y-auto flex-1">{children}</div>
-          </main>
-        </body>
-      </QueryClientWrapper>
+            <main className="flex-grow">{children}</main>
+          </div>
+        </QueryClientWrapper>
+      </body>
       <VConsoleWrapper />
     </html>
   );
