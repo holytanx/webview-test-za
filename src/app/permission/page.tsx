@@ -20,7 +20,7 @@ import {
 import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
 import withSearchBar from "@/hoc/withSearchBar";
-import { ButtonProps } from "antd";
+import CategoryMenu from "@/components/CategoryMenu";
 
 type Props = {
   selectedMvp: string;
@@ -36,10 +36,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
   const secondMiniApp = searchParams.get("secondMiniApp");
 
   const setAuthorizationCode = usePaotangPassStore(
-    (state) => state.setAuthorizationCode,
+    (state) => state.setAuthorizationCode
   );
   const setAuthorizationCodePinAndFaceScan = usePinAndFaceScanStore(
-    (state) => state.setAuthorizationCode,
+    (state) => state.setAuthorizationCode
   );
   const setBase64Image = useImageStore((state) => state.setBase64);
 
@@ -95,7 +95,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           handleErrorJSBridge("error", "error");
         }
       },
-      handleErrorJSBridge,
+      handleErrorJSBridge
     );
   };
 
@@ -164,9 +164,9 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       },
       (errorCode: string, errorDescription: string) => {
         router.push(
-          `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`,
+          `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
         );
-      },
+      }
     );
   };
 
@@ -188,7 +188,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const handleErrorJSBridge = (errorCode: string, errorDescription: string) => {
     router.push(
-      `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`,
+      `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
     );
   };
 
@@ -255,7 +255,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 1",
           onClick: () => {
             onClickSaveImageJSBridge(
-              "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII=",
+              "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
             );
           },
         },
@@ -481,48 +481,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     };
   }, []);
 
-  return (
-    <div className="overflow-y-auto w-full mt-6">
-      {categoryMenuFiltered.map((category, categoryIndex) => (
-        <div key={categoryIndex} className="p-2 w-full">
-          <h2 className="font-bold text-base mb-4">{category.label}</h2>
-
-          <div className="bg-white rounded-xl overflow-hidden shadow-sm w-full">
-            {category.items.map((method, methodIndex) => (
-              <div
-                key={methodIndex}
-                className={`h-[75px] border-b border-gray-100 ${
-                  methodIndex === category.items.length - 1 ? "border-b-0" : ""
-                }`}
-              >
-                <div className="p-4 flex gap-2 w-full items-center justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="inline-block px-1 text-blue-700 text-xs font-medium rounded-md border border-blue-700">
-                        {method.mvp}
-                      </span>
-                      <span className="text-sm font-medium">
-                        {method.label}
-                      </span>
-                    </div>
-                    <p className="text-[10px] w-[280px] text-gray-500 truncate">
-                      {method.description}
-                    </p>
-                  </div>
-                  <button
-                    onClick={method.onClick}
-                    className="text-blue-600 text-sm underline"
-                  >
-                    ทดสอบ
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  return <CategoryMenu categoryMenu={categoryMenuFiltered} />;
 }
 
 export default withSearchBar(PermissionPage);
