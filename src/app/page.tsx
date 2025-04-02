@@ -7,6 +7,27 @@ import appConfigService from "@/https/appConfig/appConfigService";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Home() {
+  const appMenu: AppMenu[] = [
+    {
+      label: "Payment",
+      onClick: () => {
+        router.push("/payment");
+      },
+    },
+    {
+      label: "Permission",
+      onClick: () => {
+        router.push("/permission");
+      },
+    },
+    {
+      label: "Event listener",
+      onClick: () => {
+        router.push("/event-listener");
+      },
+    },
+  ];
+
   noStore();
   const router = useRouter();
 
@@ -24,35 +45,10 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-col gap-[24px] py-[16px] h-screen justify-center">
-      <Button
-        label="Payment"
-        onClick={() => {
-          router.push("/payment");
-        }}
-      />
-      <Button
-        label="Permission"
-        onClick={() => {
-          router.push("/permission");
-        }}
-      />
-      <Button
-        label="Event listener"
-        onClick={() => {
-          router.push("/event-listener");
-        }}
-      />
-      <Button
-        label="Test Delay Loading"
-        onClick={() => {
-          router.push("/delay");
-        }}
-      />
-
-      <div className="w-full">
-        <p className=" text-right">env: {appConfig.data?.data.appType}</p>
-      </div>
+    <div className="h-screen flex flex-col gap-[24px] justify-center">
+      {appMenu.map((menu) => (
+        <Button key={menu.label} label={menu.label} onClick={menu.onClick} />
+      ))}
     </div>
   );
 }

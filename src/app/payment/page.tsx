@@ -1,23 +1,16 @@
 "use client";
-import Button from "@/components/Button";
+import CategoryMenu from "@/components/CategoryMenu";
+import withSearchBar from "@/hoc/withSearchBar";
 import { useRouter } from "next/navigation";
 
 import { useEffect } from "react";
 
-interface ButtonProps {
-  label: string;
-  onClick: () => void;
-}
+type Props = {
+  selectedMvp: string;
+  searchQuery: string;
+};
 
-export default function PaymantPage() {
-  const router = useRouter();
-  useEffect(() => {
-    window.bridge = {
-      openPwPCallbackError: null,
-      openPaymentCallbackError: null,
-    };
-  }, []);
-
+function PaymantPage({ selectedMvp, searchQuery }: Props) {
   const onClickOpenPwP = () => {
     router.push("/payment/open-pwp");
   };
@@ -26,29 +19,52 @@ export default function PaymantPage() {
     router.push("/payment/open-payment");
   };
 
-  const buttons: ButtonProps[] = [
+  const categoryMenu: CategoryMenu[] = [
     {
-      label: "[MVP1] openPwP",
-      onClick: onClickOpenPwP,
-    },
-    {
-      label: "[MVP3] openPayment",
-      onClick: onClickOpenPayment,
+      label: "Payment",
+      items: [
+        {
+          label: "openPWP (Deprecated)",
+          description: "Trigger payment workflows",
+          mvp: "MVP 1",
+          onClick: onClickOpenPwP,
+        },
+        {
+          label: "openPayment",
+          description: "Trigger payment workflows",
+          mvp: "MVP 3",
+          onClick: onClickOpenPayment,
+        },
+      ],
     },
   ];
 
-  return (
-    <div className="flex flex-col gap-[24px] py-[16px]">
-      <h1 className="font-bold">เลือกหัวข้อที่ต้องการทดสอบ</h1>
-      <div className="flex flex-col gap-2">
-        {buttons.length > 0 ? (
-          buttons.map((btn, index) => (
-            <Button key={index} label={btn.label} onClick={btn.onClick} />
-          ))
-        ) : (
-          <p className="text-gray-500">ไม่พบผลลัพธ์</p>
-        )}
-      </div>
-    </div>
-  );
+  const categoryMenuFiltered = categoryMenu
+    .map((category) => ({
+      ...category,
+      items: category.items
+        .filter((item) => {
+          return (
+            item.mvp === selectedMvp ||
+            selectedMvp === "All" ||
+            selectedMvp === ""
+          );
+        })
+        .filter((item) => {
+          return item.label.toLowerCase().includes(searchQuery.toLowerCase());
+        }),
+    }))
+    .filter((category) => category.items.length > 0);
+
+  const router = useRouter();
+  useEffect(() => {
+    window.bridge = {
+      openPwPCallbackError: null,
+      openPaymentCallbackError: null,
+    };
+  }, []);
+
+  return <CategoryMenu categoryMenu={categoryMenuFiltered} />;
 }
+
+export default withSearchBar(PaymantPage);

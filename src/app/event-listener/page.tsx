@@ -1,50 +1,52 @@
 "use client";
-import Button from "@/components/Button";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
-import Checkbox, { CheckboxProps } from "antd/es/checkbox/Checkbox";
-import { notification } from 'antd';
-import { addEventListner } from "@/services/event-listener";
+import withSearchBar from "@/hoc/withSearchBar";
+import CategoryMenu from "@/components/CategoryMenu";
 
+type Props = {
+  selectedMvp: string;
+  searchQuery: string;
+};
 
+function EventListenerPage({ selectedMvp, searchQuery }: Props) {
+  const categoryMenu: CategoryMenu[] = [
+    {
+      label: "Event Listener",
+      items: [
+        {
+          label: "onBackPressed",
+          description: "Trigger when user press android back button",
+          mvp: "MVP 2.3",
+          onClick: () => {
+            router.push("/event-listener/on-back-pressed");
+          },
+        },
+      ],
+    },
+  ];
 
-export default function EventListenerPage() {
+  const categoryMenuFiltered = categoryMenu
+    .map((category) => ({
+      ...category,
+      items: category.items
+        .filter((item) => {
+          return (
+            item.mvp === selectedMvp ||
+            selectedMvp === "All" ||
+            selectedMvp === ""
+          );
+        })
+        .filter((item) => {
+          return item.label.toLowerCase().includes(searchQuery.toLowerCase());
+        }),
+    }))
+    .filter((category) => category.items.length > 0);
+
   const router = useRouter();
-  const [enabledBackPress, setEnabledBackPress] = useState<boolean>(false);
-  const [api, contextHolder] = notification.useNotification();
 
-  useEffect(() => {
-    if (enabledBackPress) {
-      addEventListner(enabledBackPressNotification)
-    } else {
-      window.bridge = {};
-    }
-  }, [enabledBackPress])
-
-  const enabledBackPressNotification = () => {
-    api.open({
-      message: 'Event',
-      description:
-        'You pressed Back and enabled event listener'
-    });
-  };
-
-  const onBackPressChange: CheckboxProps['onChange'] = (e) => {
-    setEnabledBackPress(!enabledBackPress);
-  };
-  
-  return (
-    <div className="flex flex-col gap-[24px] py-[16px] h-screen justify-center">
-      {contextHolder}
-      <Checkbox onChange={onBackPressChange} checked={enabledBackPress}>onBackPressed [MVP 2.3]</Checkbox>
-      <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
-      <Button
-        label="Back"
-        onClick={() => {
-          router.push("/");
-        }}
-      />
-    </div>
-  );
+  return <CategoryMenu categoryMenu={categoryMenuFiltered} />;
 }
+
+export default withSearchBar(EventListenerPage);

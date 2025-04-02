@@ -19,13 +19,15 @@ import {
 } from "../../services/jsBridge/core/gallery";
 import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
+import withSearchBar from "@/hoc/withSearchBar";
+import CategoryMenu from "@/components/CategoryMenu";
 
-interface ButtonProps {
-  label: string;
-  onClick: () => void;
-}
+type Props = {
+  selectedMvp: string;
+  searchQuery: string;
+};
 
-export default function PermissionPage() {
+function PermissionPage({ selectedMvp, searchQuery }: Props) {
   const router = useRouter();
   const testMsg = useLocationStore((state) => state.test);
   const inputFile = useRef<HTMLInputElement>(null);
@@ -40,8 +42,6 @@ export default function PermissionPage() {
     (state) => state.setAuthorizationCode
   );
   const setBase64Image = useImageStore((state) => state.setBase64);
-
-  const [search, setSearch] = useState<string>("");
 
   const onClickOpenCameraJSBridge = () => {
     triggerNativeGetCameraImage((base64Image: string) => {
@@ -212,140 +212,237 @@ export default function PermissionPage() {
     router.push("/permission/copy-to-clipboard");
   };
 
-  const buttons: ButtonProps[] = [
+  const categoryMenu: CategoryMenu[] = [
     {
-      label: "[MVP1] เปิดกล้อง - JSBridge",
-      onClick: onClickOpenCameraJSBridge,
+      label: "Location Services",
+      items: [
+        {
+          label: "getLocation",
+          description: "Retrieve device location",
+          mvp: "MVP 1",
+          onClick: () => {
+            router?.push("/permission/location?mode=jsbridge&continuous=false");
+          },
+        },
+        {
+          label: "stopLocationUpdates",
+          description: "Stop continuous location updates",
+          mvp: "MVP 1",
+          onClick: () => {
+            router?.push("/permission/location?mode=jsbridge&continuous=true");
+          },
+        },
+      ],
     },
     {
-      label: "[MVP1] save image - JSBridge",
-      onClick: () => {
-        onClickSaveImageJSBridge(
-          "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
-        );
-      },
-    },
-    { label: "[MVP1] Scan QR Code", onClick: onClickScanQRCodeJSBridge },
-    {
-      label: "[MVP1] get location One time - JSBridge",
-      onClick: () => {
-        router?.push("/permission/location?mode=jsbridge&continuous=false");
-      },
-    },
-    {
-      label: "[MVP1] get location Continuous - JSBridge",
-      onClick: () => {
-        router?.push("/permission/location?mode=jsbridge&continuous=true");
-      },
-    },
-    { label: "[MVP1] getGalleryImage", onClick: onClickOpenGalleryJSBridge },
-    {
-      label: "เปิดกล้อง - JavaScript (react-webcam)",
-      onClick: () => {
-        onClickOpenCameraJavaScript?.("react-webcam");
-      },
-    },
-    {
-      label: "เปิดกล้อง - JavaScript (react-camera-pro)",
-      onClick: () => {
-        onClickOpenCameraJavaScript?.("react-camera-pro");
-      },
+      label: "Media Access",
+      items: [
+        {
+          label: "getCameraImage",
+          description: "Capture images",
+          mvp: "MVP 1",
+          onClick: onClickOpenCameraJSBridge,
+        },
+        {
+          label: "getGalleryImage",
+          description: "Access device gallery",
+          mvp: "MVP 1",
+          onClick: onClickOpenGalleryJSBridge,
+        },
+        {
+          label: "saveImageToGallery",
+          description: "Save images to the device",
+          mvp: "MVP 1",
+          onClick: () => {
+            onClickSaveImageJSBridge(
+              "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
+            );
+          },
+        },
+      ],
     },
     {
-      label: "เปิด gallery - JavaScript",
-      onClick: onClickOpenGalleryJavaScript,
+      label: "Data Input",
+      items: [
+        {
+          label: "getQRCode",
+          description: "Scan QR codes for data extraction",
+          mvp: "MVP 1",
+          onClick: onClickScanQRCodeJSBridge,
+        },
+        {
+          label: "shareText",
+          description: "Share text content by triggering device quick share",
+          mvp: "MVP 2.2",
+          onClick: onClickShareTextJSBridge,
+        },
+        {
+          label: "copyToClipboard",
+          description: "Copy text to clipboard",
+          mvp: "MVP 2.3",
+          onClick: onClickCopyToClipboard,
+        },
+      ],
     },
     {
-      label: "get location - JavaScript",
-      onClick: () => {
-        router?.push("/permission/location?mode=js");
-      },
+      label: "View Management",
+      items: [
+        {
+          label: "openWebview",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickOpenWebviewJSBridge,
+        },
+        {
+          label: "closeWebview",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickCloseWebviewJSBridge,
+        },
+        {
+          label: "openMicrosite",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickOpenMicrositeJSBridge,
+        },
+        {
+          label: "closeMicrositeWithResult",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickCloseMicrositeWithResult,
+        },
+      ],
     },
     {
-      label: "[MVP2.2] initAuth",
-      onClick: onClickInitAuthMVP2_2JSBridge,
+      label: "Internal App Interaction",
+      items: [
+        {
+          label: "openMiniApp",
+          description: "",
+          mvp: "MVP 2.3",
+          onClick: onClickOpenMiniApp,
+        },
+        {
+          label: "closeMiniAppWithResult",
+          description: "",
+          mvp: "MVP 2.3",
+          onClick: onClickCloseMiniAppWithResult,
+        },
+        {
+          label: "openInternalDeepLink",
+          description: "",
+          mvp: "MVP 3",
+          onClick: onClickOpenInternalDeeplinkJSBridge,
+        },
+      ],
     },
     {
-      label: "[MVP2.2] openExternalBrowser",
-      onClick: onClickOpenWebUrlJSBridge,
+      label: "External App Interaction",
+      items: [
+        {
+          label: "openExternalBrowser",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickOpenWebUrlJSBridge,
+        },
+        {
+          label: "openDeepLink",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickOpenDeeplinkJSBridge,
+        },
+      ],
     },
     {
-      label: "[MVP2.2] openDeeplink",
-      onClick: onClickOpenDeeplinkJSBridge,
+      label: "Authentication",
+      items: [
+        {
+          label: "initAuth",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickInitAuthMVP2_2JSBridge,
+        },
+        {
+          label: "internalPartnerInitAuth",
+          description: "",
+          mvp: "MVP 2.3",
+          onClick: onClickInternalPartnerInitAuthJSBridge,
+        },
+        {
+          label: "internalPartnerPinVerify",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickInternalPartnerPinVerifyJSBridge,
+        },
+        {
+          label: "internalPartnerFaceScan",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickInternalPartnerFaceScanJSBridge,
+        },
+      ],
     },
     {
-      label: "[MVP3] openInternalDeeplink",
-      onClick: onClickOpenInternalDeeplinkJSBridge,
+      label: "Authorization",
+      items: [
+        {
+          label: "openAgreementFlow",
+          description: "",
+          mvp: "MVP 2.2",
+          onClick: onClickAgreementFlowJSBridge,
+        },
+      ],
     },
     {
-      label: "[MVP2.2] openMicrosite",
-      onClick: onClickOpenMicrositeJSBridge,
+      label: "Event data",
+      items: [
+        {
+          label: "internalPartnerGATagging",
+          description: "Send event data to Google analytics platform",
+          mvp: "MVP 2.2",
+          onClick: onClickInternalPartnerGATaggingJSBridge,
+        },
+        {
+          label: "internalPartnerAppsFlyerTagging",
+          description: "Send event data to AppsFlyer platform",
+          mvp: "MVP 2.3",
+          onClick: onClickInternalPartnerAppsFlyerTagging,
+        },
+      ],
     },
     {
-      label: "[MVP2.2] closeMicrositeWithResult",
-      onClick: onClickCloseMicrositeWithResult,
-    },
-    {
-      label: "[MVP2.2] openWebview",
-      onClick: onClickOpenWebviewJSBridge,
-    },
-    {
-      label: "[MVP2.1] closeWebview",
-      onClick: onClickCloseWebviewJSBridge,
-    },
-    {
-      label: "[MVP2.2] shareText",
-      onClick: onClickShareTextJSBridge,
-    },
-    {
-      label: "[MVP2.2] openAgreementFlow",
-      onClick: onClickAgreementFlowJSBridge,
-    },
-    {
-      label: "[MVP3] internalPartnerInitAuth",
-      onClick: onClickInternalPartnerInitAuthJSBridge,
-    },
-    {
-      label: "[MVP2.2] internalPartnerPinVerify",
-      onClick: onClickInternalPartnerPinVerifyJSBridge,
-    },
-    {
-      label: "[MVP2.2] getGalleryImage",
-      onClick: onClickGetGalleryImageJSBridge,
-    },
-    {
-      label: "[MVP2.2] internalPartnerFaceScan",
-      onClick: onClickInternalPartnerFaceScanJSBridge,
-    },
-    {
-      label: "[MVP2.2] internalPartnerGATagging",
-      onClick: onClickInternalPartnerGATaggingJSBridge,
-    },
-    {
-      label: "[MVP2.2] closeToPaotangHome",
-      onClick: onClickCloseToPaotangHomeJSBridge,
-    },
-    {
-      label: "[MVP2.3] internalPartnerAppsFlyerTagging",
-      onClick: onClickInternalPartnerAppsFlyerTagging,
-    },
-    {
-      label: "[MVP2.3] openMiniApp",
-      onClick: onClickOpenMiniApp,
-    },
-    {
-      label: "[MVP2.3] closeMiniAppWithResult",
-      onClick: onClickCloseMiniAppWithResult,
-    },
-    {
-      label: "[MVP2.3] copyToClipboard",
-      onClick: onClickCopyToClipboard,
+      label: "Paotang Specific Function",
+      items: [
+        {
+          label: "closeToPaotangHome",
+          description: "Close WebView and Open Paotang Home screen",
+          mvp: "MVP 2.2",
+          onClick: onClickCloseToPaotangHomeJSBridge,
+        },
+      ],
     },
   ];
 
-  const filteredButtons = buttons.filter((btn) =>
-    btn.label.toLowerCase().includes(search.toLowerCase())
-  );
+  const categoryMenuFiltered = categoryMenu
+    .map((category) => ({
+      ...category,
+      items: category.items
+        .filter((item) => {
+          return (
+            item.mvp === selectedMvp ||
+            selectedMvp === "All" ||
+            selectedMvp === ""
+          );
+        })
+        .filter((item) => {
+          return item.label.toLowerCase().includes(searchQuery.toLowerCase());
+        }),
+    }))
+    .filter((category) => category.items.length > 0);
+
+  // const sortedButtons: ButtonProps[] = [...filteredButtons].sort((a, b) =>
+  //   a.label.localeCompare(b.label),
+  // );
 
   useEffect(() => {
     window.bridge = {
@@ -384,44 +481,7 @@ export default function PermissionPage() {
     };
   }, []);
 
-  return (
-    <div className="flex flex-col gap-[24px] py-[16px]">
-      <h1 className="font-bold">เลือกหัวข้อที่ต้องการทดสอบ</h1>
-      {testMsg}
-      <div className="flex flex-col gap-[16px]">
-        <input
-          type="text"
-          placeholder="ค้นหาหัวข้อ..."
-          className="p-2 border rounded-md"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <input
-          className="w-full"
-          style={{ display: "none" }}
-          ref={inputFile}
-          type="file"
-          accept="image/*"
-          onChange={handleFileUpload}
-        />
-        <div className="flex flex-col gap-2">
-          {filteredButtons.length > 0 ? (
-            filteredButtons.map((btn, index) => (
-              <Button key={index} label={btn.label} onClick={btn.onClick} />
-            ))
-          ) : (
-            <p className="text-gray-500">ไม่พบผลลัพธ์</p>
-          )}
-        </div>
-      </div>
-
-      <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
-      <Button
-        label="Back"
-        onClick={() => {
-          router.push("/");
-        }}
-      />
-    </div>
-  );
+  return <CategoryMenu categoryMenu={categoryMenuFiltered} />;
 }
+
+export default withSearchBar(PermissionPage);
