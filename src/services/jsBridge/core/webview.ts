@@ -233,6 +233,25 @@ const copyToClipboard = (text: string, callback: () => void) => {
   }
 };
 
+const openEmailSetting = (
+  callback: (success: boolean) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.openEmailSettingCallbackError = callbackError;
+    window.bridge.openEmailSettingCallback = callback;
+    window.JSBridge.openEmailSetting?.();
+  } else if (window.webkit) {
+    // ios
+    window.bridge.openEmailSettingCallbackError = callbackError;
+    window.bridge.openEmailSettingCallback = callback;
+    window.webkit.messageHandlers.observer.postMessage({
+      name: "openEmailSetting",
+    });
+  }
+};
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -246,4 +265,5 @@ export {
   openMiniApp,
   closeMiniAppWithResult,
   copyToClipboard,
+  openEmailSetting,
 };

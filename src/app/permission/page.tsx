@@ -3,7 +3,10 @@ import {
   initAuthMVP1_1,
   openPinAndFaceScan,
 } from "@/services/jsBridge/core/authentication";
-import { closeWebview } from "@/services/jsBridge/core/webview";
+import {
+  closeWebview,
+  openEmailSetting,
+} from "@/services/jsBridge/core/webview";
 import usePinAndFaceScanStore from "@/stores/faceScan";
 import useImageStore from "@/stores/image";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -210,6 +213,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const onClickCopyToClipboard = () => {
     router.push("/permission/copy-to-clipboard");
+  };
+
+  const onClickOpenEmailSetting = () => {
+    router.push("/permission/open-email-setting");
   };
 
   const categoryMenu: CategoryMenu[] = [
@@ -419,6 +426,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 2.2",
           onClick: onClickCloseToPaotangHomeJSBridge,
         },
+        {
+          label: "openEmailSetting",
+          description: "Open email setting screen",
+          mvp: "MVP 3",
+          onClick: onClickOpenEmailSetting,
+        },
       ],
     },
   ];
@@ -478,6 +491,8 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       internalPartnerGATaggingCallbackError: null,
       internalPartnerFaceScanCallback: null,
       internalPartnerFaceScanCallbackError: null,
+      openEmailSettingCallback: null,
+      openEmailSettingCallbackError: null,
     };
   }, []);
 
