@@ -1,20 +1,11 @@
 "use client";
 
 import Button from "@/components/Button";
-import {
-  openDeepLink,
-  openEmailSetting,
-} from "@/services/jsBridge/core/webview";
-import { Input } from "antd";
+import { openEmailSetting } from "@/services/jsBridge/core/webview";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
 
-type OpenDeeplinkForm = {
-  deepLink: string;
-};
-
-export default function OpenMicrosite() {
+export default function OpenEmailSetting() {
   const router = useRouter();
   const [status, setStatus] = useState<boolean | undefined>(undefined);
 
