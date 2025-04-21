@@ -177,6 +177,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/get-gallery-image");
   };
 
+  const onClickGetGalleryImageJSBridgeMVP3 = () => {
+    router.push("/permission/get-gallery-image-mvp3");
+  };
+
   const onClickInternalPartnerGATaggingJSBridge = () => {
     router.push("/permission/internal-partner-ga-tagging");
   };
@@ -263,6 +267,18 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           description: "Access device gallery",
           mvp: "MVP 1",
           onClick: onClickOpenGalleryJSBridge,
+        },
+        {
+          label: "getGalleryImage",
+          description: "Access device gallery",
+          mvp: "MVP 2.2",
+          onClick: onClickGetGalleryImageJSBridge,
+        },
+        {
+          label: "getGalleryImage",
+          description: "Access device gallery",
+          mvp: "MVP 3",
+          onClick: onClickGetGalleryImageJSBridgeMVP3,
         },
         {
           label: "saveImageToGallery",
