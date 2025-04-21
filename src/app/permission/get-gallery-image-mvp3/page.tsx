@@ -26,10 +26,13 @@ export default function GetDocument() {
   });
 
   const onSubmit = (data: GetGalleryImageForm) => {
-    console.log("Orginal config result: ", data.maxFile);
+    const maxFile = Number(data.maxFile);
+
+    console.log("Original config result: ", maxFile);
+    console.log("typeof config: ", typeof maxFile);
 
     getGalleryImageMVP3(
-      data.maxFile,
+      maxFile,
       (imageList: TGalleryCallback[]) => {
         setImages(imageList);
       },
@@ -89,9 +92,7 @@ export default function GetDocument() {
       <Controller
         control={form.control}
         name="maxFile"
-        render={({ field }) => (
-          <Input {...field} placeholder="5" type="number" />
-        )}
+        render={({ field }) => <Input {...field} type="number" />}
       />
       <p className="text-red-600">{form.formState.errors.maxFile?.message}</p>
       <Button label="Mock" onClick={onMockClick} />
