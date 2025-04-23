@@ -85,7 +85,7 @@ const getGalleryImageMVP3 = (
     // android
     window.bridge.getGalleryImageCallbackError = callbackError;
     window.bridge.getGalleryImageCallback = callback;
-    window.JSBridge.getGalleryImage?.(maxFile);
+    window.JSBridge.getGalleryImage?.(JSON.stringify({ maxFile: maxFile }));
   } else if (window.webkit) {
     // ios
     window.bridge.getGalleryImageCallbackError = callbackError;
