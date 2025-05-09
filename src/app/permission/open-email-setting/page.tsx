@@ -4,17 +4,29 @@ import Button from "@/components/Button";
 import { openEmailSetting } from "@/services/jsBridge/core/webview";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+
+type OpenEmailSettingForm = {
+  emailType: "EMPTY" | "EDIT" | "CONFIRM" | "OTHER";
+};
 
 export default function OpenEmailSetting() {
   const router = useRouter();
   const [status, setStatus] = useState<boolean | undefined>(undefined);
 
-  const handleOnClick = () => {
+  const form = useForm<OpenEmailSettingForm>({
+    mode: "onChange",
+    defaultValues: {
+      emailType: "EMPTY",
+    },
+  });
+
+  const onSubmit = (data: OpenEmailSettingForm) => {
     setStatus(undefined);
     openEmailSetting(
+      data.emailType,
       (success: boolean) => {
         setStatus(success);
-        console.log("openEmailSetting success", success);
       },
       (errorCode: string, errorDescription: string) => {
         router.push(
@@ -25,7 +37,28 @@ export default function OpenEmailSetting() {
   };
 
   return (
-    <div className="flex flex-col gap-[32px]">
+    <form
+      className="flex flex-col gap-[32px]"
+      onSubmit={form.handleSubmit(onSubmit)}
+    >
+      <div className="flex flex-col gap-[16px]">
+        <label className="text-[16px] font-bold">Email Type</label>
+        <Controller
+          name="emailType"
+          control={form.control}
+          render={({ field }) => (
+            <select
+              {...field}
+              className="border border-[#D9D9D9] rounded-[8px] p-[8px]"
+            >
+              <option value="EMPTY">EMPTY</option>
+              <option value="EDIT">EDIT</option>
+              <option value="CONFIRM">CONFIRM</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          )}
+        />
+      </div>
       <div className="text-center">
         {status === undefined
           ? "คลิกปุ่มเพื่อเปิดการตั้งค่าอีเมล"
@@ -33,7 +66,7 @@ export default function OpenEmailSetting() {
           ? "เปิดการตั้งค่าอีเมลสำเร็จ"
           : "ไม่สามารถเปิดการตั้งค่าอีเมลได้"}
       </div>
-      <Button label="Open Email Setting" onClick={handleOnClick} />
-    </div>
+      <Button label="Submit" type="submit" />
+    </form>
   );
 }

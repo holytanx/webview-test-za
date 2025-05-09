@@ -234,6 +234,7 @@ const copyToClipboard = (text: string, callback: () => void) => {
 };
 
 const openEmailSetting = (
+  emailType: String,
   callback: (success: boolean) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
@@ -241,13 +242,14 @@ const openEmailSetting = (
     // android
     window.bridge.openEmailSettingCallbackError = callbackError;
     window.bridge.openEmailSettingCallback = callback;
-    window.JSBridge.openEmailSetting?.();
+    window.JSBridge.openEmailSetting?.(emailType);
   } else if (window.webkit) {
     // ios
     window.bridge.openEmailSettingCallbackError = callbackError;
     window.bridge.openEmailSettingCallback = callback;
     window.webkit.messageHandlers.observer.postMessage({
       name: "openEmailSetting",
+      emailType: emailType,
     });
   }
 };

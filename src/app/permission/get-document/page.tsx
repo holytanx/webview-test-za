@@ -30,32 +30,17 @@ export default function GetDocument() {
     {
         "fileExtensions": ["jpeg", "png", "heic", "pdf"],
         "maxFile": 5,
-        "maxFileSize": 5,
-        "maxTotalFileSize": 25
+        "maxFileSize": 5
     }
     `,
     },
   });
 
   const onSubmit = (data: GetDocumentForm) => {
-    console.log("Orginal config result: ", data.config);
-
-    let jStr = "";
     form.clearErrors();
-    try {
-      const jObj = JSON.parse(data.config);
-      jStr = JSON.stringify(jObj);
-      console.log("JSON.stringify config result: ", jStr);
-    } catch (e) {
-      console.log(e);
-      form.setError("config", {
-        type: "manual",
-        message: "Invalid JSON format",
-      });
-    }
 
     getDocument(
-      jStr,
+      data.config,
       (documentList: TDocumentCallback[]) => {
         setDocuments(documentList);
       },
@@ -159,7 +144,7 @@ export default function GetDocument() {
         )}
       />
       <p className="text-red-600">{form.formState.errors.config?.message}</p>
-      <Button label="Mock" onClick={onMockClick} />
+      <Button label="Mock Callback" onClick={onMockClick} type="button" />
       <Button label="Submit" type="submit" />
       {documents.length > 0 && (
         <Button

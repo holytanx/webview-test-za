@@ -28,9 +28,6 @@ export default function GetDocument() {
   const onSubmit = (data: GetGalleryImageForm) => {
     const maxFile = Number(data.maxFile);
 
-    console.log("Original config result: ", maxFile);
-    console.log("typeof config: ", typeof maxFile);
-
     getGalleryImageMVP3(
       maxFile,
       (imageList: TGalleryCallback[]) => {
@@ -58,6 +55,20 @@ export default function GetDocument() {
       },
     ];
     setImages(documentList);
+  };
+
+  const onMockFailClick = () => {
+    getGalleryImageMVP3(
+      "fail",
+      (imageList: TGalleryCallback[]) => {
+        setImages(imageList);
+      },
+      (errorCode: string, errorDescription: string) => {
+        router.push(
+          `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+        );
+      }
+    );
   };
 
   return (
@@ -95,7 +106,8 @@ export default function GetDocument() {
         render={({ field }) => <Input {...field} type="number" />}
       />
       <p className="text-red-600">{form.formState.errors.maxFile?.message}</p>
-      <Button label="Mock" onClick={onMockClick} />
+      <Button label="Mock Callback" onClick={onMockClick} type="button" />
+      <Button label="Mock Fail" onClick={onMockFailClick} type="button" />
       <Button label="Submit" type="submit" />
       {images.length > 0 && (
         <Button label="Clear" onClick={() => setImages([])} />

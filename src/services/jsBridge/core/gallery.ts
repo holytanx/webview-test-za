@@ -73,10 +73,13 @@ const getGalleryImageMVP2_2 = (
 };
 
 const getGalleryImageMVP3 = (
-  maxFile: number,
+  maxFile: any,
   callback: (imageList: TGalleryCallback[]) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  console.log("getGalleryImageMVP3", maxFile);
+  console.log("typeof maxFile", typeof maxFile);
+
   window.bridge = {
     getGalleryImageCallback: null,
     getGalleryImageCallbackError: null,
