@@ -1,4 +1,5 @@
 import { TGalleryCallback } from "@/types/gallery";
+import { convertToJson } from "@/utils/json";
 
 const triggerNativeGetGalleryImage = (
   callback: (base64Image: string) => void,
