@@ -1,7 +1,29 @@
-import { TDocumentCallback, TDocumentPathCallback } from "@/types/file";
+import { TDocumentCallback } from "@/types/file";
 
 const getDocument = (
   config: String,
+  callback: (documentList: TDocumentCallback[]) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "getDocument",
+    config: config,
+  };
+  if (window.JSBridge) {
+    // android
+    let jsonString = convertToJson(obj);
+    window.bridge.getDocumentCallbackError = callbackError;
+    window.bridge.getDocumentCallback = callback;
+    window.JSBridge.getDocument?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.getDocumentCallbackError = callbackError;
+    window.bridge.getDocumentCallback = callback;
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const getDocumentFail = (
   callback: (documentList: TDocumentCallback[]) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
@@ -9,37 +31,8 @@ const getDocument = (
     // android
     window.bridge.getDocumentCallbackError = callbackError;
     window.bridge.getDocumentCallback = callback;
-    window.JSBridge.getDocument?.(config);
-  } else if (window.webkit) {
-    // ios
-    window.bridge.getDocumentCallbackError = callbackError;
-    window.bridge.getDocumentCallback = callback;
-    window.webkit.messageHandlers.observer.postMessage({
-      name: "getDocument",
-      config: config,
-    });
+    window.JSBridge.getDocument?.("failed");
   }
 };
 
-const getDocumentPath = (
-  config: String,
-  callback: (documentList: TDocumentPathCallback[]) => void,
-  callbackError: (errorCode: string, errorDescription: string) => void
-) => {
-  if (window.JSBridge) {
-    // android
-    window.bridge.getDocumentPathCallbackError = callbackError;
-    window.bridge.getDocumentPathCallback = callback;
-    window.JSBridge.getDocumentPath?.(config);
-  } else if (window.webkit) {
-    // ios
-    window.bridge.getDocumentPathCallbackError = callbackError;
-    window.bridge.getDocumentPathCallback = callback;
-    window.webkit.messageHandlers.observer.postMessage({
-      name: "getDocumentPath",
-      config: config,
-    });
-  }
-};
-
-export { getDocument, getDocumentPath };
+export { getDocument, getDocumentFail };

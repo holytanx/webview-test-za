@@ -1,7 +1,10 @@
 "use client";
 
 import Button from "@/components/Button";
-import { openEmailSetting } from "@/services/jsBridge/core/webview";
+import {
+  openEmailSetting,
+  openEmailSettingFail,
+} from "@/services/jsBridge/core/webview";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -20,6 +23,20 @@ export default function OpenEmailSetting() {
       emailType: "EMPTY",
     },
   });
+
+  const onMockFail = () => {
+    setStatus(undefined);
+    openEmailSettingFail(
+      (success: boolean) => {
+        setStatus(success);
+      },
+      (errorCode: string, errorDescription: string) => {
+        router.push(
+          `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+        );
+      }
+    );
+  };
 
   const onSubmit = (data: OpenEmailSettingForm) => {
     setStatus(undefined);
@@ -66,6 +83,11 @@ export default function OpenEmailSetting() {
           ? "เปิดการตั้งค่าอีเมลสำเร็จ"
           : "ไม่สามารถเปิดการตั้งค่าอีเมลได้"}
       </div>
+      <Button
+        label="Mock Fail (Android only)"
+        type="button"
+        onClick={onMockFail}
+      />
       <Button label="Submit" type="submit" />
     </form>
   );

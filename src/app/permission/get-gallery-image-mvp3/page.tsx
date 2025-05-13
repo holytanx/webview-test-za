@@ -1,7 +1,10 @@
 "use client";
 
 import Button from "@/components/Button";
-import { getGalleryImageMVP3 } from "@/services/jsBridge/core/gallery";
+import {
+  getGalleryImageMVP3,
+  getGalleryImageMVP3Fail,
+} from "@/services/jsBridge/core/gallery";
 import { TGalleryCallback } from "@/types/gallery";
 import Input from "antd/es/input/Input";
 import { useRouter } from "next/navigation";
@@ -57,9 +60,8 @@ export default function GetDocument() {
     setImages(documentList);
   };
 
-  const onMockFailClick = () => {
-    getGalleryImageMVP3(
-      "fail",
+  const onMockFail = () => {
+    getGalleryImageMVP3Fail(
       (imageList: TGalleryCallback[]) => {
         setImages(imageList);
       },
@@ -107,7 +109,11 @@ export default function GetDocument() {
       />
       <p className="text-red-600">{form.formState.errors.maxFile?.message}</p>
       <Button label="Mock Callback" onClick={onMockClick} type="button" />
-      <Button label="Mock Fail" onClick={onMockFailClick} type="button" />
+      <Button
+        label="Mock Fail (Android only)"
+        onClick={onMockFail}
+        type="button"
+      />
       <Button label="Submit" type="submit" />
       {images.length > 0 && (
         <Button label="Clear" onClick={() => setImages([])} />

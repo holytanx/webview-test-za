@@ -73,30 +73,37 @@ const getGalleryImageMVP2_2 = (
 };
 
 const getGalleryImageMVP3 = (
-  maxFile: any,
+  maxFile: number,
   callback: (imageList: TGalleryCallback[]) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
-  console.log("getGalleryImageMVP3", maxFile);
-  console.log("typeof maxFile", typeof maxFile);
-
-  window.bridge = {
-    getGalleryImageCallback: null,
-    getGalleryImageCallbackError: null,
+  var obj = {
+    name: "getGalleryImage",
+    maxFile: maxFile,
   };
   if (window.JSBridge) {
     // android
+    let maxFileString = convertToJson(obj);
     window.bridge.getGalleryImageCallbackError = callbackError;
     window.bridge.getGalleryImageCallback = callback;
-    window.JSBridge.getGalleryImage?.(JSON.stringify({ maxFile: maxFile }));
+    window.JSBridge.getGalleryImage?.(maxFileString);
   } else if (window.webkit) {
     // ios
     window.bridge.getGalleryImageCallbackError = callbackError;
     window.bridge.getGalleryImageCallback = callback;
-    window.webkit.messageHandlers.observer.postMessage({
-      name: "getGalleryImage",
-      maxFile: maxFile,
-    });
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const getGalleryImageMVP3Fail = (
+  callback: (imageList: TGalleryCallback[]) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.getGalleryImageCallbackError = callbackError;
+    window.bridge.getGalleryImageCallback = callback;
+    window.JSBridge.getGalleryImage?.("failed");
   }
 };
 
@@ -105,4 +112,5 @@ export {
   triggerNativeSaveImageToGallery,
   getGalleryImageMVP2_2,
   getGalleryImageMVP3,
+  getGalleryImageMVP3Fail,
 };

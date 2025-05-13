@@ -227,10 +227,6 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/get-document");
   };
 
-  const onClickGetDocumentPath = () => {
-    router.push("/permission/get-document-path");
-  };
-
   const categoryMenu: CategoryMenu[] = [
     {
       label: "Location Services",
@@ -295,12 +291,6 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           description: "Get document from device",
           mvp: "MVP 3",
           onClick: onClickGetDocument,
-        },
-        {
-          label: "getDocumentPath",
-          description: "Get document path from device",
-          mvp: "MVP 3",
-          onClick: onClickGetDocumentPath,
         },
       ],
     },
@@ -531,8 +521,6 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       openEmailSettingCallbackError: null,
       getDocumentCallbackError: null,
       getDocumentCallback: null,
-      getDocumentPathCallbackError: null,
-      getDocumentPathCallback: null,
     };
   }, []);
 

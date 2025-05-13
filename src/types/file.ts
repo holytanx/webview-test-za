@@ -3,9 +3,3 @@ export type TDocumentCallback = {
   fileData: string;
   mimeType: string;
 };
-
-export type TDocumentPathCallback = {
-  fileName: string;
-  filePath: string;
-  mimeType: string;
-};
