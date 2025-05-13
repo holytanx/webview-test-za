@@ -1,3 +1,5 @@
+import { convertToJson } from "@/utils/json";
+
 const openExternalBrowser = (
   webUrl: string,
   callbackError: (errorCode: string, errorDescription: string) => void

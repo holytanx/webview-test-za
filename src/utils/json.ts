@@ -1,4 +1,4 @@
-function convertToJson(data: any): string {
+export function convertToJson(data: any): string {
   try {
     const parsedData = JSON.parse(data);
     return JSON.stringify(parsedData);
