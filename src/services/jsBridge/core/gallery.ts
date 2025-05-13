@@ -83,7 +83,7 @@ const getGalleryImageMVP3 = (
   };
   if (window.JSBridge) {
     // android
-    let maxFileString = convertToJson(obj);
+    let maxFileString = JSON.stringify(obj);
     window.bridge.getGalleryImageCallbackError = callbackError;
     window.bridge.getGalleryImageCallback = callback;
     window.JSBridge.getGalleryImage?.(maxFileString);

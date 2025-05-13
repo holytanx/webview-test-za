@@ -244,7 +244,7 @@ const openEmailSetting = (
   };
   if (window.JSBridge) {
     // android
-    let jsonString = convertToJson(obj);
+    let jsonString = JSON.stringify(obj);
     window.bridge.openEmailSettingCallbackError = callbackError;
     window.bridge.openEmailSettingCallback = callback;
     window.JSBridge.openEmailSetting?.(jsonString);
