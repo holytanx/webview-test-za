@@ -1,5 +1,3 @@
-import { convertToJson } from "@/utils/json";
-
 const openExternalBrowser = (
   webUrl: string,
   callbackError: (errorCode: string, errorDescription: string) => void
@@ -246,7 +244,7 @@ const openEmailSetting = (
   };
   if (window.JSBridge) {
     // android
-    let jsonString = convertToJson(obj);
+    let jsonString = JSON.stringify(obj);
     window.bridge.openEmailSettingCallbackError = callbackError;
     window.bridge.openEmailSettingCallback = callback;
     window.JSBridge.openEmailSetting?.(jsonString);

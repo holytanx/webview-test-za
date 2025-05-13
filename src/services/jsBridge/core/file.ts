@@ -1,5 +1,4 @@
 import { TDocumentCallback } from "@/types/file";
-import { convertToJson } from "@/utils/json";
 
 const getDocument = (
   config: String,
@@ -12,7 +11,7 @@ const getDocument = (
   };
   if (window.JSBridge) {
     // android
-    let jsonString = convertToJson(obj);
+    let jsonString = JSON.stringify(obj);
     window.bridge.getDocumentCallbackError = callbackError;
     window.bridge.getDocumentCallback = callback;
     window.JSBridge.getDocument?.(jsonString);
