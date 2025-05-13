@@ -238,19 +238,33 @@ const openEmailSetting = (
   callback: (success: boolean) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
+  var obj = {
+    name: "openEmailSetting",
+    emailType: emailType,
+  };
   if (window.JSBridge) {
     // android
+    let jsonString = convertToJson(obj);
     window.bridge.openEmailSettingCallbackError = callbackError;
     window.bridge.openEmailSettingCallback = callback;
-    window.JSBridge.openEmailSetting?.(emailType);
+    window.JSBridge.openEmailSetting?.(jsonString);
   } else if (window.webkit) {
     // ios
     window.bridge.openEmailSettingCallbackError = callbackError;
     window.bridge.openEmailSettingCallback = callback;
-    window.webkit.messageHandlers.observer.postMessage({
-      name: "openEmailSetting",
-      emailType: emailType,
-    });
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openEmailSettingFail = (
+  callback: (success: boolean) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.openEmailSettingCallbackError = callbackError;
+    window.bridge.openEmailSettingCallback = callback;
+    window.JSBridge.openEmailSetting?.("failed");
   }
 };
 
@@ -268,4 +282,5 @@ export {
   closeMiniAppWithResult,
   copyToClipboard,
   openEmailSetting,
+  openEmailSettingFail,
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import Button from "@/components/Button";
-import { getDocument } from "@/services/jsBridge/core/file";
+import { getDocument, getDocumentFail } from "@/services/jsBridge/core/file";
 import { TDocumentCallback } from "@/types/file";
 import TextArea from "antd/es/input/TextArea";
 import { useRouter } from "next/navigation";
@@ -41,6 +41,19 @@ export default function GetDocument() {
 
     getDocument(
       data.config,
+      (documentList: TDocumentCallback[]) => {
+        setDocuments(documentList);
+      },
+      (errorCode: string, errorDescription: string) => {
+        router.push(
+          `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+        );
+      }
+    );
+  };
+
+  const onMockFail = () => {
+    getDocumentFail(
       (documentList: TDocumentCallback[]) => {
         setDocuments(documentList);
       },
@@ -145,6 +158,11 @@ export default function GetDocument() {
       />
       <p className="text-red-600">{form.formState.errors.config?.message}</p>
       <Button label="Mock Callback" onClick={onMockClick} type="button" />
+      <Button
+        label="Mock Fail (Android only)"
+        type="button"
+        onClick={onMockFail}
+      />
       <Button label="Submit" type="submit" />
       {documents.length > 0 && (
         <Button
