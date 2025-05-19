@@ -544,6 +544,8 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       getDocumentCallback: null,
       openOnboardFlowCallbackError: null,
       openOnboardFlowCallback: null,
+      openPTPayPlusFlowCallbackError: null,
+      openPTPayPlusFlowCallback: null,
     };
   }, []);
 
