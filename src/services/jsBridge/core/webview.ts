@@ -275,7 +275,7 @@ const openOnboardFlow = (
 ) => {
   var obj = {
     name: "openOnboardFlow",
-    emailType: productType,
+    productType: productType,
   };
 
   window.bridge.openOnboardFlowCallbackError = callbackError;
@@ -298,7 +298,7 @@ const openPTPayPlusFlow = (
 ) => {
   var obj = {
     name: "openPTPayPlusFlow",
-    emailType: finishButtonTitle,
+    finishButtonTitle: finishButtonTitle,
   };
 
   window.bridge.openPTPayPlusFlowCallback = callback;
