@@ -10,7 +10,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 type OpenEmailSettingForm = {
-  emailType: "EMPTY" | "EDIT" | "CONFIRM" | "OTHER";
+  emailType: string;
 };
 
 export default function OpenEmailSetting() {
@@ -20,7 +20,7 @@ export default function OpenEmailSetting() {
   const form = useForm<OpenEmailSettingForm>({
     mode: "onChange",
     defaultValues: {
-      emailType: "EMPTY",
+      emailType: "",
     },
   });
 
@@ -64,15 +64,7 @@ export default function OpenEmailSetting() {
           name="emailType"
           control={form.control}
           render={({ field }) => (
-            <select
-              {...field}
-              className="border border-[#D9D9D9] rounded-[8px] p-[8px]"
-            >
-              <option value="EMPTY">EMPTY</option>
-              <option value="EDIT">EDIT</option>
-              <option value="CONFIRM">CONFIRM</option>
-              <option value="OTHER">OTHER</option>
-            </select>
+            <input type="text" placeholder="Enter email type" {...field} />
           )}
         />
       </div>
