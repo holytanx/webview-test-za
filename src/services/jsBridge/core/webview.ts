@@ -268,6 +268,64 @@ const openEmailSettingFail = (
   }
 };
 
+const openOnboardFlow = (
+  productType: string,
+  callback: (submitRefNo: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "openOnboardFlow",
+    emailType: productType,
+  };
+
+  window.bridge.openOnboardFlowCallbackError = callbackError;
+  window.bridge.openOnboardFlowCallback = callback;
+
+  if (window.JSBridge) {
+    // android
+    let json = JSON.stringify(obj);
+    window.JSBridge.openOnboardFlow?.(json);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openPTPayPlusFlow = (
+  finishButtonTitle: string,
+  callback: () => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "openPTPayPlusFlow",
+    emailType: finishButtonTitle,
+  };
+
+  window.bridge.openPTPayPlusFlowCallback = callback;
+  window.bridge.openPTPayPlusFlowCallbackError = callbackError;
+
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj);
+    window.JSBridge.openPTPayPlusFlow?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openPTPayPlusFlowFail = (
+  callback: () => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.openPTPayPlusFlowCallbackError = callbackError;
+    window.bridge.openPTPayPlusFlowCallback = callback;
+    window.JSBridge.openPTPayPlusFlow?.("failed");
+  }
+};
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -283,4 +341,7 @@ export {
   copyToClipboard,
   openEmailSetting,
   openEmailSettingFail,
+  openOnboardFlow,
+  openPTPayPlusFlow,
+  openPTPayPlusFlowFail,
 };
