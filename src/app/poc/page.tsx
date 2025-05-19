@@ -76,8 +76,7 @@ function PaymantPage({ selectedMvp, searchQuery }: Props) {
 
   useEffect(() => {
     window.bridge = {
-      openPwPCallbackError: null,
-      openPaymentCallbackError: null,
+      openInternalDeepLinkCallbackError: null,
     };
   }, []);
 
