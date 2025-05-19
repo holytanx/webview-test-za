@@ -6,6 +6,7 @@ import {
 import {
   closeWebview,
   openEmailSetting,
+  openOnboardFlow,
 } from "@/services/jsBridge/core/webview";
 import usePinAndFaceScanStore from "@/stores/faceScan";
 import useImageStore from "@/stores/image";
@@ -225,6 +226,14 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const onClickGetDocument = () => {
     router.push("/permission/get-document");
+  };
+
+  const onClickOpenOnboardFlow = () => {
+    router.push("/permission/open-onboard-flow");
+  };
+
+  const onClickOpenPTPayPlusFlow = () => {
+    router.push("/permission/open-ptpay-plus-flow");
   };
 
   const categoryMenu: CategoryMenu[] = [
@@ -458,6 +467,18 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 3",
           onClick: onClickOpenEmailSetting,
         },
+        {
+          label: "openOnboardFlow",
+          description: "Open onboard flow screen",
+          mvp: "MVP 3",
+          onClick: onClickOpenOnboardFlow,
+        },
+        {
+          label: "openPTPayPlusFlow",
+          description: "Open PTPay Plus flow screen",
+          mvp: "MVP 3",
+          onClick: onClickOpenPTPayPlusFlow,
+        },
       ],
     },
   ];
@@ -521,6 +542,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       openEmailSettingCallbackError: null,
       getDocumentCallbackError: null,
       getDocumentCallback: null,
+      openOnboardFlowCallbackError: null,
+      openOnboardFlowCallback: null,
+      openPTPayPlusFlowCallbackError: null,
+      openPTPayPlusFlowCallback: null,
     };
   }, []);
 
