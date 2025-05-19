@@ -26,6 +26,12 @@ export default function Home() {
         router.push("/event-listener");
       },
     },
+    {
+      label: "POC",
+      onClick: () => {
+        router.push("/poc");
+      },
+    },
   ];
 
   noStore();
