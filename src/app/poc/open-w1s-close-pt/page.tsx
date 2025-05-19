@@ -2,6 +2,7 @@
 
 import Button from "@/components/Button";
 import {
+  closeToPaotangHome,
   closeWebview,
   openInternalDeepLink,
 } from "@/services/jsBridge/core/webview";
@@ -73,7 +74,7 @@ export default function CloseOpen() {
       }
     );
     setTimeout(() => {
-      closeWebview();
+      closeToPaotangHome(data.type);
     }, 1000);
   };
 
