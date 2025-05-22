@@ -369,6 +369,8 @@ const openUniversalJSBridge = (
   const jObj = JSON.parse(parameters);
   let jStr = JSON.stringify(jObj);
 
+  window.bridge = window.bridge || {};
+
   window.bridge[callbackMethod] = callback;
   window.bridge[callbackErrorMethod] = callbackError;
 
