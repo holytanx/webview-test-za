@@ -14,7 +14,7 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="flex flex-col gap-[32px]">
       <div className="text-center text-xl font-bold">
-        openInternalDeepLink wait 1 sec then closeWebView
+        Open Internal Deeplink MVP3
       </div>
       <div>{children}</div>
       <div className="w-full h-[1px] bg-[#000] my-[16px]"></div>
@@ -22,7 +22,7 @@ export default function Layout({ children }: LayoutProps) {
         className="w-full"
         label="Back"
         onClick={() => {
-          router.push("/poc");
+          router.push("/permission");
         }}
       />
     </div>

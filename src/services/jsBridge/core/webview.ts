@@ -64,6 +64,38 @@ const openInternalDeepLink = (
   }
 };
 
+const openInternalDeepLinkMVP3 = (
+  deepLink: string,
+  closeCurrentWebview: boolean,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  let obj = {
+    name: "openInternalDeepLink",
+    deepLink: deepLink,
+    closeCurrentWebview: closeCurrentWebview,
+  };
+  window.bridge.openInternalDeepLinkCallbackError = callbackError;
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj);
+    window.JSBridge.openInternalDeepLink?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openInternalDeepLinkMVP3Fail = (
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  window.bridge.openInternalDeepLinkCallbackError = callbackError;
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify("failed");
+    window.JSBridge.openInternalDeepLink?.(jsonString);
+  }
+};
+
 const openMicrosite = (
   webUrl: string,
   title: string,
@@ -330,6 +362,8 @@ export {
   openExternalBrowser,
   openDeepLink,
   openInternalDeepLink,
+  openInternalDeepLinkMVP3,
+  openInternalDeepLinkMVP3Fail,
   openMicrosite,
   closeMicrositeWithResult,
   openWebview,
