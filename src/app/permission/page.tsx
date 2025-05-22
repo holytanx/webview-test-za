@@ -136,6 +136,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/open-internal-deeplink");
   };
 
+  const onClickOpenInternalDeeplinkJSBridgeMVP3 = () => {
+    router.push("/permission/open-internal-deeplink-mvp3");
+  };
+
   const onClickOpenMicrositeJSBridge = () => {
     router.push("/permission/open-microsite");
   };
@@ -375,6 +379,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           description: "",
           mvp: "MVP 3",
           onClick: onClickOpenInternalDeeplinkJSBridge,
+        },
+        {
+          label: "openInternalDeepLink",
+          description: "",
+          mvp: "MVP 3.1",
+          onClick: onClickOpenInternalDeeplinkJSBridgeMVP3,
         },
       ],
     },

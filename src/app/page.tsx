@@ -27,9 +27,9 @@ export default function Home() {
       },
     },
     {
-      label: "POC",
+      label: "Universal JSbridge",
       onClick: () => {
-        router.push("/poc");
+        router.push("/universal-jsbridge");
       },
     },
   ];
