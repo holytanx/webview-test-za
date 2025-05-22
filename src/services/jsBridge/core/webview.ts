@@ -358,6 +358,30 @@ const openPTPayPlusFlowFail = (
   }
 };
 
+const openUniversalJSBridge = (
+  parameters: string,
+  jsBridgeName: string,
+  callbackMethod: string,
+  callbackErrorMethod: string,
+  callback: (result: object) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  const jObj = JSON.parse(parameters);
+  let jStr = JSON.stringify(jObj);
+
+  window.bridge[callbackMethod] = callback;
+  window.bridge[callbackErrorMethod] = callbackError;
+
+  if (window.JSBridge) {
+    // android
+    let jsonString = jStr;
+    window.JSBridge[jsBridgeName]?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(jObj);
+  }
+};
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -378,4 +402,5 @@ export {
   openOnboardFlow,
   openPTPayPlusFlow,
   openPTPayPlusFlowFail,
+  openUniversalJSBridge,
 };
