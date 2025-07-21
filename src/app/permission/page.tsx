@@ -60,6 +60,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const onClickOpenGalleryJSBridge = () => {
     triggerNativeGetGalleryImage((base64Image: string) => {
+      console.log('Base64 image length:', base64Image.length);
       setBase64Image(base64Image);
       router.push(`/permission/image-preview`);
     }, handleErrorJSBridge);

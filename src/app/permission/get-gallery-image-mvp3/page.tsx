@@ -34,6 +34,10 @@ export default function GetDocument() {
     getGalleryImageMVP3(
       maxFile,
       (imageList: TGalleryCallback[]) => {
+        console.log('Gallery images count:', imageList.length);
+        imageList.forEach((img, index) => {
+          console.log(`Image ${index + 1} - ${img.fileName} length:`, img.fileData.length);
+        });
         setImages(imageList);
       },
       (errorCode: string, errorDescription: string) => {
