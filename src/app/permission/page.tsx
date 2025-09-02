@@ -60,7 +60,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const onClickOpenGalleryJSBridge = () => {
     triggerNativeGetGalleryImage((base64Image: string) => {
-      console.log('Base64 image length:', base64Image.length);
+      console.log("Base64 image length:", base64Image.length);
       setBase64Image(base64Image);
       router.push(`/permission/image-preview`);
     }, handleErrorJSBridge);
@@ -239,6 +239,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const onClickOpenPTPayPlusFlow = () => {
     router.push("/permission/open-ptpay-plus-flow");
+  };
+
+  const onClickGATaggingJSBridge = () => {
+    router.push("/permission/ga-tagging");
   };
 
   const categoryMenu: CategoryMenu[] = [
@@ -456,6 +460,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           onClick: onClickInternalPartnerGATaggingJSBridge,
         },
         {
+          label: "gaTagging",
+          description: "Send event data to Google analytics platform",
+          mvp: "MVP 3.1",
+          onClick: onClickGATaggingJSBridge,
+        },
+        {
           label: "internalPartnerAppsFlyerTagging",
           description: "Send event data to AppsFlyer platform",
           mvp: "MVP 2.3",
@@ -557,6 +567,8 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       openOnboardFlowCallback: null,
       openPTPayPlusFlowCallbackError: null,
       openPTPayPlusFlowCallback: null,
+      gaTaggingCallbackError: null,
+      gaTaggingFlowCallback: null,
     };
   }, []);
 
