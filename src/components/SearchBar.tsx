@@ -24,6 +24,7 @@ function SearchBar({
     "MVP 2.2",
     "MVP 2.3",
     "MVP 3",
+    "MVP 3.1",
   ];
   return (
     <div className="w-full bg-white">

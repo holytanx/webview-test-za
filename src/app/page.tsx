@@ -26,6 +26,12 @@ export default function Home() {
         router.push("/event-listener");
       },
     },
+    {
+      label: "Universal JSbridge",
+      onClick: () => {
+        router.push("/universal-jsbridge");
+      },
+    },
   ];
 
   noStore();

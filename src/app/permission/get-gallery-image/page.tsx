@@ -71,6 +71,7 @@ export default function GetGalleryImage() {
     getGalleryImageMVP2_2(
       jStr,
       (base64Image: string) => {
+        console.log('Base64 image length:', base64Image.length);
         console.log(base64Image);
 
         setBase64Image(base64Image);

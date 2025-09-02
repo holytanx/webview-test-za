@@ -1,3 +1,5 @@
+import { TGalleryCallback } from "@/types/gallery";
+
 const triggerNativeGetGalleryImage = (
   callback: (base64Image: string) => void,
   callbackError: (errorCode: string, errorDescription: string) => void
@@ -70,8 +72,45 @@ const getGalleryImageMVP2_2 = (
   }
 };
 
+const getGalleryImageMVP3 = (
+  maxFile: number,
+  callback: (imageList: TGalleryCallback[]) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "getGalleryImage",
+    maxFile: maxFile,
+  };
+  if (window.JSBridge) {
+    // android
+    let maxFileString = JSON.stringify(obj);
+    window.bridge.getGalleryImageCallbackError = callbackError;
+    window.bridge.getGalleryImageCallback = callback;
+    window.JSBridge.getGalleryImage?.(maxFileString);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.getGalleryImageCallbackError = callbackError;
+    window.bridge.getGalleryImageCallback = callback;
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const getGalleryImageMVP3Fail = (
+  callback: (imageList: TGalleryCallback[]) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.getGalleryImageCallbackError = callbackError;
+    window.bridge.getGalleryImageCallback = callback;
+    window.JSBridge.getGalleryImage?.("failed");
+  }
+};
+
 export {
   triggerNativeGetGalleryImage,
   triggerNativeSaveImageToGallery,
   getGalleryImageMVP2_2,
+  getGalleryImageMVP3,
+  getGalleryImageMVP3Fail,
 };

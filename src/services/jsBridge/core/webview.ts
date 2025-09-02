@@ -64,6 +64,38 @@ const openInternalDeepLink = (
   }
 };
 
+const openInternalDeepLinkMVP3 = (
+  deepLink: string,
+  closeCurrentWebview: boolean,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  let obj = {
+    name: "openInternalDeepLink",
+    deepLink: deepLink,
+    closeCurrentWebview: closeCurrentWebview,
+  };
+  window.bridge.openInternalDeepLinkCallbackError = callbackError;
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj);
+    window.JSBridge.openInternalDeepLink?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openInternalDeepLinkMVP3Fail = (
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  window.bridge.openInternalDeepLinkCallbackError = callbackError;
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify("failed");
+    window.JSBridge.openInternalDeepLink?.(jsonString);
+  }
+};
+
 const openMicrosite = (
   webUrl: string,
   title: string,
@@ -233,10 +265,131 @@ const copyToClipboard = (text: string, callback: () => void) => {
   }
 };
 
+const openEmailSetting = (
+  emailType: String,
+  callback: (success: boolean) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "openEmailSetting",
+    emailType: emailType,
+  };
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj);
+    window.bridge.openEmailSettingCallbackError = callbackError;
+    window.bridge.openEmailSettingCallback = callback;
+    window.JSBridge.openEmailSetting?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.openEmailSettingCallbackError = callbackError;
+    window.bridge.openEmailSettingCallback = callback;
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openEmailSettingFail = (
+  callback: (success: boolean) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.openEmailSettingCallbackError = callbackError;
+    window.bridge.openEmailSettingCallback = callback;
+    window.JSBridge.openEmailSetting?.("failed");
+  }
+};
+
+const openOnboardFlow = (
+  productType: string,
+  callback: (submitRefNo: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "openOnboardFlow",
+    productType: productType,
+  };
+
+  window.bridge.openOnboardFlowCallbackError = callbackError;
+  window.bridge.openOnboardFlowCallback = callback;
+
+  if (window.JSBridge) {
+    // android
+    let json = JSON.stringify(obj);
+    window.JSBridge.openOnboardFlow?.(json);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openPTPayPlusFlow = (
+  finishButtonTitle: string,
+  callback: () => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "openPTPayPlusFlow",
+    finishButtonTitle: finishButtonTitle,
+  };
+
+  window.bridge.openPTPayPlusFlowCallback = callback;
+  window.bridge.openPTPayPlusFlowCallbackError = callbackError;
+
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj);
+    window.JSBridge.openPTPayPlusFlow?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+const openPTPayPlusFlowFail = (
+  callback: () => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  if (window.JSBridge) {
+    // android
+    window.bridge.openPTPayPlusFlowCallbackError = callbackError;
+    window.bridge.openPTPayPlusFlowCallback = callback;
+    window.JSBridge.openPTPayPlusFlow?.("failed");
+  }
+};
+
+const openUniversalJSBridge = (
+  parameters: string,
+  jsBridgeName: string,
+  callbackMethod: string,
+  callbackErrorMethod: string,
+  callback: (result: object) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  const jObj = JSON.parse(parameters);
+  let jStr = JSON.stringify(jObj);
+
+  window.bridge = window.bridge || {};
+
+  window.bridge[callbackMethod] = callback;
+  window.bridge[callbackErrorMethod] = callbackError;
+
+  if (window.JSBridge) {
+    // android
+    let jsonString = jStr;
+    window.JSBridge[jsBridgeName]?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(jObj);
+  }
+};
+
 export {
   openExternalBrowser,
   openDeepLink,
   openInternalDeepLink,
+  openInternalDeepLinkMVP3,
+  openInternalDeepLinkMVP3Fail,
   openMicrosite,
   closeMicrositeWithResult,
   openWebview,
@@ -246,4 +399,10 @@ export {
   openMiniApp,
   closeMiniAppWithResult,
   copyToClipboard,
+  openEmailSetting,
+  openEmailSettingFail,
+  openOnboardFlow,
+  openPTPayPlusFlow,
+  openPTPayPlusFlowFail,
+  openUniversalJSBridge,
 };

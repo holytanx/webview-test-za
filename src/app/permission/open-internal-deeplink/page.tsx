@@ -3,7 +3,7 @@
 import Button from "@/components/Button";
 import { openInternalDeepLink } from "@/services/jsBridge/core/webview";
 import { Input } from "antd";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 
 type OpenInternalDeepLinkForm = {
