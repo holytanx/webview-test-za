@@ -20,7 +20,7 @@ const internalPartnerGATagging = (
 };
 
 const gaTagging = (
-  payload: String,
+  payload: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
   var obj = {

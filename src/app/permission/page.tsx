@@ -245,6 +245,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/ga-tagging");
   };
 
+  const onClickOpenLinkCasa = () => {
+    router.push("/permission/open-link-casa");
+  };
+
   const categoryMenu: CategoryMenu[] = [
     {
       label: "Location Services",
@@ -500,6 +504,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 3",
           onClick: onClickOpenPTPayPlusFlow,
         },
+        {
+          label: "openLinkCasa",
+          description: "Open Link Casa application",
+          mvp: "MVP 3.1",
+          onClick: onClickOpenLinkCasa,
+        },
       ],
     },
   ];
@@ -569,6 +579,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       openPTPayPlusFlowCallback: null,
       gaTaggingCallbackError: null,
       gaTaggingFlowCallback: null,
+      openLinkCasaCallback: null,
     };
   }, []);
 
