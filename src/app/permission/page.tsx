@@ -25,6 +25,7 @@ import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
 import withSearchBar from "@/hoc/withSearchBar";
 import CategoryMenu from "@/components/CategoryMenu";
+import OpenFaceScan from "./open-face-scan/page";
 
 type Props = {
   selectedMvp: string;
@@ -177,6 +178,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
         );
       }
     );
+  };
+
+  const onClickOpenFaceScanJSBridge = () => {
+    router.push("/permission/open-face-scan");
   };
 
   const onClickGetGalleryImageJSBridge = () => {
@@ -441,6 +446,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 2.2",
           onClick: onClickInternalPartnerFaceScanJSBridge,
         },
+        {
+          label: "openFaceScan",
+          description: "",
+          mvp: "VB 0.5",
+          onClick: onClickOpenFaceScanJSBridge,
+        },
       ],
     },
     {
@@ -580,6 +591,8 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       gaTaggingCallbackError: null,
       gaTaggingFlowCallback: null,
       openLinkCasaCallback: null,
+      openFaceScanCallback: null,
+      openFaceScanCallbackError: null,
     };
   }, []);
 
