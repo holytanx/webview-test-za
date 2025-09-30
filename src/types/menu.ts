@@ -1,4 +1,4 @@
-type MVP = "MVP 1" | "MVP 2.2" | "MVP 2.3" | "MVP 3" | "MVP 3.1";
+type MVP = "MVP 1" | "MVP 2.2" | "MVP 2.3" | "MVP 3" | "MVP 3.1" | "VB 0.5";
 
 type CategoryItem = {
   label: string;
