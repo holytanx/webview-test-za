@@ -4,7 +4,6 @@ import VConsoleWrapper from "../components/VConsoleWrapper";
 import "./globals.css";
 import QueryClientWrapper from "@/components/QueryClientWrapper";
 import Navbar from "@/components/Navbar";
-import SearchBar from "@/components/SearchBar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {

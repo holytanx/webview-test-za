@@ -25,7 +25,6 @@ import useLocationStore from "../../stores/location";
 import usePaotangPassStore from "../../stores/paotangPass";
 import withSearchBar from "@/hoc/withSearchBar";
 import CategoryMenu from "@/components/CategoryMenu";
-import OpenFaceScan from "./open-face-scan/page";
 
 type Props = {
   selectedMvp: string;
@@ -254,6 +253,19 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/open-link-casa");
   };
 
+  const onClickOpenContact = () => {
+    router.push("/permission/open-contact");
+  };
+
+  const onClickShareContent = () => {
+    router.push("/permission/share-content");
+  };
+
+  const onClickOpenPinVerify = () => {
+    router.push("/permission/open-pin-verify");
+  };
+
+
   const categoryMenu: CategoryMenu[] = [
     {
       label: "Location Services",
@@ -331,10 +343,22 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           onClick: onClickScanQRCodeJSBridge,
         },
         {
+          label: "openContact",
+          description: "Open contact list and select a contact",
+          mvp: "VB 0.5",
+          onClick: onClickOpenContact,
+        },
+        {
           label: "shareText",
           description: "Share text content by triggering device quick share",
           mvp: "MVP 2.2",
           onClick: onClickShareTextJSBridge,
+        },
+        {
+          label: "shareContent",
+          description: "Share text and image content with native share action",
+          mvp: "MVP Referral",
+          onClick: onClickShareContent,
         },
         {
           label: "copyToClipboard",
@@ -451,6 +475,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           description: "",
           mvp: "VB 0.5",
           onClick: onClickOpenFaceScanJSBridge,
+        },
+        {
+          label: "openPinVerify",
+          description: "Open PIN verification screen - Paotang Pass service",
+          mvp: "VB 0.5",
+          onClick: onClickOpenPinVerify,
         },
       ],
     },
@@ -593,6 +623,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       openLinkCasaCallback: null,
       openFaceScanCallback: null,
       openFaceScanCallbackError: null,
+      openContactCallback: null,
+      openContactCallbackError: null,
+      openPinVerifyCallback: null,
+      openPinVerifyCallbackError: null,
+      shareContentCallback: null,
+      shareContentCallbackError: null,
     };
   }, []);
 
