@@ -8,5 +8,5 @@ type LayoutProps = {
 };
 
 export default function Layout({ children }: LayoutProps) {
-  return <PermissionLayout title="Share Content" children={children} />; 
+  return <PermissionLayout title="Share Content">{children}</PermissionLayout>; 
 }

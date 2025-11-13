@@ -10,11 +10,16 @@ import Input from "antd/es/input/Input";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import FilePreview from "reactjs-file-preview";
+import dynamic from "next/dynamic";
 
 type GetGalleryImageForm = {
   maxFile: number;
 };
+
+const FilePreview = dynamic(() => 
+ import("reactjs-file-preview"), {
+  ssr: false,
+});
 
 export default function GetDocument() {
   const router = useRouter();
