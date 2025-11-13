@@ -6,5 +6,5 @@ type LayoutProps = {
 };
 
 export default function Layout({ children }: LayoutProps) {
-  return <PermissionLayout title="Open Contact" children={children} />;
+  return <PermissionLayout title="Open Contact">{children}</PermissionLayout>;
 }

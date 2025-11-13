@@ -8,5 +8,5 @@ type LayoutProps = {
 };
 
 export default function Layout({ children }: LayoutProps) {
-  return <PermissionLayout title="Open Pin Verify" children={children} />; 
+  return <PermissionLayout title="Open Pin Verify">{children}</PermissionLayout>; 
 }
