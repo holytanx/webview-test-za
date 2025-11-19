@@ -157,26 +157,22 @@ export default function ShareContent() {
         )}
       />
 
-      {typeValue === 'OTHER' && (
-        <>
-          <p>Custom Type</p>
-          <Controller
-            control={form.control}
-            name="customType"
-            render={({ field }) => (
-              <Input
-                placeholder="Enter custom type"
-                {...field}
-                size="large"
-                allowClear
-                defaultValue={"OTHER"}
-              />
-            )}
+      <p>Custom Type</p>
+      <Controller
+        control={form.control}
+        name="customType"
+        render={({ field }) => (
+          <Input
+            placeholder="Enter custom type"
+            {...field}
+            size="large"
+            allowClear
+            defaultValue={"OTHER"}
+            disabled={typeValue !== 'OTHER'}
           />
-        </>
-      )}
-
-      <Button label="Submit" type="submit" />
+        )}
+      />
+      <Button className="mt-8" label="Submit" type="submit" />
 
       <p className="text-red-500">{error}</p>
     </form>
