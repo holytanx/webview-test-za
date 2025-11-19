@@ -172,7 +172,7 @@ export default function ShareContent() {
           />
         )}
       />
-      <Button className="mt-8" label="Submit" type="submit" />
+      <Button className="mt-6" label="Submit" type="submit" />
 
       <p className="text-red-500">{error}</p>
     </form>
