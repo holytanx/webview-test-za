@@ -1,4 +1,4 @@
-const addEventListner = (
+const onBackPressEventListner = (
   onBackPressed: () => void
 ) => {
   window.bridge = {
@@ -8,6 +8,20 @@ const addEventListner = (
     window.bridge.onBackPressed = onBackPressed;
 }
 
+const onCloseTappedEventListner = (
+  onCloseTapped: () => void
+) => {
+    window.bridge.onCloseTapped = onCloseTapped;
+}
+
+const onMoreInfoTappedEventListner = (
+  onMoreInfoTapped: () => void
+) => {
+    window.bridge.onMoreInfoTapped = onMoreInfoTapped;
+}
+
 export {
-  addEventListner
+  onBackPressEventListner,
+  onCloseTappedEventListner,
+  onMoreInfoTappedEventListner
 }
