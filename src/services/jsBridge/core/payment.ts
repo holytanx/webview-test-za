@@ -50,7 +50,7 @@ const generatePaySlip = (
 ) => {
   const obj = {
      'name': 'generatePaySlip',
-     'txnRefId': transactionRefId,
+     'transactionRefId': transactionRefId,
      'productId': productId
   }
   
