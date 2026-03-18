@@ -19,6 +19,11 @@ function PaymantPage({ selectedMvp, searchQuery }: Props) {
     router.push("/payment/open-payment");
   };
 
+  const onClickGeneratePaySlip = () => {
+    router.push("/payment/generate-pay-slip");
+  };
+
+
   const categoryMenu: CategoryMenu[] = [
     {
       label: "Payment",
@@ -35,6 +40,12 @@ function PaymantPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 3",
           onClick: onClickOpenPayment,
         },
+        {
+          label: "generatePaySlip",
+          description: "Trigger generate pay slip",
+          mvp: "MVP Slip",
+          onClick: onClickGeneratePaySlip,
+        }
       ],
     },
   ];

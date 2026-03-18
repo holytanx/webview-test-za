@@ -41,4 +41,33 @@ const openPayment = (
   }
 };
 
-export { openPwP, openPayment };
+
+const generatePaySlip = (
+  transactionRefId: string,
+  productId: string,
+  callback: () => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  const obj = {
+     'name': 'generatePaySlip',
+     'txnRefId': transactionRefId,
+     'productId': productId
+  }
+  
+  if (!window.bridge) {
+    window.bridge = {};
+  }
+
+  window.bridge.generatePaySlipCallbackError = callbackError;
+  window.bridge.generatePaySlipCallback = callback;
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj)
+    window.JSBridge.generatePaySlip?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+export { openPwP, openPayment, generatePaySlip };
