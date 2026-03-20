@@ -23,6 +23,22 @@ function EventListenerPage({ selectedMvp, searchQuery }: Props) {
             router.push("/event-listener/on-back-pressed");
           },
         },
+        {
+          label: "onCloseTapped",
+          description: "Trigger when the user taps the close button",
+          mvp: "MVP DGM",
+          onClick: () => {
+            router.push("/event-listener/on-close-tapped");
+          },
+        },
+        {
+          label: "onMoreInfoTapped",
+          description: "Trigger when the user taps the more information button",
+          mvp: "MVP DGM",
+          onClick: () => {
+            router.push("/event-listener/on-more-info-tapped");
+          },
+        },
       ],
     },
   ];

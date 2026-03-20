@@ -384,6 +384,20 @@ const openUniversalJSBridge = (
   }
 };
 
+const openLinkCasa = (callback: (success: boolean) => void) => {
+  window.bridge.openLinkCasaCallback = callback;
+  if (window.JSBridge) {
+    // android
+    window.JSBridge.openLinkCasa?.();
+  } else if (window.webkit) {
+    // ios
+    var obj = {
+      name: "openLinkCasa",
+    };
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -405,4 +419,5 @@ export {
   openPTPayPlusFlow,
   openPTPayPlusFlowFail,
   openUniversalJSBridge,
+  openLinkCasa,
 };

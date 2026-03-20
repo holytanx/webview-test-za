@@ -19,13 +19,32 @@ const internalPartnerGATagging = (
   }
 };
 
+const gaTagging = (
+  payload: string,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "gaTagging",
+    ga: payload,
+  };
+  window.bridge.gaTaggingCallbackError = callbackError;
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj);
+    window.JSBridge.gaTagging?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
 const internalPartnerAppsFlyerTagging = (
   appsFlyer: string,
   callbackError: (errorCode: string, errorDescription: string) => void
 ) => {
   window.bridge = {
-    internalPartnerAppsFlyerTaggingCallbackError: null
-  }
+    internalPartnerAppsFlyerTaggingCallbackError: null,
+  };
   if (window.JSBridge) {
     // android
     window.bridge.internalPartnerAppsFlyerTaggingCallbackError = callbackError;
@@ -34,10 +53,10 @@ const internalPartnerAppsFlyerTagging = (
     // ios
     window.bridge.internalPartnerAppsFlyerTaggingCallbackError = callbackError;
     window.webkit.messageHandlers.observer.postMessage({
-      name: 'internalPartnerAppsFlyerTagging',
-      appsFlyer: appsFlyer
+      name: "internalPartnerAppsFlyerTagging",
+      appsFlyer: appsFlyer,
     });
   }
-}
+};
 
-export { internalPartnerGATagging, internalPartnerAppsFlyerTagging };
+export { internalPartnerGATagging, internalPartnerAppsFlyerTagging, gaTagging };

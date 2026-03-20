@@ -60,7 +60,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const onClickOpenGalleryJSBridge = () => {
     triggerNativeGetGalleryImage((base64Image: string) => {
-      console.log('Base64 image length:', base64Image.length);
+      console.log("Base64 image length:", base64Image.length);
       setBase64Image(base64Image);
       router.push(`/permission/image-preview`);
     }, handleErrorJSBridge);
@@ -179,6 +179,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     );
   };
 
+  const onClickOpenFaceScanJSBridge = () => {
+    router.push("/permission/open-face-scan");
+  };
+
   const onClickGetGalleryImageJSBridge = () => {
     router.push("/permission/get-gallery-image");
   };
@@ -240,6 +244,27 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
   const onClickOpenPTPayPlusFlow = () => {
     router.push("/permission/open-ptpay-plus-flow");
   };
+
+  const onClickGATaggingJSBridge = () => {
+    router.push("/permission/ga-tagging");
+  };
+
+  const onClickOpenLinkCasa = () => {
+    router.push("/permission/open-link-casa");
+  };
+
+  const onClickOpenContact = () => {
+    router.push("/permission/open-contact");
+  };
+
+  const onClickShareContent = () => {
+    router.push("/permission/share-content");
+  };
+
+  const onClickOpenPinVerify = () => {
+    router.push("/permission/open-pin-verify");
+  };
+
 
   const categoryMenu: CategoryMenu[] = [
     {
@@ -318,10 +343,22 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           onClick: onClickScanQRCodeJSBridge,
         },
         {
+          label: "openContact",
+          description: "Open contact list and select a contact",
+          mvp: "VB 0.5",
+          onClick: onClickOpenContact,
+        },
+        {
           label: "shareText",
           description: "Share text content by triggering device quick share",
           mvp: "MVP 2.2",
           onClick: onClickShareTextJSBridge,
+        },
+        {
+          label: "shareContent",
+          description: "Share text and image content with native share action",
+          mvp: "MVP Referral",
+          onClick: onClickShareContent,
         },
         {
           label: "copyToClipboard",
@@ -433,6 +470,18 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 2.2",
           onClick: onClickInternalPartnerFaceScanJSBridge,
         },
+        {
+          label: "openFaceScan",
+          description: "",
+          mvp: "VB 0.5",
+          onClick: onClickOpenFaceScanJSBridge,
+        },
+        {
+          label: "openPinVerify",
+          description: "Open PIN verification screen - Paotang Pass service",
+          mvp: "VB 0.5",
+          onClick: onClickOpenPinVerify,
+        },
       ],
     },
     {
@@ -454,6 +503,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           description: "Send event data to Google analytics platform",
           mvp: "MVP 2.2",
           onClick: onClickInternalPartnerGATaggingJSBridge,
+        },
+        {
+          label: "gaTagging",
+          description: "Send event data to Google analytics platform",
+          mvp: "MVP 3.1",
+          onClick: onClickGATaggingJSBridge,
         },
         {
           label: "internalPartnerAppsFlyerTagging",
@@ -489,6 +544,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           description: "Open PTPay Plus flow screen",
           mvp: "MVP 3",
           onClick: onClickOpenPTPayPlusFlow,
+        },
+        {
+          label: "openLinkCasa",
+          description: "Open Link Casa application",
+          mvp: "MVP 3.1",
+          onClick: onClickOpenLinkCasa,
         },
       ],
     },
@@ -557,6 +618,17 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       openOnboardFlowCallback: null,
       openPTPayPlusFlowCallbackError: null,
       openPTPayPlusFlowCallback: null,
+      gaTaggingCallbackError: null,
+      gaTaggingFlowCallback: null,
+      openLinkCasaCallback: null,
+      openFaceScanCallback: null,
+      openFaceScanCallbackError: null,
+      openContactCallback: null,
+      openContactCallbackError: null,
+      openPinVerifyCallback: null,
+      openPinVerifyCallbackError: null,
+      shareContentCallback: null,
+      shareContentCallbackError: null,
     };
   }, []);
 

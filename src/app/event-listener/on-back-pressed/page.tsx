@@ -1,6 +1,6 @@
 "use client";
 
-import { addEventListner } from "@/services/event-listener";
+import { onBackPressEventListner } from "@/services/event-listener";
 import { notification, CheckboxProps, Checkbox } from "antd";
 import { useEffect, useState } from "react";
 
@@ -10,7 +10,7 @@ export default function OnBackPressedPage() {
 
   useEffect(() => {
     if (enabledBackPress) {
-      addEventListner(enabledBackPressNotification);
+      onBackPressEventListner(enabledBackPressNotification);
     } else {
       window.bridge = {};
     }
