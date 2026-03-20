@@ -3,7 +3,11 @@ import {
   initAuthMVP1_1,
   openPinAndFaceScan,
 } from "@/services/jsBridge/core/authentication";
-import { closeWebview } from "@/services/jsBridge/core/webview";
+import {
+  closeWebview,
+  openEmailSetting,
+  openOnboardFlow,
+} from "@/services/jsBridge/core/webview";
 import usePinAndFaceScanStore from "@/stores/faceScan";
 import useImageStore from "@/stores/image";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -56,6 +60,7 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
 
   const onClickOpenGalleryJSBridge = () => {
     triggerNativeGetGalleryImage((base64Image: string) => {
+      console.log("Base64 image length:", base64Image.length);
       setBase64Image(base64Image);
       router.push(`/permission/image-preview`);
     }, handleErrorJSBridge);
@@ -132,6 +137,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/open-internal-deeplink");
   };
 
+  const onClickOpenInternalDeeplinkJSBridgeMVP3 = () => {
+    router.push("/permission/open-internal-deeplink-mvp3");
+  };
+
   const onClickOpenMicrositeJSBridge = () => {
     router.push("/permission/open-microsite");
   };
@@ -170,8 +179,16 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     );
   };
 
+  const onClickOpenFaceScanJSBridge = () => {
+    router.push("/permission/open-face-scan");
+  };
+
   const onClickGetGalleryImageJSBridge = () => {
     router.push("/permission/get-gallery-image");
+  };
+
+  const onClickGetGalleryImageJSBridgeMVP3 = () => {
+    router.push("/permission/get-gallery-image-mvp3");
   };
 
   const onClickInternalPartnerGATaggingJSBridge = () => {
@@ -212,6 +229,43 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/copy-to-clipboard");
   };
 
+  const onClickOpenEmailSetting = () => {
+    router.push("/permission/open-email-setting");
+  };
+
+  const onClickGetDocument = () => {
+    router.push("/permission/get-document");
+  };
+
+  const onClickOpenOnboardFlow = () => {
+    router.push("/permission/open-onboard-flow");
+  };
+
+  const onClickOpenPTPayPlusFlow = () => {
+    router.push("/permission/open-ptpay-plus-flow");
+  };
+
+  const onClickGATaggingJSBridge = () => {
+    router.push("/permission/ga-tagging");
+  };
+
+  const onClickOpenLinkCasa = () => {
+    router.push("/permission/open-link-casa");
+  };
+
+  const onClickOpenContact = () => {
+    router.push("/permission/open-contact");
+  };
+
+  const onClickShareContent = () => {
+    router.push("/permission/share-content");
+  };
+
+  const onClickOpenPinVerify = () => {
+    router.push("/permission/open-pin-verify");
+  };
+
+
   const categoryMenu: CategoryMenu[] = [
     {
       label: "Location Services",
@@ -250,6 +304,18 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           onClick: onClickOpenGalleryJSBridge,
         },
         {
+          label: "getGalleryImage",
+          description: "Access device gallery",
+          mvp: "MVP 2.2",
+          onClick: onClickGetGalleryImageJSBridge,
+        },
+        {
+          label: "getGalleryImage",
+          description: "Access device gallery",
+          mvp: "MVP 3",
+          onClick: onClickGetGalleryImageJSBridgeMVP3,
+        },
+        {
           label: "saveImageToGallery",
           description: "Save images to the device",
           mvp: "MVP 1",
@@ -258,6 +324,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
               "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
             );
           },
+        },
+        {
+          label: "getDocument",
+          description: "Get document from device",
+          mvp: "MVP 3",
+          onClick: onClickGetDocument,
         },
       ],
     },
@@ -271,10 +343,22 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           onClick: onClickScanQRCodeJSBridge,
         },
         {
+          label: "openContact",
+          description: "Open contact list and select a contact",
+          mvp: "VB 0.5",
+          onClick: onClickOpenContact,
+        },
+        {
           label: "shareText",
           description: "Share text content by triggering device quick share",
           mvp: "MVP 2.2",
           onClick: onClickShareTextJSBridge,
+        },
+        {
+          label: "shareContent",
+          description: "Share text and image content with native share action",
+          mvp: "MVP Referral",
+          onClick: onClickShareContent,
         },
         {
           label: "copyToClipboard",
@@ -334,6 +418,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 3",
           onClick: onClickOpenInternalDeeplinkJSBridge,
         },
+        {
+          label: "openInternalDeepLink",
+          description: "",
+          mvp: "MVP 3.1",
+          onClick: onClickOpenInternalDeeplinkJSBridgeMVP3,
+        },
       ],
     },
     {
@@ -380,6 +470,18 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 2.2",
           onClick: onClickInternalPartnerFaceScanJSBridge,
         },
+        {
+          label: "openFaceScan",
+          description: "",
+          mvp: "VB 0.5",
+          onClick: onClickOpenFaceScanJSBridge,
+        },
+        {
+          label: "openPinVerify",
+          description: "Open PIN verification screen - Paotang Pass service",
+          mvp: "VB 0.5",
+          onClick: onClickOpenPinVerify,
+        },
       ],
     },
     {
@@ -403,6 +505,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           onClick: onClickInternalPartnerGATaggingJSBridge,
         },
         {
+          label: "gaTagging",
+          description: "Send event data to Google analytics platform",
+          mvp: "MVP 3.1",
+          onClick: onClickGATaggingJSBridge,
+        },
+        {
           label: "internalPartnerAppsFlyerTagging",
           description: "Send event data to AppsFlyer platform",
           mvp: "MVP 2.3",
@@ -418,6 +526,30 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           description: "Close WebView and Open Paotang Home screen",
           mvp: "MVP 2.2",
           onClick: onClickCloseToPaotangHomeJSBridge,
+        },
+        {
+          label: "openEmailSetting",
+          description: "Open email setting screen",
+          mvp: "MVP 3",
+          onClick: onClickOpenEmailSetting,
+        },
+        {
+          label: "openOnboardFlow",
+          description: "Open onboard flow screen",
+          mvp: "MVP 3",
+          onClick: onClickOpenOnboardFlow,
+        },
+        {
+          label: "openPTPayPlusFlow",
+          description: "Open PTPay Plus flow screen",
+          mvp: "MVP 3",
+          onClick: onClickOpenPTPayPlusFlow,
+        },
+        {
+          label: "openLinkCasa",
+          description: "Open Link Casa application",
+          mvp: "MVP 3.1",
+          onClick: onClickOpenLinkCasa,
         },
       ],
     },
@@ -478,6 +610,25 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       internalPartnerGATaggingCallbackError: null,
       internalPartnerFaceScanCallback: null,
       internalPartnerFaceScanCallbackError: null,
+      openEmailSettingCallback: null,
+      openEmailSettingCallbackError: null,
+      getDocumentCallbackError: null,
+      getDocumentCallback: null,
+      openOnboardFlowCallbackError: null,
+      openOnboardFlowCallback: null,
+      openPTPayPlusFlowCallbackError: null,
+      openPTPayPlusFlowCallback: null,
+      gaTaggingCallbackError: null,
+      gaTaggingFlowCallback: null,
+      openLinkCasaCallback: null,
+      openFaceScanCallback: null,
+      openFaceScanCallbackError: null,
+      openContactCallback: null,
+      openContactCallbackError: null,
+      openPinVerifyCallback: null,
+      openPinVerifyCallbackError: null,
+      shareContentCallback: null,
+      shareContentCallbackError: null,
     };
   }, []);
 

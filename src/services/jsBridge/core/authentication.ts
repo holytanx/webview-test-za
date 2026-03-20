@@ -164,6 +164,35 @@ const internalPartnerFaceScan = (
   }
 };
 
+const openFaceScan = (
+  clientId: string,
+  scope: string,
+  purpose: string,
+  alwaysRequirePin: boolean,
+  callback: (authorizationCode: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void
+) => {
+  var obj = {
+    name: "openFaceScan",
+    clientId: clientId,
+    scope: scope,
+    purpose: purpose,
+    alwaysRequirePin: alwaysRequirePin,
+  };
+  if (window.JSBridge) {
+    // android
+    let jsonString = JSON.stringify(obj);
+    window.bridge.openFaceScanCallback = callback;
+    window.bridge.openFaceScanCallbackError = callbackError;
+    window.JSBridge.openFaceScan?.(jsonString);
+  } else if (window.webkit) {
+    // ios
+    window.bridge.openFaceScanCallback = callback;
+    window.bridge.openFaceScanCallbackError = callbackError;
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
 export {
   initAuthMVP1_1,
   initAuthMVP2_2,
@@ -172,4 +201,5 @@ export {
   internalPartnerInitAuth,
   internalPartnerPinVerify,
   internalPartnerFaceScan,
+  openFaceScan,
 };
