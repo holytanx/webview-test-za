@@ -265,6 +265,10 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/open-pin-verify");
   };
 
+  const onClickOpenVirtualAssistant = () => {
+    router.push("/permission/open-virtual-assistant");
+  }
+
 
   const categoryMenu: CategoryMenu[] = [
     {
@@ -441,6 +445,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           mvp: "MVP 2.2",
           onClick: onClickOpenDeeplinkJSBridge,
         },
+        {
+          label: "openVirtualAssistant",
+          "description": "",
+          mvp: "MVP VA",
+          onClick: onClickOpenVirtualAssistant,
+        }
       ],
     },
     {
@@ -629,6 +639,8 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
       openPinVerifyCallbackError: null,
       shareContentCallback: null,
       shareContentCallbackError: null,
+      openVirtualAssistantCallback: null,
+      openVirtualAssistantCallbackError: null,
     };
   }, []);
 
