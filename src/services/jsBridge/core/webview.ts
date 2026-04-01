@@ -407,7 +407,6 @@ const openVirtualAssistant = (
   position?: string,
   paddingTop?: number,
   paddingBottom?: number,
-  callback?: () => void,
   callbackError?: (errorCode: string, errorDescription: string) => void
 ): void => {
   const obj = {
@@ -427,11 +426,10 @@ const openVirtualAssistant = (
   }
 
   window.bridge.openVirtualAssistantCallbackError = callbackError;
-  window.bridge.openVirtualAssistantCallback = callback;
 
   if (window.JSBridge) {
     const jsonString = JSON.stringify(obj);
-    window.JSBridge.openVAAction?.(jsonString);
+    window.JSBridge.openVirtualAssistant?.(jsonString);
   } else if (window.webkit?.messageHandlers?.observer) {
     window.webkit.messageHandlers.observer.postMessage(obj);
   }
