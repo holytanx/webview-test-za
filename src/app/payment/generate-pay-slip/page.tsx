@@ -37,7 +37,7 @@ export default function GenerateSlip() {
       },
       (errorCode: string, errorDescription: string) => {
         router.push(
-          `/payment/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
+          `/payment/error?code=${errorCode}&description=${errorDescription}`
         );
       }
     );
