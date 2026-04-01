@@ -26,8 +26,9 @@ export default function OpenWebview() {
     mode: "onChange",
     defaultValues: {
       action: "open",
-      flow: "Yongza",
-      screenName: "Yongza",
+      flow: "PTP",
+      screenName: "PTPayHome",
+      condition: "Landing"
     },
   });
 
@@ -40,7 +41,6 @@ export default function OpenWebview() {
       data.position, 
       data.paddingTop,
       data.paddingBottom,  
-      () => {console.log("Callback called")},
       (errorCode: string, errorDescription: string) => {
       router.push(
         `/permission/error?errorCode=${errorCode}&errorDescription=${errorDescription}`
