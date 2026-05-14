@@ -27,6 +27,12 @@ export default function Home() {
       },
     },
     {
+      label: "Native Context",
+      onClick: () => {
+        router.push("/native-context");
+      },
+    },
+    {
       label: "Universal JSbridge",
       onClick: () => {
         router.push("/universal-jsbridge");

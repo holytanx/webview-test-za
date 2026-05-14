@@ -398,6 +398,43 @@ const openLinkCasa = (callback: (success: boolean) => void) => {
   }
 };
 
+const openVirtualAssistant = (
+  action: string,
+  flow: string,
+  screenName: string,
+  condition?: string,
+  delay?: number,
+  position?: string,
+  paddingTop?: number,
+  paddingBottom?: number,
+  callbackError?: (errorCode: string, errorDescription: string) => void
+): void => {
+  const obj = {
+    name: "openVirtualAssistant",
+    action,
+    flow,
+    screenName,
+    condition,
+    delay,
+    position,
+    paddingTop,
+    paddingBottom
+  };
+
+  if (!window.bridge) {
+    window.bridge = {};
+  }
+
+  window.bridge.openVirtualAssistantCallbackError = callbackError;
+
+  if (window.JSBridge) {
+    const jsonString = JSON.stringify(obj);
+    window.JSBridge.openVirtualAssistant?.(jsonString);
+  } else if (window.webkit?.messageHandlers?.observer) {
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -420,4 +457,5 @@ export {
   openPTPayPlusFlowFail,
   openUniversalJSBridge,
   openLinkCasa,
+  openVirtualAssistant
 };
