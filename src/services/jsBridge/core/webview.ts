@@ -435,6 +435,35 @@ const openVirtualAssistant = (
   }
 };
 
+const openNative = (
+  featureName: string,
+  flowName: string,
+  callback: (result?: string) => void,
+  callbackError: (errorCode: string, errorDescription: string) => void,
+  additionalParams?: string
+) => {
+  const obj = {
+     name: 'openNative',
+     featureName: featureName,
+     flowName: flowName,
+     additionalParams: additionalParams
+  }
+  if (!window.bridge) {
+    window.bridge = {};
+  }
+  window.bridge.openNativeCallbackError = callbackError;
+  window.bridge.openNativeCallback = callback;
+  if (window.JSBridge) {
+    // Android
+    const jsonString = JSON.stringify(obj);
+    window.JSBridge.openNative?.(jsonString)
+  } else if (window.webkit) {
+    // iOS
+    window.webkit.messageHandlers.observer.postMessage(obj);
+  }
+};
+
+
 export {
   openExternalBrowser,
   openDeepLink,
@@ -457,5 +486,8 @@ export {
   openPTPayPlusFlowFail,
   openUniversalJSBridge,
   openLinkCasa,
-  openVirtualAssistant
+  openVirtualAssistant,
+  openNative
 };
+
+

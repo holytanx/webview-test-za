@@ -5,14 +5,11 @@ import {
 } from "@/services/jsBridge/core/authentication";
 import {
   closeWebview,
-  openEmailSetting,
-  openOnboardFlow,
 } from "@/services/jsBridge/core/webview";
 import usePinAndFaceScanStore from "@/stores/faceScan";
 import useImageStore from "@/stores/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import Button from "../../components/Button";
 import {
   triggerNativeGetCameraImage,
   triggerNativeGetQrCode,
@@ -269,6 +266,9 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
     router.push("/permission/open-virtual-assistant");
   }
 
+  const onClickOpenNative = () => {
+    router.push("/permission/open-native");
+  }
 
   const categoryMenu: CategoryMenu[] = [
     {
@@ -450,6 +450,12 @@ function PermissionPage({ selectedMvp, searchQuery }: Props) {
           "description": "",
           mvp: "MVP VA",
           onClick: onClickOpenVirtualAssistant,
+        },
+        {
+          label: "openNative",
+          description: "",
+          mvp: "MVP MFOA",
+          onClick: onClickOpenNative,
         }
       ],
     },
